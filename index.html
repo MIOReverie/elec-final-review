@@ -1,0 +1,225 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>电学手记 · 期末冲刺</title>
+<style>
+*{box-sizing:border-box}body{--bg:#f3f5f8;--paper:white;--ink:#172540;--mut:#596981;--line:#dde3ed;--blue:#244fda;--soft:#edf2ff;--red:#af3038;--rose:#fff5f4;margin:0;background:var(--bg);color:var(--ink);font:16px/1.72 "Microsoft YaHei",sans-serif}
+body.dark{--bg:#101622;--paper:#192336;--ink:#edf3ff;--mut:#aabbd6;--line:#35425b;--blue:#97b6ff;--soft:#243658;--red:#ffaba8;--rose:#36252e}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}
+.wrap,main{width:min(1130px,94%);margin:auto;display:flex;gap:24px}.wrap{align-items:center;justify-content:space-between;padding:15px 0}b,summary{font-weight:700}header b{font-size:19px}i{font-style:normal;color:var(--blue)}button,summary{font:inherit;cursor:pointer;color:inherit}button{font-size:14px;border:1px solid var(--line);padding:8px 13px;border-radius:9px;background:var(--paper)}button:hover,summary:hover{color:var(--blue);border-color:var(--blue)}nav{background:var(--bg);padding:4px;border-radius:12px;display:flex}nav button,aside button{border-color:transparent;background:transparent}.active,.active:hover{background:#244fda;color:white}
+main{align-items:flex-start;margin-top:28px;padding-bottom:90px}aside{position:sticky;top:105px;width:245px;flex:none}article{min-width:0;flex:1}section,aside{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:16px}aside{padding:18px}aside button{display:block;width:100%;text-align:left;margin:4px 0;padding:10px 7px}small,figcaption{color:var(--mut);font-size:14px}progress{display:block;width:100%;height:9px;accent-color:#2455ed;margin:12px 0 22px}h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(23px,3vw,32px);line-height:1.35;margin:6px 0}h2{font-size:19px;margin-bottom:12px}h3{font-size:16px}p{margin:7px 0}.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.hero{background:#152c5c;color:white;position:relative;overflow:hidden;padding:26px}.hero small{color:#c4d5ff}.hero button{background:#ffffff15;color:white;border-color:#ffffff60}.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(#ffffff25 1px,transparent 1px) 0 0/13px 13px;mask-image:linear-gradient(90deg,transparent,#000);pointer-events:none}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:20px;align-items:center}.formula{color:var(--blue);font:bold 19px/1.6 Georgia,serif;margin-top:8px}figure{text-align:center;background:var(--bg);padding:12px;border-radius:12px}svg{width:100%;max-width:450px;display:block;margin:auto;color:var(--ink)}figcaption{margin-top:5px}.warn{border:1px solid var(--red);background:var(--rose);color:var(--red);padding:16px;border-radius:12px;margin-top:16px}.qa figure{margin:16px 0}.qa button{margin:4px 5px 4px 0}.bad{color:var(--red);background:var(--rose);border-color:currentColor}.good{background:var(--soft);color:var(--blue);border-color:currentColor}details{border-top:1px solid var(--line);padding-top:12px;margin-top:13px}summary{color:var(--blue);font-weight:bold}.answer{padding:12px 16px;background:var(--soft);border-radius:10px;margin-top:10px}.answer b{color:var(--blue)}.title{margin:26px 0 12px}hr{border:0;border-top:1px solid var(--line);margin:18px 0}#notice{color:var(--red)}
+@media(max-width:850px){main,.grid{display:block}aside{position:static;width:auto}aside button{width:auto;display:inline-block}aside div.list{white-space:nowrap;overflow:auto}.wrap{flex-wrap:wrap;gap:6px;padding:7px 0}nav{order:3;width:100%}nav button{flex:1;padding:6px 1px;font-size:13px}section,aside,.hero{padding:15px}main{margin-top:12px}progress{margin:5px 0}figure{margin-top:12px}aside hr{margin:6px}aside button{padding:5px}.qa figure{padding:4px}}
+aside{max-height:calc(100vh - 120px);overflow:auto}.opts button{overflow-wrap:anywhere;max-width:100%}.opts h3{margin-top:10px}@media(max-width:850px){aside{max-height:none}} aside{padding:13px}aside button{padding:6px 7px;margin:2px 0}aside hr{margin:8px 0}aside progress{margin:8px 0}aside>button{position:sticky;bottom:0;background:var(--paper);border-color:var(--line)}aside>button.active{background:#244fda}.answer{overflow-wrap:anywhere}.answer figure{margin:10px 0}.qa p{overflow-wrap:anywhere} @media(max-width:850px){aside>button{position:static}.wrap{gap:4px}aside{padding:9px}} </style>
+<header><div class=wrap><b><i>ϟ</i> 电学手记 · 期末冲刺</b><nav id=modes></nav><button id=theme></button></div></header>
+<main><aside id=side></aside><article id=content></article></main><script>
+const line=d=>'<path d="'+d+'" stroke="currentColor" stroke-width="2" fill="none"/>',t=(x,y,v)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="currentColor" font-size="16">'+v+'</text>',dot=(x,y,r=3)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="currentColor"/>',o=(x,y,r=5)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="none" stroke="currentColor" stroke-width="2"/>',fig=(h,d,c)=>'<figure><svg viewBox="0 0 360 '+h+'" role="img" aria-label="'+c+'">'+d+'</svg><figcaption>'+c+'</figcaption></figure>'
+const branch=a=>fig(132,line('M25 65H94m52 0H335M94 56h52v18H94Z')+o(20,65)+o(340,65)+o(232,65,23)+t(120,40,a?'← −4 A':'← I')+t(120,96,'R')+t(232,33,a?'−　10 V　+':'−　 E　 +')+t(20,118,a?'+':'−')+t(340,118,a?'−':'+')+t(180,118,a?'10 V':'U'),a?'图 1.02':'图 1.03')
+const potential=fig(110,line('M25 50H72m48 0H240m48 0H335M72 42h48v16H72ZM240 42h48v16H240Z')+o(20,50)+o(340,50)+dot(180,50)+t(20,29,'A')+t(340,29,'C')+t(180,80,'B')+t(96,29,'R₁')+t(264,29,'R₂')+t(96,80,'75 kΩ')+t(264,80,'50 kΩ')+t(28,80,'−5 V')+t(330,80,'+5 V'),'图 1.07')
+const network=fig(270,line('M35 45H325M180 45V70m0 40V165m0 40V225M180 137H325M35 225H86m44 0H232m44 0H325M172 70h16v40h-16ZM172 165h16v40h-16ZM86 217h44v16H86ZM232 217h44v16H232Z')+o(105,45,20)+[45,137,225].map(y=>dot(180,y)+o(330,y)).join('')+o(30,45)+o(30,225)+t(105,20,'−  3 V  +')+t(26,33,'+ a')+t(26,210,'− b')+t(25,140,'Uab')+t(60,78,'← 1 A')+t(292,75,'2 A →')+t(292,164,'← 4 A')+t(295,255,'5 A →')+t(54,255,'I →')+t(142,96,'R₁')+t(142,191,'R₂')+t(218,96,'10 Ω')+t(218,191,'5 Ω')+t(108,207,'R₃')+t(254,207,'R₄')+t(108,255,'3 Ω')+t(246,255,'4 Ω'),'图 1.05')
+const openA=fig(259,line('M29 44H64m44 0H304V144m0 40V215H134m-40 0H32V184m0-40V112H222V92m0-38V44M222 112V215M32 215V237m-15 0H47M64 36h44v16H64ZM214 54h16v38h-16ZM296 144h16v40h-16ZM24 144h16v40H24ZM94 207h40v16H94Z')+o(24,44)+o(156,44,19)+o(114,112,19)+o(304,99,19)+dot(222,44)+dot(222,112)+dot(222,215)+dot(32,215)+t(12,32,'A')+t(85,26,'2 Ω')+t(156,20,'−  2 V  +')+t(114,87,'+  4 V  −')+t(260,80,'2 Ω')+t(334,85,'+')+t(339,105,'4 V')+t(334,126,'−')+t(334,172,'2 Ω')+t(65,172,'1 Ω')+t(114,198,'1 Ω'),'图 1.08')
+const equiv=fig(252,line('M54 22H284V50m0 42V158m0 42V230H54V22M160 22V50m0 42V158m0 42V230M160 125H284M152 50h16v42h-16ZM152 158h16v42h-16ZM276 50h16v42h-16ZM276 158h16v42h-16Z')+o(54,125,21)+o(222,125,20)+line('M222 105V145')+dot(160,125)+dot(284,125)+dot(160,22)+dot(160,230)+t(26,105,'+')+t(26,154,'−')+t(18,131,'U')+t(102,131,'32 V')+t(113,77,'16 Ω')+t(113,186,'16 Ω')+t(186,77,'R₁')+t(186,186,'R₂')+t(323,62,'RＬ')+t(323,86,'24 Ω')+t(323,174,'R₃')+t(323,195,'8 Ω')+t(247,65,'IＬ↓')+t(222,96,'I →')+t(222,167,'2 A'),'图 2.44 · 按补拍图重绘')
+const pair=fig(175,line('M35 85H95V30H155m50 0H265V140H205m-50 0H95V85M265 85H325M155 22h50v16h-50ZM155 132h50v16h-50Z')+dot(95,85)+dot(265,85)+t(57,70,'I →')+t(128,60,'I₁ →')+t(128,125,'I₂ →')+t(180,65,'R₁')+t(180,115,'R₂')+t(180,91,'U₁ = U₂'),'两端都接在同一对结点上，才是并联')
+const node=fig(180,line('M30 60H82m44 0H232m44 0H330M82 52h44v16H82ZM232 52h44v16h-44ZM180 60V89m0 38V155m-18 0H198m-29 6H191m-16 6H185M172 89h16v38h-16Z')+dot(180,60,5)+t(180,36,'V')+t(28,46,'V₁')+t(330,46,'V₂')+t(104,35,'R₁')+t(254,35,'R₂')+t(210,113,'R₃')+t(140,89,'←')+t(220,89,'→')+t(157,115,'↓'),'三路全按流出列式，负值代表流入')
+const L=[
+['参考方向与功率','先看箭头，再看正负。电流进正端，功率直接乘。',[
+['U = RI　或　U = −RI','电阻 R（Ω），电流 I（A），电压 U（V）。参考电流进 + 取正，进 − 取负。'],['P吸 = ±UI　　P电阻 = I²R','功率 P（W）。关联取 +，非关联取 −。算出负值就是供电。']],
+['把电流箭头和电压正端圈出来。','电流标负就反向，数值取绝对值。','沿指定方向加电压降，算出 R 后用 I²R 验算耗电。'],
+['箭头已经翻过，别再带一次负号。','跨电源从 − 到 + 是升压，算压降写负号。'],branch(true),'电流从负端流入，U = 6 V，I = 2 A，元件吸收多少功率？','非关联取负。P吸 = −6 × 2 = −12 W，元件对外供电 12 W。'],
+['基尔霍夫定律与电位','结点算电流，路径算电压。求谁减谁，就从谁走到谁。',[
+['ΣI入 = ΣI出　　ΣU降 = 0','电流 I（A）在结点守恒。闭合回路绕一圈，电压降代数和为零。'],['Uab = Va − Vb　　Vb = Va − Uab','电位 V、压降 U 都用伏特（V）。接地点为 0 V，顺电流过电阻记 +IR。']],
+['先标地和已知电位，没给地就选公共点。','用结点电流定律补齐路径上的支路电流。','从 a 到 b 加压降。求终点电位时，用起点电位减总压降。'],
+['开路电阻压降为零，串着的理想电压源仍有电压。','换地会改电位，两点间的电压不变。'],potential,'A 点为 8 V，沿 2 A 的电流经 5 Ω 到 B。求 VB。','UAB = 2 × 5 = 10 V，VB = 8 − 10 = −2 V。'],
+['串并联与电源等效','串联分压看自己，并联分流看对面。源变换保端口。',[
+['R串 = R₁ + R₂　　U₁ = UR₁ / R串','R 用 Ω，U 用 V。串联同电流，两只电阻按电阻比分压。'],['R并 = R₁R₂ / (R₁ + R₂)','I₁ = IR₂ / (R₁ + R₂)，I 为总电流（A），两支路同向取正。'],['Iₛ = Uₛ / Rₛ','电压源串 Rₛ ↔ 电流源并同值 Rₛ。电流源箭头指向原正端。']],
+['给导线相连的点标同一个字母。','先化简串并联，再按端口变换带内阻的电源。','先求总量，再逐层分压或分流还原目标支路。'],
+['中间结点另有分支，别把两只电阻直接相加。','等效只保外部伏安关系，别用变换后的内阻算原内耗。'],pair,'12 V 电源串 4 Ω，接 8 Ω 负载。变成电流源后，负载电流多少？','12 / 4 = 3 A，内阻 4 Ω 改并联。负载分得 3 × 4 / (4 + 8) = 1 A。'],
+['支路电流法与结点电压法','未知电位少就列结点。自导为正，互导为负，注入写右边。',[
+['Σ (V − Vk) / Rk = I注入','V、Vk 为本点和邻点电位（V），Rk 为连接电阻（Ω）。独立电流源流入取正（A）。'],['G = 1 / R　　Iab = (Va − Vb) / R','电导 G（S）。电阻支路从 a 指向 b，算出负值就反向。'],['结点式 n − 1　回路式 b − n + 1','连通电路有 n 个结点、b 条支路。支路法列独立方程，已知电流可直接代入。']],
+['选地。接地电压源直接定电位，跨两个未知点的电压源用超结点。','结点法写各路流出电流，超结点另补电压差。支路法先列结点式再补回路式。','解电位后回代支路，核对流入和流出。'],
+['自导要算上接地支路。','已知邻点移到右边，别把它当成 0 V。'],node,'图中 V₁ = 12 V，V₂ = 0 V，R₁ = 3 Ω，R₂ = R₃ = 6 Ω。求 V。','(V − 12)/3 + V/6 + V/6 = 0，乘 6 得 4V = 24，故 V = 6 V。左边进 2 A，另两路各出 1 A。'],
+['叠加、戴维南与最大功率','拆负载求开压，关独立源求内阻，接回负载算电流。',[
+['Uₜ = U开　　Iₙ = Uₜ / Rₜ','端口 a 对 b 开路电压（V）。短路电流 Iₙ（A）沿外线 a → b。两种等效内阻相同。'],['IＬ = Uₜ / (Rₜ + RＬ)','内阻 Rₜ、负载 RＬ 用 Ω。诺顿分流也可用 IₙRₜ / (Rₜ + RＬ)。'],['RＬ = Rₜ　⇒　P最大 = Uₜ² / (4Rₜ)','固定直流线性电源，正内阻，可调纯电阻负载。功率单位 W。']],
+['只求一条支路就拆负载，标清 a、b 和电流方向。','保留全部源求开压。再把独立电压源短接、独立电流源断开求内阻。','接回负载。若指定叠加法，让独立源逐个作用，同方向带符号相加。'],
+['叠加只加电压或电流。先合成总电流，再平方求功率。','受控源保留，必要时在端口加测试源求 U / I。','求开路电压时别关源。'],equiv,'开路电压 16 V，内阻 8 Ω。负载可调，最多拿到多少功率？','取负载 8 Ω，电流 16 / (8 + 8) = 1 A，负载功率 1² × 8 = 8 W。']]
+const Q=[
+[1,'1.5.5','在图 1.02 中，电阻 R 为（　　）。',branch(true),['0 Ω','5 Ω','−5 Ω'],2,'先把 −4 A 翻成实际方向，再从左往右算压降。',['参考箭头向左，实际电流 4 A 向右。电阻压降为 4R。','电源左负右正，压降 −10 V。端电压左正右负，10 = 4R − 10。','4R = 20 V，R = 5 Ω，选（2）。'],'把 −4 A 当成实际向左，会算出负电阻。'],
+[1,'1.5.6','在图 1.03 中，电压电流的关系式为（　　）。',branch(false),['U = E − RI','U = E + RI','U = −E + RI'],2,'U 的正端在右，从右往左走。',['先过电源，从 + 到 −，压降为 E。','再沿 I 过电阻，压降为 RI。','两段相加，U = E + RI，选（2）。'],'别套 E − RI，先看电流和端电压的方向。'],
+[2,'1.6.1','在图 1.05 所示的部分电路中，a，b 两端的电压 Uab 为（　　）。',network,['40 V','−40 V','−25 V'],2,'先补齐竖支路的电流，再从 a 走到 b。',['顶点流出 1 + 2 = 3 A，10 Ω 中有 3 A 向上。中点右端流入 4 A，剩 1 A 经 5 Ω 向下。','底点右端流出 5 A，b 端须经 3 Ω 向右补 4 A。','a → b 先跨电源 −3 V，逆过 10 Ω 记 −30 V，顺过 5 Ω 记 +5 V，逆过 3 Ω 记 −12 V。','Uab = −3 − 30 + 5 − 12 = −40 V，选（2）。a 比 b 低 40 V。'],'右边 4 Ω 不在这条路径上，别多加一项。'],
+[2,'1.7.1','在图 1.07 中，B 点的电位 VB 为（　　）。',potential,['−1 V','1 V','4 V'],2,'从高电位 C 出发，减去 50 kΩ 的压降。',['I = [5 − (−5)] V / (50 + 75) kΩ = 80 μA，方向 C → A。','C 到 B 降 80 μA × 50 kΩ = 4 V。','VB = 5 − 4 = 1 V，选（2）。B 在两端电位之间，更靠近 C。'],'4 V 是电阻压降，题目求 B 点电位。'],
+[2,'1.7.2','图 1.08 所示电路中 A 点的电位 VA 为（　　）。',openA,['2 V','4 V','−2 V'],3,'从地出发，先求右侧公共下端 M，再求右上端 P。',['A 开路，顶部横向 2 Ω 电流和压降都为零。内侧竖直 2 Ω 的下端沿导线直达 M。','左侧 4 V 加在两只 1 Ω 串联支路上，每只分 2 V。地在中间，VM = −2 V。','右侧 4 V 回路电流为 4 / (2 + 2) = 1 A。内侧 2 Ω 电流向下，VP = VM + 1 × 2 = 0 V。','顶部 2 V 电源右正左负，VA = VP − 2 = −2 V，选（3）。'],'开路时，顶部 2 V 电源仍有电压。'],
+[5,'2.7.10','电路如图 2.44 所示，试计算电阻 RL 上的电流 IL：(1) 用戴维南定理；(2) 用诺顿定理。',equiv,[],0,'把 RL 上端记作 a、下端记作 b，底线为 0 V。两种方法都从 a、b 看进去。',['U = 32 V，R₁ = R₂ = 16 Ω，R₃ = 8 Ω，RL = 24 Ω。电流源向右注入 b 点 2 A。','戴维南① 拆 RL，2 A 只能流过 8 Ω，Vb = 16 V。开路电压 Uab₀ = 32 − 16 = 16 V。','戴维南② 电压源短路、电流源开路。两只 16 Ω 与 b 断开，端口只见 8 Ω。接回 RL，IL = 16 / (8 + 24) = 0.50 A，向下。','诺顿① 短接 a、b，Vb = 32 V。8 Ω 向下流 4 A，电流源提供 2 A，短接线 a → b 补 2 A。','诺顿② IN = 2 A，RN = 8 Ω。接回负载分流，IL = 2 × 8 / (8 + 24) = 0.50 A，向下。','结点复核　(32 − Vb)/24 + 2 = Vb/8，解得 Vb = 20 V。负载电压 12 V，12 / 24 = 0.50 A。'],'短路电流只算短接线上那一份，别直接抄 8 Ω 支路的 4 A。']]
+const raw=[["4.1.1", "有一正弦电流，其初相位 ψ = 30°，初始值 i0 = 10 A，则该电流的幅值 Im 为（　　）。", ["10√2 A", "20 A", "10 A"]], ["4.1.2", "已知某负载的电压 u 和电流 i 分别为 u = −100sin 314t V 和 i = 10cos 314t A，则该负载为（　　）的。", ["电阻性", "电感性", "电容性"]], ["4.2.1", "u = 10√2sin(ωt−30°) V 的相量表示式为（　　）。", ["U̇ = 10√2∠−30° V", "U̇ = 10∠−30° V", "U̇ = 10e<sup>j(ωt−30°)</sup> V"]], ["4.2.2", "i = i1 + i2 + i3 = 4√2sin ωt A + 8√2sin(ωt+90°) A + 4√2sin(ωt−90°) A，则总电流 i 的相量表示式为（　　）。", ["İ = 4√2∠45° A", "İ = 4√2∠−45° A", "İ = 4∠45° A"]], ["4.2.3", "U̇ =（∠30° + ∠−30° + 2√3∠180°）V，则总电压 U̇ 的三角函数式为（　　）。", ["u = √3 sin(ωt+π) V", "u = −√6 sin ωt V", "u = √3√2 sin ωt V"]], ["4.3.1", "在电感元件的交流电路中，已知 u = √2 U sin ωt，则（　　）。", ["İ = U̇/(jωL)", "İ = jU̇/(ωL)", "İ = jωL̇U"]], ["4.3.2", "在电容元件的交流电路中，已知 u = √2 U sin ωt，则（　　）。", ["İ = U̇/(jωC)", "İ = jU̇/(ωC)", "İ = jωCU̇"]], ["4.3.3", "有一电感元件，XL = 5 Ω，其上电压 u = 10sin(ωt+60°) V，则通过的电流 i 的相量为（　　）。", ["İ = 50∠60° A", "İ = 2√2∠150° A", "İ = √2∠−30° A"]], ["4.4.1", "在 RLC 串联电路中，阻抗模（　　）。", ["|Z| = u/i", "|Z| = U/I", "|Z| = U̇/İ"]], ["4.4.2", "在 RC 串联电路中，电流的表达式为（　　）。", ["İ = U̇/(R+jXC)", "İ = U̇/(R−jωC)", "I = U/√(R²+XC²)"]], ["4.4.3", "在 RLC 串联电路中，已知 R = 3 Ω，XL = 8 Ω，XC = 4 Ω，则电路的功率因数 cos φ 等于（　　）。", ["0.8", "0.6", "3/4"]], ["4.4.4", "在 RLC 串联电路中，已知 R = XL = XC = 5 Ω，İ = 1∠0° A，则电路的端电压 U̇ 等于（　　）。", ["5∠0° V", "1∠0° × (5+j10) V", "15∠0° V"]], ["4.4.5", "在 RLC 串联电路中，调节电容值时，（　　）。", ["电容调大，电路的电容性增强", "电容调小，电路的电感性增强", "电容调小，电路的电容性增强"]], ["4.5.1", "在图 4.01 中，I =（　　），Z =（　　）。", ["7 A", "1 A", "j(3−4) Ω", "12∠90° Ω"]], ["4.5.2", "在图 4.02 中，u = 20sin(ωt+90°) V，则 i 等于（　　）。", ["4sin(ωt+90°) A", "4sin ωt A", "4√2sin(ωt+90°) A"]], ["4.5.3", "图 4.03 所示电路的等效阻抗 Zab 为（　　）。", ["1 Ω", "(1/√2)∠45° Ω", "(√2/2)∠−45° Ω"]]]
+const ac1=fig(247,line('M30 40H300V72M281 164h38m-38 10h38m-19 0V225H30M165 40V72m0 44V137q18 8 0 16q18 8 0 16q18 8 0 16q18 8 0 16V225M300 72v-32M300 116v48')+o(165,94,22)+o(300,94,22)+t(165,100,'A₁')+t(300,100,'A₂')+t(115,100,'4 A')+t(252,100,'3 A')+t(130,176,'3 Ω')+t(256,176,'4 Ω')+dot(165,40)+dot(165,225)+o(25,40)+o(25,225)+t(80,29,'İ →')+t(25,69,'+')+t(25,137,'U̇')+t(25,212,'−'),'图 4.01')
+const cap=line('M310 42V115M291 115h38m-38 10h38M310 125V200')
+const ac2=fig(225,cap+line('M30 42H310M30 200H310M112 42V95m-9 0h18v50h-18ZM112 145V200M214 42V88q18 8 0 16q18 8 0 16q18 8 0 16q18 8 0 16V200')+o(25,42)+o(25,200)+t(67,28,'i →')+t(24,69,'+')+t(24,127,'u')+t(24,187,'−')+t(75,127,'5 Ω')+t(177,127,'4 Ω')+t(266,127,'4 Ω'),'图 4.02')
+const ac3=fig(225,cap+line('M42 42H83q8 -18 16 0q8 -18 16 0q8 -18 16 0q8 -18 16 0H310M42 200H310M209 42V95m-9 0h18v50h-18ZM209 145V200')+o(37,42)+o(37,200)+t(16,47,'a')+t(16,205,'b')+t(115,24,'1 Ω')+t(170,127,'1 Ω')+t(266,127,'1 Ω'),'图 4.03')
+const tri=(a,b,c,d)=>fig(200,line('M38 155H277V32ZM256 155v-21h21M100 155Q100 140 93 127')+t(155,182,a)+t(315,100,b)+t(132,82,c)+t(118,144,'φ'),d)
+L.push(
+['储能元件与换路定则','先画换路前，再画换路后。电容记电压，电感记电流。',[
+['uＣ(0⁺) = uＣ(0⁻)','电容电压 uＣ（V）沿同一极性取值。无冲激电流时连续。'],['iＬ(0⁺) = iＬ(0⁻)','电感电流 iＬ（A）沿同一箭头取值。无冲激电压时连续。'],['WＣ = CU²/2　 WＬ = LI²/2','储能 W（J）。C 用法拉 F，L 用亨利 H。μF 乘 10⁻⁶，mH 乘 10⁻³。']],
+['画 0⁻ 电路。若已达直流稳态，电容断开、电感短接。','抄下 uＣ 和 iＬ，带符号搬到 0⁺。','按新开关位置，把电容换成已知电压源、电感换成已知电流源，求其余量。'],
+['换路瞬间，电容电流、电感电压都可能跳变。','初始电压为零的电容在 0⁺ 等效短路，初始电流为零的电感等效开路。'],
+fig(177,line('M25 54H63m0-17v34m10-34v34m0-17h35M25 129H43q7-18 14 0q7-18 14 0q7-18 14 0H108M206 54H246m40 0H329M206 129H246m40 0H329M252 129H280l-8-6m8 6-8 6')+o(266,54,20)+o(266,129,20)+t(68,24,'+　C　−')+t(68,158,'L　→')+t(156,60,'0⁺ →')+t(156,135,'0⁺ →')+t(266,28,'uＣ(0⁻)')+t(266,60,'+　−')+t(266,165,'iＬ(0⁻)'),'0⁺ 等效替换，极性和箭头照抄'),
+'电容原有 6 V，正端经 3 Ω 接到 +12 V，负端接地。求刚接通的充电电流。','电容先保住 6 V。电阻压降 12 − 6 = 6 V，电流 6 / 3 = 2 A，流入正端。'],
+['一阶电路三要素','初值看旧图，终值看新图，时间常数看新图关源后的电阻。',[
+['x(t) = x∞ + (x₀ − x∞)e<sup>−t/τ</sup>','直流换路后一阶响应。x₀ 取 0⁺，x∞ 取新稳态，同用 V 或 A。'],['τＲＣ = R等 C　 τＲＬ = L / R等','t、τ 用 s。R等 用 Ω，C 用 F，L 用 H。'],['x(τ) = x₀ + 0.632(x∞ − x₀)','过一个 τ 走完全程的 63.2%，过五个 τ 剩约 0.67%。']],
+['按换路定则求 0⁺，若问电阻电流就用新图另算。','画新直流稳态图，电容开、电感短，求终值。','拆储能元件，独立电压源短接、电流源开路，求端口电阻。代式后验 t = 0 和 ∞。'],
+['指数前写初值减终值，指数里带负号。','求 τ 时保留受控源，开关摆在换路后的位置。'],
+fig(200,line('M53 20V163H334M53 38H325M53 163C82 104 107 84 133 84C176 62 225 44 325 39').replace('C82 104 107 84 133 84C176 62 225 44 325 39','C80 107 107 91 133 84C200 50 262 44 325 42')+'<path d="M53 84H133V163" fill="none" stroke="currentColor" stroke-dasharray="4 4"/>'+dot(133,84,4)+t(26,44,'x∞')+t(28,167,'x₀')+t(133,185,'τ')+t(332,182,'t')+t(208,103,'走完 63.2%'),'上升响应 · 终值减当前值还剩 36.8%'),
+'10 μF 电容由 2 V 经 10 kΩ 充向 12 V。求 uＣ(t) 和 0.1 s 时的电压。','τ = 10⁴ × 10⁻⁵ = 0.1 s。uＣ(t) = 12 − 10e⁻¹⁰ᵗ V，代入 0.1 s 得 8.32 V。'],
+['正弦量与相量法','先统一成正弦和正幅值。加减用直角式，乘除用极坐标。',[
+['i = √2 I sin(ωt + ψ)','I 为有效值（A），峰值 Iₘ = √2 I。初值 i(0) = Iₘ sin ψ。电压同理，单位 V。'],['ω = 2πf　　T = 1/f','ω 用 rad/s，频率 f 用 Hz，周期 T 用 s。cos θ = sin(θ + 90°)。'],['İ = I∠ψ = I(cos ψ + j sin ψ)','j² = −1。φ = ψu − ψi，取主值。关联方向下，正角感性、负角容性。']],
+['余弦改正弦加 90°，负幅值翻正加 180°。','峰值除 √2，保留初相，去掉 ωt。','同频相量分别加实部和虚部，按象限定角。写回瞬时量时乘 √2。'],
+['初值看 t = 0，别直接拿它除 √2。','频率不同别合成一个相量。负实轴的角是 180°。'],
+fig(210,line('M42 164H334M62 189V15M62 164L189 37l-15 3m15-3-3 15M112 164Q112 144 97 129')+'<path d="M62 37H189V164" fill="none" stroke="currentColor" stroke-dasharray="4 4"/>'+t(32,43,'j4')+t(189,187,'4')+t(143,145,'45°')+t(253,41,'4√2 ∠45°')+t(322,186,'实')+t(85,21,'虚'),'4 + j4 的模是 4√2，角在第一象限'),
+'i = −6 cos ωt A，按正弦基准写相量。','−cos ωt = sin(ωt − 90°)。峰值 6 A，故 İ = 3√2∠−90° A。'],
+['RLC 串联与并联阻抗','串联加阻抗，并联加导纳。电感加 j，电容减 j。',[
+['XＬ = ωL　 XＣ = 1/(ωC)','两种电抗大小都用 Ω。L 用 H，C 用 F，ω 用 rad/s。'],['Z = R + j(XＬ − XＣ)','串联电路。|Z| = √[R² + (XＬ − XＣ)²]，单位 Ω。φ = arg Z。'],['İ = U̇ / Z　 Y并 = Σ(1/Zk)','相量用有效值 V、A。导纳 Y 用 S，Z并 = 1/Y并。并联同电压，支路电流按相量加。']],
+['把电阻、电感、电容分别写成 R、jXＬ、−jXＣ。','先化最内层串并联。并联两支可用乘积除以和。','求电流用电压除阻抗，模相除、角相减。看题要瞬时值还是有效值。'],
+['1/j = −j。电感电流滞后 90°，电容电流超前 90°。','电流表只读大小。并联 L、C 的电流反相，不能直接相加。'],
+tri('R','XＬ−XＣ','|Z|','感性串联 · 净电抗为负时竖边向下'),
+'R = 6 Ω、XＣ = 8 Ω 串联，U̇ = 100∠0° V。求电流。','Z = 6 − j8 = 10∠−53.13° Ω。İ = 10∠53.13° A，电流超前。'],
+['功率与功率因数','有功看同相，无功看正负。补偿电容并联，负载有功照旧。',[
+['P = UI cos φ　 Q = UI sin φ','正弦稳态，U、I 用有效值 V、A。P 用 W，Q 用 var。感性 Q 正，容性 Q 负。'],['S = UI = √(P² + Q²)','视在功率 S 用 VA。cos φ = P/S，串联 RLC 也可用 R/|Z|。'],['C = P(tan φ₁ − tan φ₂)/(ωU²)','单相感性负载并联补偿。φ₁、φ₂ 为补偿前后阻抗角，ω 用 rad/s，C 用 F。']],
+['先找有效值和电压相角减电流相角。','已知阻抗就用 R/|Z|，已知功率就用 P/S。','补偿时先求要抵消的无功，再除以 ωU²。用 I = P/(U cos φ) 验算线电流。'],
+['电压不变时，补偿降低电源线电流，原负载支路电流不变。','功率因数没有单位。只给 cos φ 看不出超前还是滞后。'],
+tri('P / W','Q / var','S / VA','感性负载 · 水平边除以斜边就是功率因数'),
+'单相 220 V、1.76 kW，功率因数由 0.8 提到 1，线电流怎么变？','补偿前 1760/(220 × 0.8) = 10 A，补偿后 1760/220 = 8 A，减少 2 A。'])
+
+const drills=[
+['初值代 t = 0，反求峰值。','10 = Iₘ sin 30° = Iₘ/2。','Iₘ = 20 A，选（2）。','10 A 是瞬时值，不能直接乘 √2。'],
+['先统一成正幅值的正弦。','u = 100 sin(314t + 180°) V，i = 10 sin(314t + 90°) A。','φ = 180° − 90° = 90°，电压领先，电感性，选（2）。','负号和余弦都要换算。'],
+['保留初相，峰值换有效值。','U = 10√2/√2 = 10 V，ψ = −30°。','U̇ = 10∠−30° V，选（2）。','相量不带公共时间因子。'],
+['沿实轴、虚轴分别求和。','三项峰值除 √2，再按角度写成 4、j8、−j4 A。','İ = 4 + j4 A，模 √(4² + 4²) = 4√2 A，角 45°。选（1）。','−90° 对应负虚轴。'],
+['两个对称相量先消虚部。','前两项没印模值，按单位相量算，和为 2cos 30° = √3。','第三项在负实轴，合成 √3 − 2√3 = −√3 V。','乘回 √2，u = −√6 sin ωt V，选（2）。','选项（1）方向对，幅值少乘 √2。'],
+['电压相量除以感抗的复数形式。','ZＬ = jωL，1/j = −j。','İ = U̇/(jωL)，滞后电压 90°，选（1）。','选项（3）的点按原图保留在 L 上。电感求电流要除以阻抗。'],
+['先写电容阻抗，再取倒数。','ZＣ = 1/(jωC)，导纳为 jωC。','İ = jωCU̇，电流超前 90°，选（3）。','ωC 是导纳的模，容抗大小为 1/(ωC)。'],
+['先换有效值，再减去电感阻抗角。','U̇ = (10/√2)∠60° V，ZＬ = 5∠90° Ω。','İ = [10/(5√2)]∠(60° − 90°) A = √2∠−30° A，选（3）。','10 V 是峰值，2 A 也是峰值。'],
+['题目只要模。','复阻抗 Z = U̇/İ，取模后相角消失。','|Z| = U/I，单位 Ω，选（2）。','瞬时比 u/i 一般会变，相量比还含相角。'],
+['先写 RC 阻抗，再取模。','Z = R − jXＣ，XＣ = 1/(ωC)。','|Z| = √(R² + XＣ²)，故 I = U/√(R² + XＣ²)，选（3）。','（1）容抗符号反了，（2）把容抗写成了 ωC。'],
+['画出 3、4、5 阻抗三角形。','净电抗 8 − 4 = 4 Ω，|Z| = √(3² + 4²) = 5 Ω。','cos φ = R/|Z| = 3/5 = 0.6，选（2）。净电抗为正，电流滞后。','4/5 算出的是 sin φ。'],
+['先抵消串联的感抗和容抗。','Z = 5 + j5 − j5 = 5 Ω。','U̇ = İZ = 1∠0° × 5 = 5∠0° V，选（1）。','三段电压各 5 V，方向不同，别加成 15 V。'],
+['固定频率，先看 C 在分母。','C 减小，XＣ = 1/(ωC) 增大。','XＬ − XＣ 变小，向容性方向移动，选（3）。','原来若为感性，先是感性减弱，过零后才变容性。'],
+['取端电压相角为 0°，两支路电流反向。','电感电流 −j4 A，电容电流 +j3 A。总电流 −j1 A，I = 1 A，第一空选（2）。','并联两端 U = 4 × 3 = 3 × 4 = 12 V。','Z = 12/(−j1) = j12 Ω = 12∠90° Ω，第二空选（4）。','电流表读数没有相位，别加成 7 A。并联也不能直接加阻抗。'],
+['同电压下，等值感抗和容抗的支路电流抵消。','导纳 1/(j4) + 1/(−j4) = 0 S，只剩 5 Ω 电阻支路。','i = u/5 = 4sin(ωt + 90°) A，选（1）。','瞬时电压直接除以电阻，别再乘 √2。'],
+['先算右侧 RC 并联，再加左侧电感。','Y并 = 1/1 + 1/(−j1) = 1 + j S。Z并 = 1/(1 + j) = 0.5 − j0.5 Ω。','Zab = j1 + 0.5 − j0.5 = 0.5 + j0.5 Ω = (1/√2)∠45° Ω，选（2）。','并联部分是容性，串上电感后总角度转正。']]
+const keys=[2,2,2,1,2,1,3,3,2,3,2,1,3,[2,4],1,2]
+raw.forEach(([id,stem,opts],i)=>{
+let [tip,...steps]=drills[i],pit=steps.pop()
+Q.push([i<5?8:i===10?10:9,id,stem,[ac1,ac2,ac3][i-13]||'',opts,keys[i],tip,steps,pit])
+})
+function doublePick(i,k){
+let a=answers[i]??=[0,0],group=k>2?1:0
+a[group]=k
+let el=document.getElementById('q'+i),key=Q[i][5]
+if(k!==key[group]&&!s.wrong.includes(Q[i][1]))wrong(i)
+el.querySelectorAll('.opts button').forEach((b,j)=>b.className=a.includes(j+1)?key.includes(j+1)?'good':'bad':'')
+el.querySelector('.feedback').textContent=a.map((v,j)=>(j?'Z':'I')+(v===0?' 待选':v===key[j]?' ✓ 正确':' × 再试一次')).join('　')
+}
+
+
+const lastQuestions=[["4.7.1", "在 RLC 串联谐振电路中，增大电阻 R，将使（　　）。", ["谐振频率降低", "电流谐振曲线变尖锐", "电流谐振曲线变平坦"], ["在 L、C 不变时，共振频率由 ω0 = 1/√(LC) 决定", "峰值 U/R 下降，Q = ω0L/R 变小，通带变宽，曲线变平。", "选（3）电流谐振曲线变平坦"]], ["4.7.2", "在 RL 与 C 并联的谐振电路中，增大电阻 R，将使（　　）。", ["谐振频率升高", "阻抗谐振曲线变尖锐", "阻抗谐振曲线变平坦"], ["这里是串联 RL 支路与 C 并联。", "R 增大使损耗增大、谐振不再尖锐；仍有相位谐振时，由总导纳的虚部为零得 ω0² = 1/(LC)−R²/L²，不是频率升高。", "R 过大时也可能不再满足相位谐振条件。", "选（3）阻抗谐振曲线变平坦"]], ["5.2.1", "对称三相负载是指（　　）。", ["|Z1| = |Z2| = |Z3|", "φ1 = φ2 = φ3", "Z1 = Z2 = Z3"], ["复阻抗相等要求阻抗的大小和角度都一样。", "只有大小相等，或只有相角相等，都不够。", "选（3）Z1 = Z2 = Z3"]], ["5.2.2", "在图 5.01 所示的三相四线制照明电路中，各相负载电阻不等。如果中性线在“×”处断开，后果是（　　）。", ["各相电灯中电流均为零", "各相电灯中电流不变", "各相电灯上电压将重新分配，高于或低于额定值，因此有的不能正常发光，有的可能烧坏灯丝"], ["中线断开后，负载星点浮动。", "三相之间仍可能有电流通路，但各支路电压不再由电源相电压钳住。", "不对称负载会发生中性点偏移，可能欠压或过压。", "选（3）各相电灯上电压将重新分配，高于或低于额定值，因此有的不能正常发光，有的可能烧坏灯丝"]], ["5.2.3", "在图 5.01 中，若中性线未断开，测得 I1 = 2 A，I2 = 4 A，I3 = 4 A，则中性线中电流为（　　）。", ["10 A", "6 A", "2 A"], ["纯电阻灯支路的各相电流同各自相电压同相。", "取 L1 为 0°，另外两相为 −120°、+120°。", "两个 4 A电流的虚部相消，实部相加为 2×4·cos120° = −4 A。", "按图，中线箭头指向电源，故 İN = İ1 + İ2 + İ3 = 2 − 4 = −2 A（以 L1 为相位参考）。", "题问有效值的大小，所以填 2 A，不能加成 10 A。", "选（3）2 A"]], ["5.2.4", "在上题中，中性线未断开，L1 相电灯均未点亮，并设 L1 的相电压 U̇1 = 220∠0° V，则中性线电流 İN 为（　　）。", ["0", "8∠0° A", "−4∠0° A"], ["L1 相未点亮，取 İ1 = 0；中线完好，两相仍分别为 4∠−120° 和4∠120° A。", "其和 = 8cos120° = −4 A（直角坐标为 −4 + j0）。", "题目要相量，−4 + j0 A 写成 4∠180° A。", "题中“−4∠0°”是 −1 乘以 4∠0°，不是把有效值大小写成负数。", "选（3）−4∠0° A"]], ["5.2.6", "某楼电灯发生故障，第二层和第三层楼的所有电灯突然都暗淡下来，而第一层楼的电灯亮度未变，试问这是什么原因？这楼的电灯是如何连接的？同时又发现第三层楼的电灯比第二层楼的还要暗些，这又是什么原因？画出电路图。", [], ["符合现象的一种接法： 三层灯组分别接 L1、L2、L3 到中线，同层灯并联。", "通往二、三楼共用中性点 N′ 的中线断开，一楼支路仍接完好的 N。", "二、三楼灯组串接在 L₂、L₃ 的线电压上；若为 380/220 V，两个等效电阻接近，可分别得到约 190 V。", "三楼更暗，在同类灯并按纯电阻近似时，表示三楼分得电压更少、等效电阻更小（例如并联灯更多）。", "电压比约等于两组电阻比；故障只凭此现象不能唯一断定，真实楼宇勿带电排查。"]], ["5.3.1", "在图 5.02 所示三相电路中，有两组对称负载，均为电阻性。若电压表读数为 380 V，则电流表读数为（　　）。", ["76 A", "22 A", "44 A"], ["10 Ω 星形组线电流 = 380/(√3×10) ≈ 21.94 A；30 Ω 三角形组线电流 = √3×380/30 ≈21.94 A。", "两组同一线的电流同相，直接相加 ≈ 43.88 A。", "也可把三角形折算成每相 10 Ω 的等效星形。", "选（3）44 A"]], ["5.4.1", "对称三相电路的有功功率 P = √3 ULILcos φ，其中 φ 角为（　　）。", ["线电压与线电流之间的相位差", "相电压与相电流之间的相位差", "线电压与相电压之间的相位差"], ["公式源自 P = 3U相I相cos φ", "可把电压、电流的有效值换成线量，但 φ 还是同一负载相的电压与电流之差。", "选（2）相电压与相电流之间的相位差"]], ["7.2.1", "三相异步电动机转子的转速总是（　　）。", ["与旋转磁场的转速相等", "与旋转磁场的转速无关", "低于旋转磁场的转速"], ["按本题的正常电动运行讨论，需要正转差才能在转子中感应电流并产生维持负载的电磁转矩", "发电状态不属于本题语境。", "选（3）低于旋转磁场的转速"]], ["7.2.2", "某 50 Hz 的三相异步电动机的额定转速为 2 890 r/min，则其转差率为（　　）。", ["3.7%", "0.038", "2.5%"], ["50 Hz 下最接近且略高于 2 890 r/min 的同步转速为 3 000 r/min（两极），s = (3000−2890)/3000 =3.67%，四舍五入为 3.7%。", "选（1）3.7%"]], ["7.2.3", "某 60 Hz 的三相异步电动机，其额定转速为 1 720 r/min，则其额定转差率为（　　）。", ["4.4%", "4.6%", "0.053"], ["60 Hz 四极时 n0 = 60×60/2 = 1 800 r/min，s = (1800−1720)/1800 = 4.44%，约 4.4%。", "选（1）4.4%"]], ["7.2.4", "在图 7.01 所示的三相笼型异步电动机中，（　　）与图(a)的转子转向相同。", ["图(b)", "图(c)", "图(d)"], ["(a) 的 1→2→3 与 (c) 的 3→1→2 只是循环换位，相序相同。", "(b)、(d) 都相当于对调两根相线，方向相反。", "选（2）图(c)"]], ["7.4.11", "已知 Y132S-4 型三相异步电动机的额定技术数据如下：@TABLE@电源频率为 50 Hz。试求额定状态下的转差率 sN、电流 IN 和转矩 TN，以及起动电流 Ist、起动转矩 Tst、最大转矩 Tmax。", [], ["型号末尾的 4 是极数，极对数 p = 2。同步转速 n0 = 60×50/2 = 1 500 r/min，故 sN =(1500−1440)÷1500 = 0.04。", "铭牌 5.5 kW 是轴输出功率。额定输入功率 P1N = 5 500/0.855 ≈ 6 432.75 W。由 P1N = √3 UNINcosφ 得IN = 6 432.75/(√3×380×0.84) ≈ 11.64 A。这里取线电压与线电流。", "轴角速度为 2π×1 440/60 rad/s，故 TN = 5 500/(2π×1 440/60) ≈ 36.47 N·m。算轴转矩用轴输出功率，不用输入功率。", "按铭牌倍数求：Ist = 7IN，Tst = 2TN，Tmax = 2.2TN。保留未舍入数值到最后一步。", "自检：额定转速略低于同步转速、输入功率大于输出功率、最大转矩大于题给起动转矩。", "sN = 4%；IN ≈ 11.64 A；TN ≈ 36.47 N·m；Ist ≈ 81.45 A；Tst ≈ 72.95 N·m；Tmax ≈ 80.24 N·m。"]], ["7.5.2", "三相异步电动机在满载时起动的起动电流与空载时起动的起动电流相比，（　　）。", ["前者大", "前者小", "两者相等"], ["同一电压和连接方式下，刚合闸时无论机械负载大小，转子均静止、s = 1，起动电流近似相等。", "重载可能让大电流持续更久，不代表初始值更大。", "选（3）两者相等"]], ["7.8.1", "三相异步电动机铭牌上所标的功率是指它在额定运行时的（　　）。", ["视在功率", "输入电功率", "轴上输出的机械功率"], ["铭牌额定功率为轴端的机械输出，若算电网输入，要除以效率。", "7.4.11 就用到了这个区别。", "选（3）轴上输出的机械功率"]]]
+const lamps=fig(239,[0,1,2].map(i=>{
+let y=42+i*40,x=329-i*81
+return line('M27 '+y+'H350M43 '+(y-5)+'h26v10H43Z M'+x+' '+y+'V210h-13m-32 0h-13V162')+dot(x,y)+dot(x-58,162)+o(x-29,210,16)+line('M'+(x-40)+' 199l22 22m0-22-22 22')+t(14,y+5,['L₁','L₂','L₃'][i])+t(94,y-9,['İ₁ →','İ₂ →','İ₃ →'][i])
+}).join('')+line('M27 162H350M44 155l14 14m0-14-14 14')+t(14,167,'N')+t(91,153,'← İɴ'),'图 5.01 · 中线电流指向电源')
+const fault=fig(185,[36,96,156].map((y,i)=>t(18,y+6,['L₁','L₂','L₃'][i])+line('M36 '+y+'H82v-17h125v34H82v-17M207 '+y+'H'+(i?263:329))+o(32,y,3)+t(145,y+6,['一','二','三'][i]+'楼并联灯组')).join('')+line('M329 36V126H313M263 96V156M263 126H279M288 118l16 16m0-16-16 16')+dot(263,126)+dot(329,126)+t(252,117,'N′')+t(344,131,'N')+t(308,170,'中线断开'),'5.2.6 · 故障示意，按解析绘制')
+const delta=line('M0 0h22m36 0h22M22 -6h36v12H22Z')
+const rot=(x,y,a)=>'<g transform="translate('+x+' '+y+') rotate('+a+')">'+delta+'</g>'
+const mixed=fig(255,[30,65,100].map((y,i)=>t(13,y+6,['L₁','L₂','L₃'][i])+line('M25 '+y+(i?'H354':'H64M96 30H354')+'M'+(262+i*39)+' '+y+'V151')+rot(262+i*39,151,90)+dot(262+i*39,y)).join('')+line('M46 30V148H64M96 148H115V65M136 30V231M176 65V162M216 100V231M262 231H340')+rot(136,231,0)+rot(136,231,-60)+rot(216,231,-120)+o(80,30,16)+o(80,148,16)+t(80,36,'A')+t(80,154,'V')+t(176,141,'30 Ω')+t(281,138,'10 Ω')+dot(46,30)+dot(115,65)+dot(136,30)+dot(176,65)+dot(216,100),'图 5.02 · 每组内三相电阻相同')
+const motors=fig(182,['123','132','312','321'].map((seq,i)=>{
+let x=43+91*i
+return [...seq].map((n,k)=>{let u=x+24*(k-1);return t(u,19,'L'+'₀₁₂₃'[n])+o(u,31,3)+line('M'+u+' 34V'+(k===1?82:92))+t(u-9,k===1?68:79,['U₁','V₁','W₁'][k]).replace('font-size="16"','font-size="12"')}).join('')+o(x,116,34)+o(x,116,21)+t(x,115,'M')+t(x,131,'3~')+t(x,174,'('+ 'abcd'[i]+')')
+}).join('')+line('M83 116q0 16-10 28l2-9m-2 9 9-3')+t(94,127,'n'),'图 7.01 · 按 U₁、V₁、W₁ 顺序读相线')
+const resonance=fig(205,line('M36 16V170H342M36 170C154 163 159 36 181 36S208 163 337 167M36 170C97 161 129 102 181 102S266 158 337 167')+'<path d="M181 36V170" stroke="currentColor" stroke-dasharray="4 5"/>'+t(17,24,'I')+t(342,191,'f')+t(181,191,'f₀')+t(240,47,'R 小')+t(252,102,'R 大'),'串联电流曲线 · U、L、C 固定')
+const spectrum=fig(175,line('M30 15V135H340M69 135V93M144 135V29M219 135V75M294 135V102')+[69,144,219,294].map((x,i)=>dot(x,[93,29,75,102][i],5)+t(x,158,['直流','f','2f','3f'][i])).join('')+t(72,23,'有效值'),'频谱示例 · 同频先合成，异频平方加')
+const wiring=fig(193,line('M87 94V65m-6 0h12V39H81ZM87 39V22M87 94L25 152M87 94L149 152M262 28L200 150H324Z')+dot(87,94,4)+t(103,91,'N')+t(87,179,'Y · 星形')+t(262,179,'Δ · 三角形')+[[56,123,-43],[118,123,43],[231,89,-63],[293,89,63],[262,150,0]].map(([x,y,a])=>'<rect x="-15" y="-6" width="30" height="12" transform="translate('+x+' '+y+') rotate('+a+')" fill="var(--bg)" stroke="currentColor" stroke-width="2"/>').join(''),'看公共点认 Y，首尾闭合认 Δ')
+const meters=fig(213,[38,102,166].map((y,i)=>t(18,y+5,['L₁','L₂','L₃'][i])+line('M32 '+y+(i===1?'H286':'H99M141 '+y+'H286'))+(i===1?'':o(120,y,21)+t(120,y+6,i?'W₂':'W₁'))).join('')+line('M120 59V102M120 145V102M286 17h52v172h-52Z')+dot(120,102)+t(312,84,'三相')+t(312,114,'负载'),'两表法简图 · L₂ 作两只电压线圈的公共端')
+L.push(
+['谐振与频率特性','串联看阻抗虚部，并联看导纳虚部。电阻增大，峰变钝。',[
+['ω₀ = 1/√(LC)　 f₀ = ω₀/(2π)','串联 RLC。ω₀ 用 rad/s，f₀ 用 Hz，L 用 H，C 用 F。谐振时 XＬ = XＣ。'],['I₀ = U/R　 Q = ω₀L/R','串联谐振。U 用 V，R 用 Ω，I₀ 用 A。品质因数 Q 无单位，带宽 Δf = f₀/Q。'],['ω₀² = 1/(LC) − R²/L²','串联 RL 支路并 C，令总导纳虚部为零。右端大于零才有正的相位谐振频率。']],
+['看电阻在哪条支路，圈出串联或并联。','串联令 XＬ − XＣ = 0，并联写各支路导纳再令虚部之和为零。','问曲线就算 Q 和带宽。串联固定 U 时，R 越大，峰越低、带越宽。'],
+['串联谐振时 UＬ = UＣ = QU，单个元件电压可能超过总电压。','串联 RLC 改 R 不改 f₀。RL 支路并 C 要扣掉 R²/L²。'],resonance,
+'串联 R = 10 Ω，L = 0.1 H，C = 10 μF，U = 20 V。求谐振时的电感电压。','ω₀ = 1/√(0.1 × 10⁻⁵) = 1000 rad/s。I₀ = 2 A，XＬ = 100 Ω，故 UＬ = 200 V。'],
+['非正弦周期电路','直流单算，各次谐波分开算。求有效值平方加，求有功按同频配对。',[
+['ωₖ = kω₁　 XＬₖ = kω₁L','k 为正整数，ω₁ 为基波角频率（rad/s）。XＣₖ = 1/(kω₁C)，电抗单位 Ω。'],['I = √(I₀² + I₁² + I₂² + …)','I₀ 是直流分量（A），Iₖ 是各次谐波有效值（A）。电压 U（V）同算。'],['P = U₀I₀ + Σ UₖIₖ cos φₖ','P 用 W。φₖ 为同次电压与电流的相位差。总功率因数 λ = P/(UI)。']],
+['按频率分组。同频先合相量，直流稳态用电感短路、电容开路。','每个频率代入自己的阻抗，求各次电流有效值与相位。','求总有效值就平方求和开根。写瞬时式就把各次峰值和相位带回去相加。'],
+['直流项不除 √2。只有正弦项的峰值才除 √2。','不同频率别塞进同一个相量。三次谐波的容抗只有基波的 1/3。'],spectrum,
+'i = 3 + 4√2 sin ωt + 12√2 sin 3ωt A。求有效值和 2 Ω 电阻的功率。','直流 3 A，基波 4 A，三次 12 A。I = √(9 + 16 + 144) = 13 A，P = 13² × 2 = 338 W。'],
+['三相电路与中线','星形线压大，三角线流大。中线电流看相量和。',[
+['Y　U线 = √3 U相　I线 = I相','对称三相，电压 V、电流 A。正序下 U̇₁₂ 超前 U̇₁N 30°。'],['Δ　U线 = U相　I线 = √3 I相','对称负载，正序下 İ₁ 滞后 İ₁₂ 30°。对称 Δ 转 Y 时 ZＹ = ZΔ/3（Ω）。'],['İɴ = İ₁ + İ₂ + İ₃','中线箭头指回电源。纯阻性负载取相角 0°、−120°、+120°。对称时和为零。']],
+['先看 Y 还是 Δ，再看中线通断。','把线电压换成每相实际电压，用相电压除以相阻抗。','相电流换线电流。问中线就把三个复数相加，问读数再取模。'],
+['不对称星形负载断中线会发生星点偏移，别再套 220 V。中线严禁单独装熔断器。','对称要求三相阻抗的模和角都相同。'],wiring,
+'对称 Δ 接法，线电压 380 V，每相电阻 38 Ω。求相电流与线电流。','每相直接承受 380 V，I相 = 380/38 = 10 A，I线 = √3 × 10 ≈ 17.32 A。'],
+['三相功率与测量','线电压乘线电流配 √3，相电压乘相电流配 3。功率角只看同一相负载。',[
+['P = 3U相I相 cos φ','对称正弦三相负载。φ 为同相支路电压与电流相位差，有功 P 用 W。'],['S = √3 U线I线　 P = S cos φ','线电压用 V，线电流用 A。S 用 VA，Q = S sin φ 用 var，感正容负。'],['P = W₁ + W₂','三相三线制两表法。W₁、W₂ 是带正负号的功率表读数（W）。']],
+['标线量、相量，核对负载是否对称。','对称用 √3 公式，不对称逐相计算有功后相加。','两表读数代数相加。若题给反接后的正读数，先还原负号。'],
+['别取线电压与线电流的夹角。','功率表反偏后换向读数，计算总功率要带回负号。','电机铭牌 kW 是轴输出，求输入要除以效率。'],meters,
+'两表法中第一表读 2.6 kW，第二表反接电压线圈后读 0.4 kW。求总有功。','还原第二表读数 −0.4 kW，P = 2.6 − 0.4 = 2.2 kW。'])
+
+const motorCard=()=>'<section><h2>附加专题 · 三相异步电动机</h2><b>先认极对数，再分输入和输出。循环换位同向，对调两相反向。</b><div class=formula>n₀ = 60f/p　 s = (n₀ − n)/n₀</div>f 用 Hz，p 是极对数。同步转速 n₀、转子转速 n 用 r/min。正常电动运行 0 &lt; s &lt; 1。<div class=formula>Iɴ = P₂/(√3 Uɴ η cos φ)</div>轴输出 P₂ 用 W，线电压 Uɴ 用 V，线电流 Iɴ 用 A。效率 η 代小数。<div class=formula>Tɴ ≈ 9550 P₂(kW)/n</div>转矩单位 N·m。起动值和最大值按铭牌倍数乘额定值。<div class=warn>四极用 p = 2。转差率分母用同步转速。求轴转矩用额定轴速。</div></section>'
+const plate='<div style="overflow:auto"><table style="width:100%;text-align:left">'+[['功率','5.5 kW','转速','1 440 r/min'],['电压','380 V','效率','85.5%'],['功率因数','0.84','Ist/IN','7'],['Tst/TN','2','Tmax/TN','2.2']].map(row=>'<tr>'+row.map((v,i)=>'<td style="padding:5px;border-bottom:1px solid var(--line)">'+(i%2?'<b>'+v+'</b>':v)+'</td>').join('')+'</tr>').join('')+'</table></div>'
+const finalTips=[
+['看 R 怎么影响品质因数。','串联时频率公式里没有 R。'],
+['先认清 RL 在同一条支路。','R 太大时会失去正频率的相位谐振。'],
+['把每相阻抗写成模和角。','只比模会漏掉阻抗角。'],
+['断中线后，先找负载公共点。','中线断开，三根相线之间仍有回路。'],
+['以 L₁ 为实轴，先合成两支 4 A。','问电流大小取模，别把三个表读数相加。'],
+['先令第一相电流为零，保留其余两相相角。','这次要相量，负实轴要写出方向。'],
+['一楼亮度不变，先画一楼单独回 N 的路径。','两组串联，等效电阻小的那组分压少。题中现象只能支持一种可能解释。'],
+['两个负载分别求线电流，再合成电流表读数。','同为对称纯阻负载才可在这里直接加大小。'],
+['从每相功率乘 3 还原公式。','√3 只负责线量和相量大小的换算，别给 φ 多算 30°。'],
+['看转子和旋转磁场有没有相对运动。','发电状态不在本题范围内。'],
+['从 50 Hz 的同步转速档里找略高于额定值的一档。','分母写 3000，别写 2890。'],
+['先用 60 Hz 算四极同步转速。','别照搬 50 Hz 的 1500 r/min。'],
+['按 U₁、V₁、W₁ 依次读三根相线。','循环移位保持相序，只交换两根才反向。'],
+['把铭牌功率分两路用。求电流先除效率，求转矩直接用轴输出。','起动电流用未舍入的额定电流乘 7，别用 11.64 直接乘。'],
+['比较刚合闸这一瞬间的转差率。','重载会延长起动时间，题目只问起动电流。'],
+['先分清轴端和电网端。','求电网输入用 P₁ = P₂/η。']]
+lastQuestions.forEach(([id,stem,opts,steps],i)=>{
+let [tip,pit]=finalTips[i],graphic=({'5.2.2':lamps,'5.2.3':lamps,'5.2.4':lamps+'<small>沿用 5.2.3　中线完好，第二、三相各 4 A，灯组按纯电阻处理。</small>','5.3.1':mixed,'7.2.4':motors})[id]||''
+if(id==='7.4.11')stem=stem.replace('@TABLE@',plate)
+if(id==='5.2.6')steps.push(fault)
+Q.push([i<2?11:i<8?13:14,id,stem,graphic,opts,[3,3,3,3,3,3,0,3,2,3,1,1,2,0,3,3][i],tip,steps,pit])
+})
+
+
+let s={done:[],wrong:[],dark:false},saved=true
+try{Object.assign(s,JSON.parse(localStorage.getItem('eeSprint1')))}catch{saved=false}
+let mode=0,ch=1,errors=false,answers={},opened=new Set()
+const num=n=>String(n).padStart(2,'0'),btn=(v,f,c='')=>'<button class="'+c+'" onclick="'+f+'">'+v+'</button>',toggle=(a,n)=>a.includes(n)?a.splice(a.indexOf(n),1):a.push(n)
+function save(){try{localStorage.setItem('eeSprint1',JSON.stringify(s))}catch{saved=false}bar()}
+function go(m,n=ch,e=false){mode=m;ch=n;errors=e;answers={};opened.clear();render();window.scrollTo(0,0);let cur=side.querySelector('.list .active');if(cur){let list=cur.parentNode;list.scrollLeft=cur.offsetLeft-list.offsetLeft-15;if(innerWidth>850)side.scrollTop=Math.max(0,cur.offsetTop-side.clientHeight+120)}}
+function bar(){
+document.body.classList.toggle('dark',s.dark)
+theme.textContent=s.dark?'☀ 浅色':'☾ 深色'
+modes.innerHTML=['完整复习','1 小时急救','刷题与错题本'].map((a,i)=>btn(a,'go('+i+')',mode===i?'active':'')).join('')
+side.innerHTML='<div class=row><b>复习进度</b><i>'+s.done.length+' / 14 讲</i></div><progress max=14 value="'+s.done.length+'"></progress><small>电工学 · 14 讲 / 38 道圈题</small><div class=list>'+L.map((l,i)=>btn(num(i+1)+'　'+['参考方向与功率','定律与电位','串并联与电源','支路与结点','叠加与戴维南','换路定则','一阶三要素','正弦量与相量','RLC 阻抗','功率因数','谐振与频率','非正弦周期电路','三相与中线','三相功率与电机'][i]+(s.done.includes(i+1)?' ✓':''),'go(mode,'+(i+1)+')',ch===i+1&&!errors?'active':'')).join('')+'</div><hr>'+btn('错题本　'+s.wrong.length+' 题','go(2,ch,true)',errors?'active':'')+'<small id=notice>'+(saved?'':'浏览器禁用了本地保存')+'</small>'
+}
+theme.onclick=()=>{s.dark=!s.dark;save()}
+function mark(){toggle(s.done,ch);save();document.getElementById('check').textContent=label()}
+function label(){return s.done.includes(ch)?'✓ 已掌握 · 撤销':'○ 标为已掌握'}
+function wrong(i){toggle(s.wrong,Q[i][1]);save();if(errors)render();else document.getElementById('w'+i).textContent=wl(i)}
+const wl=i=>s.wrong.includes(Q[i][1])?'✓ 移出错题本':'＋ 未掌握 · 加入错题本'
+function pick(i,k){
+if(Array.isArray(Q[i][5]))return doublePick(i,k)
+answers[i]=k;let q=Q[i],ok=k===q[5]
+if(!ok&&!s.wrong.includes(q[1]))wrong(i)
+let el=document.getElementById('q'+i)
+el.querySelectorAll('.opts button').forEach((b,j)=>b.className=j+1===k?(ok?'good':'bad'):'')
+el.querySelector('.feedback').textContent=ok?'✓ 答对了':'选错了，已加入错题本。再试一次或展开解析。'
+}
+function qa(q){let [n,id,stem,g,opts,key,tip,steps,pit]=q,i=Q.indexOf(q)
+return '<section class=qa id=q'+i+'><div class=row><b><i>'+id+'</i>　'+(Array.isArray(key)?'双空 · 各选一项':key?'单选':id==='5.2.6'?'故障分析与绘图':'计算')+'</b><span id=action'+i+'>'+btn(wl(i),'wrong('+i+')')+'</span></div><p>'+stem+'</p>'+g+'<div class=opts>'+opts.map((x,j)=>(Array.isArray(key)&&j%2===0?'<h3>'+(j?'第二空 · Z':'第一空 · I')+'</h3>':'')+btn('（'+(j+1)+'） '+x,'pick('+i+','+(j+1)+')')).join('')+'</div><small class=feedback></small><details><summary>考场满分解析</summary><div class=answer><b>破题　</b>'+tip+steps.map((x,j)=>x.startsWith('<figure>')?x:'<p>'+ (j+1)+'. '+x+'</p>').join('')+'<div class=warn>易错　'+pit+'</div></div></details></section>'}
+function render(){
+bar()
+let [title,memo,fs,steps,pits,svg,ex,sol]=L[ch-1],qs=Q.filter(q=>errors?s.wrong.includes(q[1]):q[0]===ch)
+content.innerHTML=(errors?'<section class=hero><h1>错题本 · '+qs.length+' 题</h1>答对后可手动移出。'+btn('返回本讲','go(2)')+'</section>':'<section class=hero><div class=row><small>'+(ch<6?'直流电路':ch<8?'暂态电路':ch<12?'单相交流':ch===12?'非正弦周期电路':'三相电路')+'　 /　 第 '+num(ch)+' 讲</small><button id=check onclick="mark()">'+label()+'</button></div><h1>'+title+'</h1>'+(mode===2?'老师圈题　·　先做再看解析':memo)+'</section>')+
+(mode===2?'':'<section><h2>公式与符号速查</h2><div class=grid style="'+(mode===1?'display:block':'')+'"><div>'+fs.map(([f,d])=>'<div class=formula>'+f+'</div><small>'+d+'</small>').join('')+'</div>'+(mode===1?'':svg)+'</div>'+(mode===1?'':'<hr><h2>解题三板斧</h2>'+steps.map((x,j)=>'<p><i>0'+(j+1)+'</i>　'+x+'</p>').join(''))+'<div class=warn><b>⚠ 高危雷区</b>'+pits.map(x=>'<div>· '+x+'</div>').join('')+'</div></section>')+
+(ch===14&&!errors&&mode!==2?motorCard():'')+
+(mode===1?'':(errors?'':'<h2 class=title>本讲实战　<small>老师圈题 '+qs.length+' 道</small></h2>')+(qs.length?qs.map(q=>(q[1]==='7.2.1'&&!errors?'<h2 class=title>附加专题 · 电机 7 题</h2>':'')+qa(q)).join(''):errors?'<section>暂无错题。选错会自动收录，计算题可手动加入。</section>':'<section>本讲没有独立圈题。'+(ch>5?'':btn(ch===3?'用分压练 1.7.1':'用结点法练 2.7.10','go(mode,'+(ch===3?2:5)+')'))+'</section>')+(mode===0||(!qs.length&&!errors)?'<section><b>自编快练</b><p>'+ex+'</p><details><summary>看解法</summary>'+sol+'</details></section>':''))+
+(errors?'':'<div class=row>'+btn('← '+(ch===1?'第 14 讲':'上一讲'),'go(mode,'+(ch===1?14:ch-1)+')')+'<small>还剩 '+(14-s.done.filter(n=>n<=14).length)+' 讲</small>'+btn(ch===14?'回到第 01 讲':'下一讲 →','go(mode,'+(ch===14?1:ch+1)+')','active')+'</div>')
+content.querySelectorAll('.qa .row button').forEach(b=>b.id=b.parentNode.id.replace('action','w'))
+}
+render()
+</script></html>
+
+
