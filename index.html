@@ -95,6 +95,19 @@ body{--teal:#007566}body.dark{--teal:#58d9bc}
 #sketch figcaption{max-width:520px;margin:10px auto 2px;text-align:left;font-size:15px;line-height:1.65}
 #sketch small{display:block;text-align:right}
 @media(max-width:500px){#sketch{margin-inline:-9px}#sketch button{padding:7px 10px}}
+#labControls label{display:block;font-size:14px;color:var(--mut)}
+#labControls input{display:block;width:100%;margin:8px 0 15px;accent-color:var(--blue)}
+#labControls output{float:right;color:var(--blue);font-weight:700}
+.bandpick,.stages{display:flex;gap:5px;margin:8px 0;flex-wrap:wrap}
+.bandpick label{flex:1}
+.bandpick select{display:block;background:var(--paper);border:1px solid var(--line);color:var(--ink);font-size:16px;border-radius:8px;padding:8px 1px;width:100%}
+.stages button{font-size:14px;padding:5px 8px}
+#labNote:not(:empty),.given{padding:12px;background:var(--soft);border-radius:10px;margin:10px 0}
+#labNote table{width:100%;font-size:14px;text-align:center;font-variant-numeric:tabular-nums;margin-bottom:10px}
+#labNote .emph{color:var(--blue);font-weight:bold;background:var(--paper)}
+.walk h3{margin:24px 0 12px;color:var(--blue);border-top:1px solid var(--line);padding-top:16px}
+.walk ol{padding-left:24px}.walk li{padding:6px 0 8px 4px}.walk li::marker{font-weight:bold;color:var(--blue)}
+.walk details{margin-bottom:24px}
 </style>
 <header><div class=wrap><b><i>ϟ</i> 电学手记 · 期末冲刺</b><nav id=modes></nav><button id=theme></button></div></header>
 <main><aside id=side></aside><article id=content></article></main><div id="draft" role="region" aria-label="随题草稿" hidden>
@@ -355,7 +368,7 @@ function respond(k){
  tried[topic]=k
  const ok=k===topics[topic][7]
  content.querySelectorAll('.opts button').forEach((b,j)=>b.className=j+1===k?(ok?'good':'bad'):'')
- document.getElementById('reply').innerHTML=(ok?'✓ 答对了。':'再想一步。正确的是选项 '+topics[topic][7]+'。')+reviewMath(topics[topic][8])
+ document.getElementById('reply').innerHTML=(ok?'✓ 答对了。':deepLessons[topic][k<topics[topic][7]?7+k:6+k]+'<br>正确的是选项 '+topics[topic][7]+'。')+reviewMath(topics[topic][8])
  side.querySelector(".list .active").textContent=num(topic+1)+"　"+topics[topic][0]+(ok?" ✓":"")
 
 }
@@ -366,10 +379,244 @@ const views=[
  ['低通','高通','带通'],['正序 ABC','负序 ACB','线电压 AB'],['星形 Y','三角形 Δ'],
  [],['小电阻','大电阻'],['结点电流','左回路','外回路'],['感性','容性'],[]
 ]
+// 每讲依次给出读题、推导、完整例题、变式及两个常见误判。
+const deepLessons=[
+[
+'拿到实物，两头看起来都能读，怎么确定方向？',
+'先找与其他环间距较大的那一环，通常是误差环。金、银不能作首位有效数字，看到它们在一端，一般将这一端朝右。五环电阻的误差环常是棕色，棕色也能表示 1，这时要结合间距判断。两种方向都说得通时，单凭颜色无法唯一确定。',
+'为什么同一条红色色环，有时读 2，有时读 100？',
+'把色环看成科学计数法。最后一环管误差，倒数第二环管 10 的指数，前面的环按十进制拼在一起。红在数字位写 2，在倍率位写 10²，在误差位表示 ±2%。黑在中间是占位的 0，不能删掉。金、银作倍率分别是 10⁻¹、10⁻²，专门用来表示小阻值。',
+'棕、黑、黑、红、棕。实测 10.08 kΩ，是否在允许范围内？',
+'先遮住最后两环。棕黑黑是三位有效数字 100，两个黑环都要写。|揭开红环，100 × 10² = 10 000 Ω = 10 kΩ。最后的棕环给出 ±1%。|允许偏差 = 10 kΩ × 0.01 = 0.10 kΩ。所以下限 9.90 kΩ，上限 10.10 kΩ。10.08 kΩ 落在区间内。|反算相对偏差 (10.08 − 10) / 10 = 0.8%，小于 1%，结论一致。',
+'倒过来考，4.7 Ω、±5% 的四环电阻怎么配色？',
+'四环要先凑两位数字。把 4.7 写成 47 × 0.1，4 是黄，7 是紫，0.1 用金，±5% 也用金。答案是黄紫金金。两个金环的作用不同。',
+'470 Ω 对应 47 × 10。再看第三环，红对应指数 2。','47 kΩ 要乘 1000，倍率环得是橙色。'
+],[
+'为什么一个电压源能换成电流源？',
+'把电源和内阻装进一个盒子，只留上端 a 和下端 b。规定 U = Vₐ − Vᵦ，负载电流 I 从 a 流出。外接负载能观察到的是端口电压和电流的对应关系。只要对每个负载，这条关系都相同，就能替换整个盒子。',
+'怎么从电路推出来，不背箭头口诀？',
+'电压源上正下负，串联电阻 R 上降了 IR，所以 U = Uₛ − IR。换成向上注入的电流源后，结点 a 收到 Iₛ，其中 I 送给外部，剩下 Iₛ − I 沿并联电阻向下。于是 U = (Iₛ − I)R。比较两式，令 IₛR = Uₛ 即可。若把箭头画反，开路时 a 就成了低电位。',
+'18 V 串 6 Ω，外接 3 Ω。变换后求负载电流，并检查内阻功耗。',
+'先圈出只含 18 V 和 6 Ω 的部分。它们中间没有其他支路，能整体变换。外接的 3 Ω 原地保留。|等效源 Iₛ = 18 / 6 = 3 A，6 Ω 并在源两端。3 A 在 6 Ω 和 3 Ω 间分流。|负载分到 I = 3 × 6 / (6 + 3) = 2 A，端口电压 U = 2 × 3 = 6 V。原图直接算 18 / (6 + 3) 也得 2 A。|原内阻功耗 2² × 6 = 24 W。变换后内阻只有 1 A，功耗为 6 W。两图负载都消耗 12 W，内部功率却不同。',
+'理想电压源直接并着一只电阻，能套 Uₛ/R 吗？',
+'不能。那只电阻没有串在输出路径上，端口电压仍被理想电压源固定。检查条件时要认结点，画在电源旁边不代表串联。',
+'箭头向下时，开路后电阻中的电流向上，上端会变成负端。','伏除以欧才是安。12 × 4 的单位也对不上。'
+],[
+'电路好几条支路，我到底该拆哪一条？',
+'先找到题目要研究的负载，把它的两个接线点标成 a、b。只拆这一个负载，其余电路仍是一个有源二端网络。开路说的是外部负载电流为零，网络内部仍可能有闭合回路。先定 Uₐᵦ 的正方向，算出负数时保留符号。',
+'为什么求内阻时，电压源短接、电流源断开？',
+'求等效内阻要把独立源的给定值置零。理想电压源为 0 V，意味着两端等电位，相当于导线。理想电流源为 0 A，意味着支路无电流，相当于断路。源旁边真实存在的电阻仍要保留。若有受控源，保留控制关系，在端口加测试源，按流入网络的电流算 Rₜ = U测 / I测。',
+'18 V 经 3 Ω 接到 a，a 经 6 Ω 接 b，b 接电源负端。另在 ab 接 4 Ω，求它的电流。',
+'拆掉 4 Ω 后，3 Ω 和 6 Ω 仍构成回路。内部电流 18 / 9 = 2 A，故 U开 = 2 × 6 = 12 V。|把 18 V 源短接，3 Ω 的左端与 b 合并。两只电阻都跨 ab，Rₜ = 3 × 6 / 9 = 2 Ω。|把整个网络换成 12 V 串 2 Ω，接回 4 Ω。I负载 = 12 / (2 + 4) = 2 A，方向 a 到 b。|端电压 U = 2 × 4 = 8 V。再用 U开 − IRₜ = 12 − 4 = 8 V 复核。注意两步中出现的 2 A 属于不同电路。',
+'换成 10 Ω 负载，要把前两步重算一遍吗？',
+'不用。外部负载改变时，原网络的 U开 和 Rₜ 不变。新电流 12 / (2 + 10) = 1 A，新端电压 10 V。负载越大，电流越小，内阻压降越小，端电压越接近开路电压。',
+'6 Ω 是把 2 Ω 和 4 Ω 串加了。关源后请再沿导线标一次结点。','4 Ω 漏掉了上臂。电源短路后，2 Ω 仍连接在端口两端。'
+],[
+'0⁻、0⁺ 和 ∞ 到底要画几张图？',
+'画三张。0⁻ 看开关动作前，题目给出直流稳态时才可把电容断开、电感短接。0⁺ 先改接线，再把原来的电容电压、电感电流带过来。∞ 看新接法稳定以后的状态，稳定直流下再次用电容开路、电感短路。开关位置与储能状态要分开处理。',
+'为什么偏偏这两个量不能突变？',
+'按关联参考方向，i<sub>C</sub> = C du<sub>C</sub>/dt，u<sub>L</sub> = L di<sub>L</sub>/dt。想让电容电压在零时间内跳一截，就要出现冲激电流。电感电流跳变同样需要冲激电压。普通有限激励换路题里，连续的是 u<sub>C</sub> 和 i<sub>L</sub>。电容电流、电感电压都可以立刻改变。',
+'电容原来上正下负 6 V。换路后上端经 4 Ω 接到 −2 V，下端接地。求初始电流和变化方向。',
+'统一参考方向。电容上端对地为正，电流从 −2 V 一侧经电阻指向电容上端。|0⁺ 时上端仍为 +6 V，电阻沿参考方向的电压是 −2 − 6 = −8 V。|i(0⁺) = −8 / 4 = −2 A。实际电流从电容上端流出，所以电容电压开始下降。|最终电阻无压降，u<sub>C</sub>(∞) = −2 V。若 C = 0.5 F，时间常数 4 × 0.5 = 2 s，故 u<sub>C</sub>(t) = −2 + 8e^(−t/2) V。代入零和无穷都吻合。',
+'若换成原有 2 A 的电感，换路后只与 5 Ω 电阻组成闭合回路呢？',
+'电感原电流保持 2 A，电阻立即有 10 V 压降。按电流流入电感的一端为正，回路中 u<sub>L</sub> + 10 = 0，所以 u<sub>L</sub>(0⁺) = −10 V。此时电感正在释放能量。',
+'5 A 对应初始电压为零。这里电容已经带有 4 V。','把换路后的最终稳态提前用了。刚换路时电阻两端仍有电压。'
+],[
+'看到波形，先找峰值还是先找相位？',
+'先标纵轴的峰值，再找两个相邻同向过零点之间的时间 T。相邻的上升过零点和下降过零点只隔半个周期。由 f = 1/T、ω = 2π/T 先写好时间项。最后看 t = 0 的高度和上升、下降方向来确定初相。',
+'初始值相同，怎样分清两个候选角？',
+'用正弦基准时，i(0)/Iₘ = sinψ，斜率的符号由 cosψ 决定。起点上升选余弦为正的角，起点下降选余弦为负的角。若图上给了上升过零时刻 t₀，可直接写 i = Iₘ sin[ω(t − t₀)]，右移对应负初相。',
+'峰值 10 A，周期 20 ms，起点为 5 A 且正在下降。求表达式以及 5 ms 时的值。',
+'20 ms = 0.020 s，f = 50 Hz，ω = 100π rad/s。题给峰值，无需再乘 √2。|sinψ = 5 / 10 = 0.5，有 30°、150° 两种可能。起点下降，cosψ 要为负，选 150°。|换成弧度，i = 10 sin(100πt + 5π/6) A。若题目改用余弦，等价写法为 10 cos(100πt + π/3) A。|5 ms 为四分之一周期，相位前进 90°，得到 10 sin240° = −5√3 A。起初下降，随后过零，符号符合波形。',
+'若同频电压初相 −170°，电流初相 +170°，谁超前？',
+'先确保二者都用正弦或都用余弦。电压减电流得 −340°，加 360° 化到常用区间得 +20°。电压超前电流 20°。',
+'5 A 是有效值，瞬时值还要先换成峰值，再乘初相的正弦。','7.07 A 是峰值，起点只有峰值的一半。'
+],[
+'相量图上为什么能把交流电压画成一根不动的箭头？',
+'同频正弦量一起旋转，彼此之间的夹角不变。把共同的转动拿掉，就只剩长度和相对方向。这里长度统一用有效值。串联电路每个元件通过同一个电流，因此选电流为 0°，所有电压都相对它画。若题目指定了其他参考相位，最后把整张图一起转回去。',
+'电感乘 j，电容为什么反而乘 −j？',
+'正弦求导会超前 90°。电感满足 u<sub>L</sub> = L di/dt，故电压超前电流。电容满足 i<sub>C</sub> = C du/dt，超前的是电流，所以电压落后。复平面乘 j 是逆时针转 90°，除以 j 等于乘 −j。电阻电压沿实轴，感压和容压沿同一条虚轴反向，先做差再合成。',
+'R = 6 Ω、感抗 4 Ω、容抗 12 Ω 串联，端电压为 100∠0° V。求电流和各分压。',
+'先算净电抗 X = 4 − 12 = −8 Ω。阻抗 Z = 6 − j8，模为 10 Ω，相角为 −53.13°，所以电路呈容性。|相量相除，模相除、角相减。İ = 100∠0° / 10∠−53.13° = 10∠53.13° A。电流超前电压。|暂以电流为水平轴。电阻电压向右 60 V，电感电压向上 40 V，电容电压向下 120 V，终点为 (60, −80)。|总长 √(60² + 80²) = 100 V。回到题设参考轴，电阻、电感、电容电压相角分别为 53.13°、143.13°、−36.87°。电容分压 120 V 也可以大于总电压。',
+'如果把串联改成并联，还能把三个阻抗直接加起来吗？',
+'并联时各支路共用电压，要改用电压作参考。电阻电流向右、电感电流向下、电容电流向上。先按各自的 U/Z 求支路电流，再相量相加。比较串并联时，先确认你画的是电压还是电流。',
+'26 V 来自把三段长度直接相加。感压和容压方向正好相反。','14 V 已经算出了净电抗，但把水平和竖直两段直接相加了。用勾股定理合成。'
+],[
+'考试把元件上下颠倒，怎么在十秒内认出滤波类型？',
+'先找输出的两个端点，沿导线标出和它们并联的元件。再想两个极端。频率趋近零时，电容像断路，电感像导线。频率很高时，电容像导线，电感阻抗很大。分别判断输出两端是几乎等电位，还是几乎得到全部输入电压。',
+'截止频率为什么是 0.707 倍，带通又为什么有两个边界？',
+'在输出近似空载、输入跨整个串联支路时，分压比 H = Z输出 / Z总。RC 低通取 C，幅值为 1/√[1 + (ωRC)²]。高通取 R，幅值为 ωRC/√[1 + (ωRC)²]。当容抗等于 R，两者均为 1/√2，约 −3 dB。串联 RLC 取 R 时，幅值为 R/√[R² + (X<sub>L</sub> − X<sub>C</sub>)²]。净电抗为 ±R 时各有一个半功率点。',
+'R = 1 kΩ，C = 0.1 μF，输入 10 V，取电容两端。求截止频率和 10 倍截止频率时的输出。',
+'从接法认类型。低频时电流很小，R 几乎没有压降，C 得到大部分电压，所以是低通。|把单位换成 Ω 和 F。RC = 1000 × 10⁻⁷ = 10⁻⁴ s，f<sub>c</sub> = 1/(2πRC) ≈ 1592 Hz。|当 f = 10f<sub>c</sub>，ωRC = 10。输出为 10/√101 ≈ 0.995 V。频率提高一位数量级后，高频分量被明显削弱。|同样两元件改取 R，输出约 9.95 V。两电压互相垂直，平方和等于输入电压的平方。',
+'串联 RLC 谐振时，电感和电容两端是不是都没有电压？',
+'各自仍可能有很大的电压。两者大小相等、方向相反，所以合成电压为零。此时取 R 得最大输出。若改取 L 和 C 整体两端，中心频率反而被抑制。',
+'取 R 时，低频下电流很小，R 上几乎没有电压。这会滤掉想保留的慢变化。','带通会同时抑制低频与高频，不能保留接近直流的分量。'
+],[
+'ABC 正序说的是空间位置，还是先后顺序？',
+'说的是三相电压依次达到同一状态的时间顺序，例如正峰值先后出现。以 A 为 0°，B 落后 120°，C 落后 240°。50 Hz 时周期为 20 ms，每隔约 6.67 ms 下一相到达峰值。换任意两相，先后顺序就反了。',
+'为什么 AB 要用 A 减 B？能直接把 220 减 220 吗？',
+'A、B 两端对中性点 N 的电位分别是 U̇<sub>AN</sub>、U̇<sub>BN</sub>。沿 A→N→B 走，第二段方向与 BN 相反，所以 U̇<sub>AB</sub> = U̇<sub>AN</sub> − U̇<sub>BN</sub>。两根相量长度相同，方向却不同。画法有两种，把两根箭头起点重合，从 B 的箭头尖指向 A 的箭头尖，或在 A 的末端接一根反向的 B。',
+'正序电源，U̇<sub>AN</sub> = 220∠20° V，求 U̇<sub>BN</sub>、U̇<sub>AB</sub> 和 U̇<sub>BA</sub>。',
+'先以 A 为临时零度。B 在 −120°，把它反向后变成 +60°。此时 A 与 −B 等长，合成方向平分夹角，落在 +30°。|沿合成方向投影，每根贡献 220 cos30°，合计 2 × 220 × √3/2 ≈ 381.05 V。|把临时坐标整体转回 20°。B 相角为 20° − 120° = −100°，AB 相角为 20° + 30° = 50°。|换下标顺序等于反向，BA 相角为 50° − 180° = −130°，大小仍为 381.05 V。常见的 380/220 V 是标称近似值。',
+'负序时 AB 还超前 A 相 30° 吗？',
+'负序下 B 在 A 的 +120°，反向后落在 −60°。合成的 AB 在 −30°，所以变成滞后。√3 的长度关系仍成立。使用口诀前先确认相序、下标和参考方向。',
+'−30° 对应负序下的 AB。正序 B 相反向后应指向 +60°。','0° 只描述给定的 A 相。AB 是两相之差，方向也会改变。'
+],[
+'一根线到底算一相吗？',
+'线电流指流过电源到负载之间某根输电线的电流。相电流指穿过一个负载阻抗的电流。线电压在两根线之间量，相电压在一只负载两端量。解题前先拿笔圈住一只负载，看它两端接到了哪里。',
+'为什么 Y 接的 √3 在电压上，Δ 接却跑到了电流上？',
+'对称 Y 接时，一根线只通向一个负载，线流就是相流。两线之间的电压等于两个相电压的相量差。Δ 接时一个负载直接跨两线，相压就是线压。按 AB、BC、CA 同向标支路电流，在 A 点列 KCL 得 İ<sub>A</sub> = İ<sub>AB</sub> − İ<sub>CA</sub>。正序对称时，线流为相流的 √3 倍，并比对应 AB 支路电流滞后 30°。',
+'线电压 380 V，每相 Z = 8 + j6 Ω。分别求 Y、Δ 接法的线电流和三相总有功。',
+'先求单相阻抗模 √(8² + 6²) = 10 Ω，功率因数 8 / 10 = 0.8。阻抗角属于同一相负载的电压和电流。|Y 接每相约 219.39 V，相电流为 219.39 / 10 ≈ 21.94 A，线电流也为 21.94 A。总有功 3 × (380/√3)² × 8 / 10² = 11 552 W。|Δ 接每相 380 V，相电流 38 A，线电流 √3 × 38 ≈ 65.82 A。总有功 3 × 38² × 8 = 34 656 W。|同一线电压、同一组阻抗，Δ 的相压变为 √3 倍，相流也变为 √3 倍，线流和总有功都变为 3 倍。',
+'三相不对称，哪些关系还能直接用？',
+'由接线决定的关系仍成立，Y 接线流等于对应相流，Δ 接相压等于对应线压。√3 倍的相量差需要对应的三个相量等大且互差 120°。尤其是不对称 Y 接无中线时，负载星点可能偏移，不能直接把每相都按 220 V 算。',
+'10 A 是流过一只电阻的电流。题目要的是外部输电线中的电流。','5.77 A 是把这组负载当成 Y 接算出来的。先看单相两端是否直接跨线。'
+],[
+'题里既有电压、电流，又有功率和效率，哪个数才能拿来算度数？',
+'普通用电量按输入有功功率随时间累计。恒功率时 W = Pt，分时段就把各段 P × t 相加。若题给的是电机轴输出，先除以效率。若给的是单相交流电压和电流有效值，还需乘功率因数。已经给了输入有功，就不要重复换算。',
+'为什么一度是 3.6 × 10⁶ J？',
+'1 W 表示每秒传递 1 J。1 kW 连续运行 1 h，累计 1000 J/s × 3600 s = 3 600 000 J。功率图上每个小矩形的高度是 kW、宽度是小时，面积就是度数。看到分钟要除以 60，功率写 W 时还要除以 1000。',
+'一台电机额定轴输出 3 kW，效率 75%，每天额定运行 90 分钟，另有 100 W 照明运行 5 h。30 天共用多少电？',
+'电机从电网吸收 3 / 0.75 = 4 kW。效率低于 1，输入理应大于输出。|90 分钟是 1.5 小时。电机每天 4 × 1.5 = 6 度，照明每天 0.1 × 5 = 0.5 度。|一个月共 (6 + 0.5) × 30 = 195 度。|若已知电价为每度 0.6 元，则电费 195 × 0.6 = 117 元。电价只在最后一步参与。',
+'1 kW 设备开了 8 小时，其中一半时间停机，能直接写 8 度吗？',
+'若停机功耗忽略，实际带载 4 小时，只用 4 度。若待机还有 20 W，再加 0.02 × 4 = 0.08 度。铭牌额定值只有在额定运行的时间段才适用。',
+'分钟不能直接乘 kW。45 分钟等于 0.75 小时。','0.6 度只算了一台，另一台也运行了同样的时间。'
+],[
+'调频时，怎么判断电路正从容性走向感性？',
+'固定 L、C，升高频率时 X<sub>L</sub> = 2πfL 增大，X<sub>C</sub> = 1/(2πfC) 减小。低频容抗占优，电流超前。高频感抗占优，电流滞后。两者相等时，串联阻抗的虚部恰好为零，电压和电流同相。',
+'为什么谐振曲线有的尖、有的平？',
+'固定电源电压时 I = U/√[R² + (X<sub>L</sub> − X<sub>C</sub>)²]。谐振处电流为 U/R。偏离谐振后，若净电抗的绝对值等于 R，电流降到峰值的 1/√2，电阻功率降为一半。串联回路带宽 Δf = R/(2πL)，品质因数 Q = f₀/Δf。R 越小，峰越高、带宽越窄。',
+'串联 R = 10 Ω、L = 0.1 H、C = 10 μF，输入 20 V。求谐振频率、最大电流和谐振时感压。',
+'先把 10 μF 写成 10⁻⁵ F。LC = 10⁻⁶，ω₀ = 1000 rad/s，f₀ ≈ 159.15 Hz。|谐振时阻抗仅剩 10 Ω，电流 20 / 10 = 2 A。感抗与容抗都是 100 Ω。|电感电压与电容电压各为 2 × 100 = 200 V，方向相反。总电压仍为电阻的 20 V。|Q = ω₀L/R = 10，带宽约 15.92 Hz。这里 Q 表示品质因数，和功率题的无功功率含义不同。',
+'电容变成原来的 4 倍，谐振频率如何变化？',
+'根号内的 LC 变成 4 倍，分母变成 2 倍，频率减半。若只把 R 加倍，理想串联模型的谐振频率不动，峰值电流减半，带宽加倍。',
+'1000 是角频率的数值，单位为 rad/s，换到 Hz 还要除以 2π。','检查 mH 和 μF 的指数。10 mH 是 0.01 H，100 μF 是 0.0001 F。'
+],[
+'画完箭头就卡住了，怎么选结点和回路？',
+'先把没有分叉的一串元件看成一条支路，给每条支路标一个电流。结点方程写到只剩最后一个结点时停下，因为把全图的结点方程相加，每条电流会出现一次流入和一次流出。补回路时，每增加一个回路尽量让它经过前面没用过的支路。',
+'绕回路时正负号总错，能用一种固定写法吗？',
+'统一写压降。沿绕行方向走，顺着电阻的参考电流记 +IR，逆着记 −IR。电源从正端走到负端记 +E，从负端到正端记 −E。最后把沿途所有项相加等于零。绕行方向反过来时整行同时变号，结果不变。',
+'左右两电源共负端，正端分别为 12 V 和 6 V，各经 2 Ω 接到结点 A。A 经 4 Ω 接地。求三支路电流。',
+'假设左右两路 I₁、I₂ 都指向 A，中间 I₃ 向下。结点式 I₁ + I₂ = I₃。|从地经左电源上去，再沿左电阻和中间电阻回地。−12 + 2I₁ + 4I₃ = 0。右回路同理得 −6 + 2I₂ + 4I₃ = 0。|整理成 I₁ = 6 − 2I₃，I₂ = 3 − 2I₃。代进结点式，9 − 4I₃ = I₃，所以 I₃ = 1.8 A。|回代得 I₁ = 2.4 A、I₂ = −0.6 A。结点电位 4 × 1.8 = 7.2 V，高于右侧 6 V，电流实际从 A 流向右边，负号合理。',
+'既然有两个小回路，能再拿外回路当第三个独立回路吗？',
+'外回路可以验算，但它能由两个小回路相减得到。以上题为例，2I₁ − 2I₂ = 6，代入 2.4 和 −0.6 正好成立。若全用回路式而漏掉结点式，电流分配条件就丢了。',
+'2 A 是并联部分中 3 Ω 那一路的电流。总电流还包括另一支路。','6 A 相当于把 12 V 全压在串联的 2 Ω 上，并联部分也要分压。'
+],[
+'电流表读数一样，为什么两台设备的耗电量可能不同？',
+'正弦稳态下，把电流分解为与电压同相和相差 90° 的两部分。同相分量 I cosφ 对应周期平均功率，正交分量对应电场、磁场与电源之间往返交换的能量。两部分都流过线路，因此设备容量要看 UI。',
+'功率三角形究竟怎么画？',
+'取 φ = 电压相角 − 电流相角，按负载关联方向。向右画 P，感性向上画 Q，容性向下画 Q，连起点和终点得到视在功率大小 S。几台负载并联时，先分别加 P 和带符号的 Q，再求总 S。只有功率因数角相同时才可直接加各自的 S。',
+'单相 220 V 负载，有功 1.76 kW，功率因数 0.8 且滞后。并联电容提供 0.66 kvar 容性无功后，线路电流如何变化？',
+'补偿前 S = 1.76 / 0.8 = 2.2 kVA，线路电流 2200 / 220 = 10 A。|滞后说明感性，Q = +√(2.2² − 1.76²) = +1.32 kvar。|电容无功取负，总 Q = 1.32 − 0.66 = 0.66 kvar。理想电容不消耗有功，P 仍为 1.76 kW。|新 S = √(1.76² + 0.66²) ≈ 1.88 kVA，电流约 8.54 A。负载有功相同，线路电流和线路电阻损耗下降。',
+'只知道功率因数 0.8，可以直接写 Q 为正吗？',
+'不行。cosφ 对正负角给出相同的值。还要看题里写的是电流滞后还是超前，或说明负载为感性还是容性。滞后取正，超前取负。',
+'1100 是 UI 的数值，单位 VA。求有功还需要同相分量。','660 对应乘 sinφ 得到的无功，单位 var。'
+],[
+'铭牌的 kW、r/min、极数分别该放进哪个公式？',
+'按能量流向读。电网先送入 P₁，扣掉损耗后轴上得到 P₂，铭牌额定功率通常给的是轴输出。算线路电流要用 P₁，算轴转矩要用 P₂。磁场按同步转速 n₀ 旋转，转子按实际转速 n 旋转，额定转矩用额定转速 n<sub>N</sub>。',
+'为什么转矩公式里会有 9550？转差率又为什么除以同步转速？',
+'机械功率 P = Tω，转速 n 从每分钟转数换成每秒弧度要乘 2π/60，功率从 kW 换成 W 要乘 1000。因此 T = [60 000/(2π)]P₂/n ≈ 9550P₂/n。转差率表示转子比同步磁场慢了多大比例，以磁场速度为基准。起动瞬间 n = 0，s = 1，不能把 n = 0 代入额定转矩公式。',
+'50 Hz、380 V、六极，额定转速 960 r/min，轴输出 4 kW，效率 0.85，功率因数 0.8。起动和最大转矩倍数分别为 1.8、2.2。求各额定量。',
+'六极对应 p = 3 对极。n₀ = 60 × 50 / 3 = 1000 r/min，s<sub>N</sub> = (1000 − 960)/1000 = 0.04 = 4%。|P₁ = 4 / 0.85 ≈ 4.706 kW。三相输入 P₁ = √3 U线 I线 cosφ，故 I线 = 4706 / (√3 × 380 × 0.8) ≈ 8.94 A。|T<sub>N</sub> = 9550 × 4 / 960 ≈ 39.79 N·m。这里用 4 kW 和 960 r/min，不用输入功率或同步转速。|按未舍入的额定转矩乘倍数，起动转矩约 71.63 N·m，最大转矩约 87.54 N·m。前者看能否从静止起动，后者看最大负载能力。',
+'若恒定负载阻转矩为 75 N·m，小于最大转矩，能自行起动吗？',
+'从静止起动时能提供的只有约 71.63 N·m，小于 75 N·m，初始加速转矩不足，不能自行起动。最大转矩出现在另一转速，不能代替起动转矩。即使短时带动，长期运行还要核对额定转矩。',
+'乘效率求的是由输入得到的输出。已知轴输出反求输入，应除以效率。','7.5 kW 是轴端输出。效率只有 90%，电网还要承担损耗。'
+]]
+let currentView=0
+const labState={bands:[[4,7,2,10],[4,7,0,1,1]],freq:0,step:4,volts:380,ohms:38,angle:0}
+const paintNames='黑棕红橙黄绿蓝紫灰白金银'
+const tolerances={1:1,2:2,5:0.5,6:0.25,7:0.1,8:0.05,10:5,11:10}
+const neat=x=>String(+x.toFixed(6))
+function bandRead(k){
+ const bands=labState.bands[k],digits=bands.slice(0,-2).join(''),m=bands.at(-2)
+ const scale=m===10 ? 0.1 : m===11 ? 0.01 : 10**m,tol=tolerances[bands.at(-1)],value=digits*scale
+ return {bands,digits,scale,tol,value}
+}
+function setupLab(k){
+ const holder=document.querySelector('#labControls')
+ const slider=(name,key,min,max,step)=>'<label>'+name+' <output id="out'+key+'"></output><input aria-label="'+name+'" type=range min="'+min+'" max="'+max+'" step="'+step+'" value="'+labState[key]+'" oninput="labState.'+key+'=+this.value;refreshLab()"></label>'
+ let html=''
+ if(topic===0){
+  const {bands}=bandRead(k)
+  html='<b>换一条色环，看阻值怎么变</b><div class=bandpick>'+bands.map((n,j)=>{
+   const last=j===bands.length-1,multi=j===bands.length-2
+   return '<label>'+(last?'误差':multi?'倍率':'第'+(j+1)+'位')+'<select onchange="labState.bands[currentView]['+j+']=+this.value;refreshLab()">'+[...paintNames].map((v,a)=>(last?tolerances[a]:multi||a<10&&(j||a))?'<option value="'+a+'" '+(n===a?'selected':'')+'>'+v+'</option>':'').join('')+'</select></label>'
+  }).join('')+'</div>'
+ }
+ if(topic===5&&k>=2){
+  labState.step=4
+  html='<b>沿电流方向，逐笔画出电压</b><div class=stages>'+['① 电阻','② 电感','③ 电容','④ 合成'].map((v,j)=>btn(v,'labState.step='+(j+1)+';refreshLab()')).join('')+'</div>'
+ }
+ if(topic===6)html=slider('扫频 · 输入 10 V','freq',-2,2,.01)+'<div class=stages>'+['低频 ×0.1',k===2?'谐振点':'截止点','高频 ×10'].map((v,j)=>btn(v,'setFrequency('+(j-1)+')')).join('')+'</div>'
+ if(topic===7)html=slider('A 相初角','angle',-180,180,15)
+ if(topic===8)html=slider('线电压','volts',100,500,10)+slider('每相电阻','ohms',5,100,1)
+ holder.innerHTML=html
+}
+function setFrequency(v){
+ document.querySelector('#labControls input').value=labState.freq=v
+ refreshLab()
+}
+function refreshLab(){
+ const k=currentView,s=labState
+ const output=(id,v)=>document.getElementById('out'+id).textContent=v
+ const box=document.getElementById('sketch')
+ box.querySelector('.drawing').innerHTML=drawTopic(topic,k)
+ let note=''
+ if(topic===0){
+  const {value,tol,scale,digits}=bandRead(k),diff=value*tol/100
+  note='<b>'+digits+' × '+scale+' = '+neat(value)+' Ω</b>　±'+tol+'%<br>允许偏差 '+neat(diff)+' Ω，合格区间 '+neat(value-diff)+' ～ '+neat(value+diff)+' Ω。<br>试一试，只改最后一环，观察标称值和上下限谁会变化。'
+ }
+ if(topic===5&&k>=2){
+  box.querySelectorAll('.stages button').forEach((b,j)=>b.setAttribute('aria-pressed',j+1===s.step))
+  const l=[0,0,4,7,3][k],c=[0,0,0,3,7][k],x=l-c
+  note='已知 I = 2 A，R = 3 Ω，感抗 '+l+' Ω，'+(c?'容抗 '+c+' Ω。':'无电容。')+'<br>'+['先画水平分量。2 × 3 = 6 V，与电流同向。','从水平箭头末端向上画 2 × '+l+' = '+2*l+' V，保持同一比例尺。',c?'从上一步终点向下走 '+2*c+' V，竖直净分量为 '+2*x+' V。':'RL 电路没有电容，向下的分量为 0，保留原终点。','终点 (6, '+2*x+')。总电压 √(6² + 8²) = 10 V，相角 '+(x>0?'+':'−')+'53.13°。改变感抗和容抗的大小关系，观察角度符号。'][s.step-1]
+ }
+ if(topic===6){
+  const r=10**s.freq,f=r*1000,h=filterGain(k,r)
+  output('freq',neat(f/1000)+' kHz')
+  note='<b>输出 '+(10*h).toFixed(3)+' V　·　通过 '+(100*h).toFixed(1)+'%</b><br>示例取 R = 100 Ω，C ≈ 1.592 μF'+(k===2?'，L ≈ 15.92 mH':'')+'，'+(k===2?'谐振':'截止')+'频率为 1 kHz。此时容抗 '+(100/r).toFixed(2)+' Ω'+(k===2?'，感抗 '+(100*r).toFixed(2)+' Ω':'')+'。<br>'+['输出取电容，10 × X<sub>C</sub> / √(R² + X<sub>C</sub>²)。','输出取电阻，10 × R / √(R² + X<sub>C</sub>²)。','输出取电阻，10 × R / √[R² + (X<sub>L</sub> − X<sub>C</sub>)²]。'][k]
+ }
+ if(topic===7){
+  const a=s.angle,b=k===1?120:-120,deg=v=>((v+540)%360-180)+'°'
+  output('angle',a+'°')
+  note='A 为 '+deg(a)+'，B 为 '+deg(a+b)+'，C 为 '+deg(a-b)+'。<br>以每相 220 V 计算，AB = 381.05∠'+deg(a-b/4)+' V。三根箭头一起转，夹角仍为 120°，相序不随初角改变。'
+ }
+ if(topic===8){
+  const u=s.volts,r=s.ohms
+  output('volts',u+' V');output('ohms',r+' Ω')
+  const values=[0,1].map(j=>{const v=u/(j?1:Math.sqrt(3)),p=v/r;return [v,p,p*(j?Math.sqrt(3):1),3*v*p/1000]})
+  note='<table><thead><tr><th>对称纯电阻</th><th>Y</th><th>Δ</th></tr></thead><tbody>'+['相压 V','相流 A','线流 A','总功率 kW'].map((v,j)=>'<tr><td>'+v+'</td>'+values.map((row,h)=>'<td class="'+(h===k?'emph':'')+'">'+row[j].toFixed(2)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'+(k?'每相直接跨 '+u+' V，先除以 '+r+' Ω，再乘 √3 得线流。':'每相分到 '+u+' / √3 V，再除以 '+r+' Ω 就是线流。')+' 改变上方参数，两种接法始终用同一组数据。'
+ }
+ document.querySelector('#labNote').innerHTML=note
+}
+function filterGain(k,r){return 1/Math.hypot(1,k===0?r:k===1?1/r:r-1/r)}
+function jumpLesson(id){
+ const item=document.getElementById(id)
+ window.scrollTo(0,window.scrollY+item.getBoundingClientRect().top-document.querySelector('header').offsetHeight-10)
+}
+function workedFigure(){
+ const source=(x,v)=>o(x,97,20)+t(x,94,'+')+t(x,112,'−')+t(x+48,102,v)
+ const res=(x,name)=>line('M'+x+' 42v34h-7v42h14V76h-7m0 42v34')+t(x+33,101,name)
+ if(topic===1||topic===2){
+  const th=topic===2
+  return fig(181,source(36,'18 V')+line('M36 77V42H92M158 42H286M36 117V152H286')+component(92,42,th?'3 Ω':'6 Ω')+(th?res(186,'6 Ω')+dot(186,42)+dot(186,152):'')+
+   '<g style="color:var(--blue)">'+res(286,th?'4 Ω':'3 Ω')+t(284,26,'a')+t(284,174,'b')+'</g>',th?'只拆蓝色的 4 Ω，左侧的 6 Ω 在求开路电压时仍有电流。':'蓝色是外接负载。变换左侧电源时，保持它的端口不动。')
+ }
+ if(topic===11)return fig(203,source(32,'12 V')+o(328,97,20)+t(328,94,'+')+t(328,112,'−')+t(279,102,'6 V')+line('M32 77V42H60M126 42H234M300 42H328V77M32 117V152H328V117')+component(60,42,'2 Ω')+component(234,42,'2 Ω')+res(180,'4 Ω')+dot(180,42)+dot(180,152)+t(180,29,'A')+flow(128,42,165,42)+flow(232,42,195,42)+flow(180,45,180,71)+t(142,68,'I₁')+t(220,68,'I₂')+t(150,106,'I₃')+t(180,181,'0 V'),'两侧电源的负端相连。先按蓝色箭头列式，算出负值再判断实际方向。')
+ if(topic===5)return fig(228,flow(72,83,192,83)+flow(192,83,192,23)+flow(216,23,216,203)+flow(72,83,192,203)+line('M192 23H216M192 203H216')+t(124,66,'60 V')+t(153,39,'40 V')+t(267,145,'120 V')+t(87,165,'100 V')+t(40,89,'起点'),'以电流为参考，向右 60、向上 40、向下 120。竖直方向净向下 80 V。')
+ return ''
+}
+
+function deepBlock(){
+ const [q,a,q2,a2,example,steps,change,answer]=deepLessons[topic]
+ return '<div class=walk><h3>01　读题</h3><p class=ask>'+q+'</p><p>'+a+'</p><h3 id=derive>02　推导</h3><p class=ask>'+q2+'</p><p>'+a2+'</p><h3 id=worked>03　带你做一道</h3><p class=given>'+example+'</p>'+workedFigure()+'<ol>'+steps.split('|').map(v=>'<li>'+v+'</li>').join('')+'</ol><details><summary>换个条件　'+change+'</summary><p>'+answer+'</p></details></div>'
+}
+
+
 function showSketch(k){
  const box=document.getElementById('sketch')
- box.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===k))
- box.querySelector('.drawing').innerHTML=drawTopic(topic,k)
+ box.querySelectorAll('.tabs button').forEach((b,j)=>b.setAttribute('aria-pressed',j===k))
+ currentView=k; setupLab(k); refreshLab()
 }
 function drawTopic(i,k){
  const B='var(--blue)',G='var(--teal)',R='var(--red)',M='var(--mut)'
@@ -385,18 +632,18 @@ function drawTopic(i,k){
  if(i===0){
   const colors=['#191919','#814325','#d93032','#ef781b','#ffda19','#23934b','#2165d8','#8737b7','#858585','#fff','#c49a36','#bfc4cb']
   const names='黑棕红橙黄绿蓝紫灰白金银'
-  const bands=k?[4,7,0,1,1]:[4,7,2,10],xs=k?[81,123,165,207,276]:[91,148,205,276]
+  const {bands,digits,scale,tol,value}=bandRead(k),xs=k?[81,123,165,207,276]:[91,148,205,276]
   let d=ink('M14 62H346',M,6)+'<rect x="45" y="31" width="270" height="62" rx="26" fill="#ecd1a1" stroke="#a07e54"/>'
   bands.forEach((n,j)=>{
-   const x=xs[j],v=j<bands.length-2?n:j===bands.length-2?(k?'×10':'×100'):(k?'±1%':'±5%')
-   d+='<rect x="'+(x-9)+'" y="31" width="18" height="62" fill="'+colors[n]+'"/>'+text(x,22,names[n])+ink('M'+x+' 95v11',M,1.5)+text(x,125,v,j<bands.length-2?B:G)
+   const x=xs[j],v=j<bands.length-2?n:j===bands.length-2?(scale>=10000?'×10'+String(Math.log10(scale)).replace(/[0-9]/g,n=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[n]):'×'+scale):'±'+tol+'%'
+   d+='<rect x="'+(x-9)+'" y="31" width="18" height="62" fill="'+colors[n]+'"/>'+text(x,22,names[n])+ink('M'+x+' 95v11',M,1.5)+text(x,125,v,j<bands.length-2?B:G,14)
   })
-  d+=text(180,155,k?'470 × 10 = 4.7 kΩ':'47 × 100 = 4.7 kΩ',B,19)+text(180,188,'色码速查 · 数字 / 金银倍率',M,14)
+  d+=text(180,155,digits+' × '+scale+' = '+neat(value)+' Ω',B,15)+text(180,188,'色码速查 · 数字 / 金银倍率',M,14)
   colors.forEach((c,n)=>{
    const x=30+n%6*60,y=200+Math.floor(n/6)*60
    d+='<rect x="'+(x-22)+'" y="'+y+'" width="44" height="22" rx="5" fill="'+c+'" stroke="#888"/>'+text(x,y+42,names[n]+(n<10?n:n===10?' ×0.1':' ×0.01'),'currentColor',14)
   })
-  return fig(316,d,k?'前三环拼数字，第四环乘倍率。末环棕色表示 ±1%。':'从左向右读。前两环拼数字，第三环乘倍率，右侧金环读误差。')
+  return fig(316,d,(k?'前三环':'前两环')+'读数字，倒数第二环读倍率，最后一环读误差。')
  }
  if(i===1){
   const d=line('M58 54V30H146M58 98V126H300M212 30H300')+o(58,76,22)+o(305,30)+o(305,126)+text(324,35,'+',R)+text(324,131,'−')+text(277,84,'12 V',B)
@@ -418,10 +665,19 @@ function drawTopic(i,k){
   let d=dash('M91 15V251M27 134H332')+arrow(x,y,318,y,M)+text(300,158,'İ 参考',M)
   if(k<2)d+=arrow(x,y,x,v,k?G:R)+text(168,v+5,k?'电容 −90°':'电感 +90°',k?G:R)
   else {
-   d+=arrow(x,y,u,y)+text(135,155,'电阻',B)+arrow(x,y,u,v)+text(139,v+2,'合成',B)
-   const top=[0,0,44,14,86][k]
-   d+=arrow(u,y,u,top,R)+text(234,top+8,'电感 ↑',R)
-   if(k>2)d+=dash('M181 '+top+'h19M181 '+v+'h19')+arrow(200,top,200,v,G)+text(245,v+9,'电容 ↓',G)
+   const stage=labState.step
+   const base=136,mid=196,end=k===4?216:56
+   d=dash('M136 12V237M20 136H330')+arrow(136,136,323,136,M)+text(304,158,'İ 参考',M)
+   d+=arrow(base,136,mid,136)+text(172,k===4?121:157,'6 V',B)
+   const up=k===4?76:56
+   const y0=k===3?156:136,yy=k===3?16:up
+   if(k===3)d='<g transform="translate(0 20)">'+d+'</g>'
+   if(stage>=2)d+=arrow(mid,y0,mid,yy,R)+text(89,(y0+yy)/2+8,'↑ '+[0,0,8,14,6][k]+' V',R)
+   const finalY=k===3?76:end
+   if(stage>=3&&k>2)d+=dash('M196 '+yy+'h22M196 '+finalY+'h22')+arrow(218,yy,218,finalY,G)+text(260,k===4?192:53,'↓ '+(k===3?6:14)+' V',G)
+   if(stage===4)d+=arrow(base,y0,mid,finalY)+text(174,finalY+(k===4?13:-10),'10 V',B)
+   return fig(246,d,'各电压按同一比例绘制。电感向上，电容向下，短虚线用于错开箭头。')
+
   }
   return fig(264,d,['以电流向右为准，电感电压向上，超前 90°。','电容电压向下，滞后电流 90°。','从电阻电压的箭头末端向上加电感电压，蓝色斜边就是总电压。','先向右，再向上、向下。感抗较大，终点在上方，总电压超前。','容抗较大，向下走得更远。总电压落在电流下方，呈容性。'][k])
  }
@@ -429,17 +685,24 @@ function drawTopic(i,k){
   let d=ends+dot(256,50)+dot(256,126)+ink('M256 50H328M256 126H328',B)
   if(!k)d+=line('M31 50H105M171 50H256')+component(105,50,'R')+ink('M256 50V82m-17 0h34M239 94h34m-17 0v32')+text(218,94,'C',B)
   else d+=(k===2?line('M31 50H74M130 50H154')+coil(74)+text(102,25,'L'):line('M31 50H154'))+cap+text(174,24,'C')+line('M194 50H256')+ink('M256 50V68h-8v40h16V68h-8m0 40v18')+text(222,93,'R',B)
-  const gain=x=>{const r=10**(4*x-2);return 1/Math.hypot(1,k===0?r:k===1?1/r:r-1/r)}
+  const gain=x=>filterGain(k,10**(4*x-2))
   d+=text(180,162,'输出幅度 / 输入幅度',M,14)+line('M44 177V265H328')+dash('M44 185H324M184 185V265')+ink(plot(gain,44,265,280,80),G,4)+text(26,190,'1')+text(26,269,'0')+text(63,288,'低频')+text(184,288,k===2?'谐振频率':'截止频率')+text(304,288,'高频')
+  const z=(labState.freq+2)/4,px=44+280*z,py=265-80*gain(z)
+  d+=ink('M'+px+' 265V'+py+'H44',R,1.5)+'<circle cx="'+px+'" cy="'+py+'" r="5" fill="'+R+'"/>'
   return fig(300,d,['蓝色标出取样元件 C。频率越高，电容阻抗越小，输出越低。','输出改取 R 两端。低频时电容阻碍电流，高频时电压主要落在 R 上。','串联 L 和 C，输出取 R 两端。谐振时感抗与容抗抵消，电流和输出同时最大。'][k])
  }
  if(i===7){
-  const left=k===2?128:193
-  const x=left-50
-  let d=dash('M28 135H337M'+left+' 22V244')+arrow(left,135,left+100,135,R)+arrow(left,135,x,48,k===1?G:B)+arrow(left,135,x,222,k===1?B:G)+text(left+97,158,'A  0°',R)+text(x,31,(k===1?'B':'C')+'  +120°',k===1?G:B)+text(x,247,(k===1?'C':'B')+'  −120°',k===1?B:G)+dot(left,135)
-  if(k===2)d+=arrow(228,135,278,48,G)+arrow(128,135,278,48)+text(259,30,'AB  +30°',B)+text(293,99,'−B',G)
-  else d+=text(245,76,'120°',M)+text(245,202,'120°',M)
-  return fig(262,d,['从 A 顺时针读滞后顺序，依次是 A、B、C。三支箭头等长，两两相隔 120°。','交换 B、C 后，从 A 顺时针读到 A、C、B。','正序下，沿 A 走，再加反向的 B。合成的 AB 线电压长为相电压的 √3 倍，超前 A 相 30°。'][k])
+  const a=labState.angle
+  const pt=(angle,r)=>[180+r*Math.cos(angle*Math.PI/180),145-r*Math.sin(angle*Math.PI/180)]
+  const ang=[a,a+(k===1?120:-120),a+(k===1?-120:120)]
+  let d=dash('M24 145H336M180 12V278')
+  ang.forEach((angle,j)=>{
+   const col=[R,B,G][j]
+   d+=arrow(180,145,...pt(angle,64),col)+text(...pt(angle,84),'ABC'[j],col)
+  })
+  if(k===2)d+=arrow(...pt(a,64),...pt(a+30,64*Math.sqrt(3)),G)+arrow(180,145,...pt(a+30,64*Math.sqrt(3)),B)+text(...pt(a+30,128),'AB',B)
+  d+=dot(180,145)
+  return fig(294,d,['从 A 顺时针读滞后顺序，依次是 A、B、C。三支箭头等长，两两相隔 120°。','交换 B、C 后，从 A 顺时针读到 A、C、B。','正序下，沿 A 走，再加反向的 B（绿色短箭头）。合成的 AB 线电压长为相电压的 √3 倍，超前 A 相 30°。'][k])
  }
  if(i===8){
   const load=(x,y,u,v,c)=>{
@@ -470,9 +733,9 @@ function drawTopic(i,k){
 function lesson(){
  const [name,n,ask,why,rule,test,opts,key,solution,more,answer]=topics[topic]
  content.innerHTML=reviewMath(`<section class=hero><small>老师考点　${num(topic+1)} / 14　·　对话精讲</small><h1>${name}</h1>${btn('补录圈题 · 5 道','go(4)')}</section>
- <section class=tutor><p class=ask>${ask}</p><b>老师</b><p>${why}</p>
- <div id=sketch><div class=tabs>${views[topic].map((v,j)=>btn(v,'showSketch('+j+')')).join('')}</div><div class=drawing aria-live=polite></div><small>点击图示放大</small></div><div class=formula>${rule}</div>
- <h3>换你来算</h3><p>${test}</p><div class=opts>${opts.map((v,j)=>btn(v,'respond('+(j+1)+')')).join('')}</div>
+ <section class=tutor><div class=stages style="margin-bottom:18px"><button onclick="jumpLesson('sketch')">看图</button><button onclick="jumpLesson('derive')">推导</button><button onclick="jumpLesson('worked')">例题</button><button onclick="jumpLesson('tryout')">自测</button></div><p class=ask>${ask}</p><b>老师</b><p>${why}</p>
+ <div id=sketch><div class=tabs>${views[topic].map((v,j)=>btn(v,'showSketch('+j+')')).join('')}</div><div id=labControls></div><div class=drawing></div><div id=labNote aria-live=polite></div><small>点击图示放大</small></div><div class=formula>${rule}</div>
+ ${deepBlock()}<h3 id=tryout>04　换你来算</h3><p>${test}</p><div class=opts>${opts.map((v,j)=>btn(v,'respond('+(j+1)+')')).join('')}</div>
  <p id=reply aria-live=polite>选一项，看看解题过程。</p>
  <details><summary>追问 · ${more}</summary><p>${answer}</p></details></section>
  <div class=row>${btn('回看第 '+num(n)+' 讲','go(0,'+n+')')}${btn(topic===13?'回到第一项':'下一项 →','talk('+((topic+1)%14)+')','active')}</div>`)
