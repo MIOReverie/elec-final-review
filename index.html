@@ -7,7 +7,7 @@ header{background:var(--paper);border-bottom:1px solid var(--line);position:stic
 main{align-items:flex-start;margin-top:28px;padding-bottom:90px}aside{position:sticky;top:105px;width:245px;flex:none}article{min-width:0;flex:1}section,aside{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:16px}aside{padding:18px}aside button{display:block;width:100%;text-align:left;margin:4px 0;padding:10px 7px}small,figcaption{color:var(--mut);font-size:14px}progress{display:block;width:100%;height:9px;accent-color:#2455ed;margin:12px 0 22px}h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(23px,3vw,32px);line-height:1.35;margin:6px 0}h2{font-size:19px;margin-bottom:12px}h3{font-size:16px}p{margin:7px 0}.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.hero{background:#152c5c;color:white;position:relative;overflow:hidden;padding:26px}.hero small{color:#c4d5ff}.hero button{background:#ffffff15;color:white;border-color:#ffffff60}.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(#ffffff25 1px,transparent 1px) 0 0/13px 13px;mask-image:linear-gradient(90deg,transparent,#000);pointer-events:none}
 .grid{display:grid;grid-template-columns:1.15fr 1fr;gap:20px;align-items:center}.formula{color:var(--blue);font:bold 19px/1.6 Georgia,serif;margin-top:8px}figure{text-align:center;background:var(--bg);padding:12px;border-radius:12px}svg{width:100%;max-width:450px;display:block;margin:auto;color:var(--ink)}figcaption{margin-top:5px}.warn{border:1px solid var(--red);background:var(--rose);color:var(--red);padding:16px;border-radius:12px;margin-top:16px}.qa figure{margin:16px 0}.qa button{margin:4px 5px 4px 0}.bad{color:var(--red);background:var(--rose);border-color:currentColor}.good{background:var(--soft);color:var(--blue);border-color:currentColor}details{border-top:1px solid var(--line);padding-top:12px;margin-top:13px}summary{color:var(--blue);font-weight:bold}.answer{padding:12px 16px;background:var(--soft);border-radius:10px;margin-top:10px}.answer b{color:var(--blue)}.title{margin:26px 0 12px}hr{border:0;border-top:1px solid var(--line);margin:18px 0}#notice{color:var(--red)}
 @media(max-width:850px){main,.grid{display:block}aside{position:static;width:auto}aside button{width:auto;display:inline-block}aside div.list{white-space:nowrap;overflow:auto}.wrap{flex-wrap:wrap;gap:6px;padding:7px 0}nav{order:3;width:100%}nav button{flex:1;padding:6px 1px;font-size:13px}section,aside,.hero{padding:15px}main{margin-top:12px}progress{margin:5px 0}figure{margin-top:12px}aside hr{margin:6px}aside button{padding:5px}.qa figure{padding:4px}}
-aside{max-height:calc(100vh - 120px);overflow:auto}.opts button{overflow-wrap:anywhere;max-width:100%}.opts h3{margin-top:10px}@media(max-width:850px){aside{max-height:none}} aside{padding:13px}aside button{padding:6px 7px;margin:2px 0}aside hr{margin:8px 0}aside progress{margin:8px 0}aside>button{position:sticky;bottom:0;background:var(--paper);border-color:var(--line)}aside>button.active{background:#244fda}.answer{overflow-wrap:anywhere}.answer figure{margin:10px 0}.qa p{overflow-wrap:anywhere} @media(max-width:850px){aside>button{position:static}.wrap{gap:4px}aside{padding:9px}} .quick figure,.answer figure{margin:12px 0}figure svg{cursor:zoom-in}dialog{background:var(--paper);color:var(--ink);width:min(94vw,860px);border:0;border-radius:16px;padding:14px}dialog::backdrop{background:#09162bbf}dialog figure{margin:8px 0}dialog svg{max-width:100%;max-height:75vh;cursor:zoom-out}@media(max-width:520px){figure{padding:6px;margin:12px 0}.answer{padding:10px}.answer figure{padding:4px}}
+aside{max-height:calc(100vh - 120px);overflow:auto}.opts button{overflow-wrap:anywhere;max-width:100%}.opts h3{margin-top:10px}@media(max-width:850px){aside{max-height:none}} aside{padding:13px}aside button{padding:6px 7px;margin:2px 0}aside hr{margin:8px 0}aside progress{margin:8px 0}aside>button:last-of-type{position:sticky;bottom:0;background:var(--paper);border-color:var(--line)}aside>button.active{background:#244fda}.answer{overflow-wrap:anywhere}.answer figure{margin:10px 0}.qa p{overflow-wrap:anywhere} @media(max-width:850px){aside>button:last-of-type{position:static}.wrap{gap:4px}aside{padding:9px}} .quick figure,.answer figure{margin:12px 0}figure svg{cursor:zoom-in}dialog{background:var(--paper);color:var(--ink);width:min(94vw,860px);border:0;border-radius:16px;padding:14px}dialog::backdrop{background:#09162bbf}dialog figure{margin:8px 0}dialog svg{max-width:100%;max-height:75vh;cursor:zoom-out}@media(max-width:520px){figure{padding:6px;margin:12px 0}.answer{padding:10px}.answer figure{padding:4px}}
 /* 随题草稿 */
 .draft-open { color:var(--blue); background:var(--soft); border-color:transparent }
 .draft-open[aria-expanded=true] { border-color:var(--blue) }
@@ -84,6 +84,9 @@ aside{max-height:calc(100vh - 120px);overflow:auto}.opts button{overflow-wrap:an
 .math-pair sup {grid-row:1}
 .math-pair sub {grid-row:2}
 .formula {line-height:1.85;font-family:"Times New Roman","Microsoft YaHei",serif}
+.tutor{overflow-wrap:anywhere}.ask{background:var(--soft);color:var(--blue);margin:0 0 18px auto;width:fit-content;max-width:92%;padding:10px 16px;border-radius:18px 18px 3px 18px}
+.tutor .formula{white-space:normal;overflow-wrap:anywhere}#reply{padding:10px 14px;border-left:3px solid var(--blue);background:var(--soft)}
+@media(max-width:420px){nav{gap:3px}nav button{font-size:12px;flex:auto}}
 </style>
 <header><div class=wrap><b><i>ϟ</i> 电学手记 · 期末冲刺</b><nav id=modes></nav><button id=theme></button></div></header>
 <main><aside id=side></aside><article id=content></article></main><div id="draft" role="region" aria-label="随题草稿" hidden>
@@ -304,6 +307,61 @@ Q.push([i<2?11:i<8?13:14,id,stem,graphic,opts,[3,3,3,3,3,3,0,3,2,3,1,1,2,0,3,3][
 })
 
 
+const broken=fig(210,line('M50 183V160m0-40V36H158m44 0H310V120m0 40V183M42 120h16v40H42ZM302 120h16v40H302ZM158 28h44v16H158ZM50 92H78m40 0H160m40 0H242m40 0H310M78 84h40v16H78ZM160 84h40v16H160ZM242 84h40v16H242Z')+dot(50,92)+dot(310,92)+dot(138,92)+dot(222,92)+o(50,188)+o(310,188)+t(180,21,'3 Ω')+t(98,75,'1 Ω')+t(180,75,'2 Ω')+t(262,75,'3 Ω')+t(138,113,'a')+t(222,113,'b')+t(180,139,'+  Uab  −')+t(83,146,'3 Ω')+t(277,146,'6 Ω')+t(180,193,'+　　　 36 V 　　　−'),'图 2.06 · 故障前的接线')
+function sources(k){
+ const loop=k===8
+ return fig(154,line(loop?'M70 55V26H158m44 0H290V55M158 18h44v16h-44ZM70 99V130H290V99':'M70 55V26H290V55M70 99V130H290V99M180 26V55m0 44V130')+
+ o(70,77,22)+t(29,83,loop?'12 V':k===7?'10 V':'−6 V')+t(70,73,loop?'−':'+')+t(70,92,loop?'+':'−')+
+ o(k===7?180:290,77,22)+t(k===7?180:290,83,loop?'↓':'↑')+t(k===7?222:243,83,k===7?'1 A':'2 A')+
+ (loop?t(180,16,'3 Ω')+t(330,55,'+')+t(330,83,'Us')+t(330,107,'−'):dot(180,26)+dot(180,130)+(k===7?line('M282 55h16v44h-16Z')+t(328,83,'20 Ω'):line('M172 55h16v44h-16Z')+t(143,83,'2 Ω'))),'图 2.0'+k)
+}
+Q.push(
+[2,'2.1.6','在图 2.06 所示电路中，当 ab 间因故障断开时，用电压表测得 U<sub>ab</sub> 为（　）。',broken,['0 V','9 V','36 V'],2,'把中间的 2 Ω 断开。电压表近似开路，哪条路还能通电？',['外圈仍闭合，I = 36 / (3 + 3 + 6) = 3 A。','中间支路无电流，1 Ω 和右侧 3 Ω 都没有压降。a、b 分别与上方 3 Ω 的左右端等电位。','从左到右电位降低，Uab = 3 × 3 = 9 V，选②。'],'断路意味着电流为零，断口仍可有电压。'],
+[3,'2.1.7','有一 220 V / 1 000 W 的电炉，欲接在 380 V 的电源上使用，可串联的变阻器是（　）。','',['100 Ω / 3 A','50 Ω / 5 A','30 Ω / 10 A'],2,'先算额定电流，再检查变阻器的阻值范围和允许电流。',['电炉正常工作时 I = 1000 / 220 ≈ 4.55 A。','串联电阻分担 380 − 220 = 160 V，需要 R = 160 / (1000 / 220) = 35.2 Ω。','①只能通过 3 A，③最多 30 Ω。②能调到 35.2 Ω 且允许 5 A，选②。'],'题中 50 Ω 是可调上限。这里只按题设做理论选型。'],
+[1,'2.3.1','在图 2.07 中，发出功率的电源是（　）。',sources(7),['电压源','电流源','电压源和电流源'],2,'先看上结点。电流源送来 1 A，有多少流经电阻？',['三支路并联，电阻电流向下，大小为 10 / 20 = 0.5 A。','剩下 0.5 A 从电压源正端流入，电压源吸收 5 W。电流源从负端流入，发出 10 W。','电阻也吸收 5 W，合计 10 W。按图选②，与照片手写的①不同。'],'电压源也能吸收功率。看电流流入哪一端。'],
+[1,'2.3.2','在图 2.08 中，理想电流源两端电压 U<sub>s</sub> 为（　）。',sources(8),['0 V','−18 V','−6 V'],2,'把底线定为 0 V，沿左边往上走。',['12 V 电压源下正上负，左上角为 −12 V。','右边 2 A 向下，所以上方电阻中电流向右，沿途再降 2 × 3 = 6 V。','右上角为 −12 − 6 = −18 V。按上正下负，选②。'],'沿电流过电阻是降压，负电位还会继续降低。'],
+[1,'2.3.3','在图 2.09 中，电压源发出的功率为（　）。',sources(9),['30 W','6 W','12 W'],1,'上正下负是参考极性，标值 −6 V 说明上端电位更低。',['电阻向下的参考电流为 −6 / 2 = −3 A，实际向上 3 A。','与向上的 2 A 汇合，电压源中有 5 A 向下。','电流进参考正端，吸收功率为 (−6) × 5 = −30 W，即发出 30 W，选①。'],'用带符号的电压算完吸收功率后，只需取一次相反数。'])
+const topics=[
+['色环读电阻',3,'拿到一只色环电阻，先从哪头读？','先找通常间距较大的误差环，让它在右边。四环读两位数字，五环读三位，接下来一环是倍率，最后一环是误差。','黑棕红橙黄绿蓝紫灰白依次是 0～9。倍率用 10 的对应次方，金乘 0.1，银乘 0.01。误差环棕 ±1%、红 ±2%、金 ±5%、银 ±10%。','黄紫红金，标称值是多少？',['470 Ω','4.7 kΩ','47 kΩ'],2,'黄紫写成 47，红表示乘 100，得到 4700 Ω。金环允许上下浮动 235 Ω。','五环黄紫黑棕棕怎么读？','470 × 10 = 4700 Ω，最后的棕表示 ±1%。同样是棕，位置决定含义。'],
+['电源等效变换',3,'电压源怎么变成电流源，箭头朝哪边？','把负载暂时拿走，记住端口哪端电位高。电压源串 R 可换成电流源并同一个 R，箭头指向原来的正端。','I_{s} = U_{s} / R，反过来 U_{s} = I_{s}R。用开路电压检查方向，用短路电流检查大小。','12 V 上正下负，串 4 Ω，等效电流源是？',['3 A 向上','3 A 向下','48 A 向上'],1,'12 / 4 = 3 A。向上送电流，开路时电流经并联电阻向下，正好产生上正下负的 12 V。','接 8 Ω 负载后怎么验算？','原电路 12 / (4 + 8) = 1 A。变换后分流得 3 × 4 / (4 + 8) = 1 A。只有端口外的效果相同。'],
+['戴维南定理',5,'端口电压和等效电阻，求哪个时要关源？','先拆负载，保留电源求开路电压。再从同一端口向里看，独立电压源短路，独立电流源开路。受控源保留，必要时加测试源。','12 V 电源接上臂 2 Ω、下臂 4 Ω 的分压器，端口跨下臂。开路时下臂还在，U_{开} = 12 × 4 / 6 = 8 V。','关源后从端口看，内阻是多少？',['6 Ω','4 Ω','4/3 Ω'],3,'电源短接后，上下两只电阻都跨接同一对端点，R_{t} = 2 × 4 / (2 + 4) = 4/3 Ω。','接回 4 Ω 负载，端口还有 8 V 吗？','负载电流为 8 / (4/3 + 4) = 1.5 A，端口电压变为 1.5 × 4 = 6 V。8 V 是开路值。'],
+['暂态初始值',6,'刚换路的那一刻，哪些量能沿用？','常规换路无冲激时，电容电压和电感电流连续。先画换路前的直流稳态图，电容开路、电感短路，求出这两个量。','u_{C}(0⁺) = u_{C}(0⁻)，i_{L}(0⁺) = i_{L}(0⁻)。换路后用已知电压源代电容、已知电流源代电感，再算其他量。','电容原来上正下负 4 V，经 2 Ω 接到同极性 10 V，初始充电电流？',['5 A','3 A','0 A'],2,'电容先维持 4 V，电阻分到 6 V，电流是 6 / 2 = 3 A。','什么时候可以把电容当短路？','只在初始电压为零的换路瞬间可这样代换。同理，初始电流为零的电感在这一瞬间按开路处理。'],
+['正弦电流瞬时值',8,'有效值、频率、初相给齐了，怎么写 i(t)？','先看用正弦还是余弦作基准。用正弦时，波峰写在 sin 前，角频率乘时间，初相带符号放最后。','i(t) = √2 I sin(2πft + ψ)。I 是有效值，f 用 Hz，t 用秒。若题给的是峰值就直接用。','I = 5 A，f = 50 Hz，初相 30°，i(0) 是？',['3.54 A','5 A','7.07 A'],1,'i(t) = 5√2 sin(100πt + π/6) A。代入 t = 0，得到峰值的一半，约 3.54 A。','只给初始值能确定初相吗？','不能。30° 与 150° 的正弦相同。看起点后波形上升还是下降，上升选 30°，下降选 150°。'],
+['L、C、RL、RLC 相量',9,'电感和电容到底谁超前？','把电流相量 İ 画向右。电阻电压向右，电感电压向上超前 90°，电容电压向下滞后 90°。串联时把这些电压相量相加。','X_{L} = ωL，X_{C} = 1/(ωC)。U̇_{L} = jX_{L}İ，U̇_{C} = −jX_{C}İ。RL 串联 U̇ = (R + jX_{L})İ，RLC 串联 U̇ = [R + j(X_{L} − X_{C})]İ。','R = 3 Ω，感抗 7 Ω，容抗 3 Ω，电流 2∠0° A。总电压有效值？',['26 V','14 V','10 V'],3,'先抵消竖直分量。阻抗为 3 + j4 Ω，电压为 6 + j8 V，长度 √(6² + 8²) = 10 V，超前电流约 53.1°。','容抗更大时呢？','虚部变负，合成电压朝右下方，电压滞后电流。只有同相的电压才能直接加有效值。'],
+['低通、高通、带通',11,'画的是同一对 R、C，为什么滤波类型会变？','先圈出输出端。串联 RC 在低频时电容阻抗大，电压主要落在 C 上。高频时电容阻抗小，电压主要落在 R 上。','输入跨整个串联支路。RC 取 C 两端是低通，取 R 两端是高通。串联 RLC 取 R 两端，谐振时电流最大，形成带通。','想保留慢变化信号、压低高频干扰，选哪个？',['RC 取 R','RC 取 C','RLC 取 R'],2,'需要低通。频率趋近零时电容近似开路，电阻压降趋近零，输出几乎等于输入。','怎么快速画结构？','从输入到输出串 R，输出对地接 C，就是 RC 低通。交换 R 和 C 得高通。带通可从输入串 L、C 到输出，再接 R 到地。'],
+['三相相序与相量',13,'相序怎么从三个角度看出来？','以 A 相为 0°，正序 A→B→C 表示 B 比 A 晚 120°，C 再比 B 晚 120°。负序则交换 B、C。','对称正序相电压为 U∠0°、U∠−120°、U∠120°，三个相量和为零。线电压 U̇_{AB} = U̇_{A} − U̇_{B}。','正序时 A 相为 220∠0° V，AB 线电压相角是？',['−30°','0°','30°'],3,'减去 B 等于加上反向的 B，它指向 60°。两个等长相量相加指向角平分线 30°，长度为 √3 × 220 V。','为什么 C 的角度是正的？','−240° 加一整圈就是 +120°。判断先后要按同一方向依次走，不能只比较角度数字。'],
+['对称负载 Y 与 Δ',13,'根号三到底乘在线电压还是线电流上？','看接线。星形 Y 每根线直接接一相，线电流等于相电流。三角形 Δ 每相直接跨两根线，线电压等于相电压。','对称负载有效值关系为 Y 接 U_{线} = √3 U_{相}、I_{线} = I_{相}。Δ 接 U_{线} = U_{相}、I_{线} = √3 I_{相}。','线电压 380 V，每相 38 Ω 纯电阻，Δ 接线电流约为？',['17.32 A','10 A','5.77 A'],1,'每相直接承受 380 V，相电流 10 A。线电流是两支路电流的相量差，大小为 √3 × 10 A。','同样负载改 Y 接呢？','相电压变为 380 / √3 V，线电流等于相电流，约 5.77 A。相同线电压、相同相阻抗下，Δ 的线电流是 Y 的 3 倍。'],
+['电能与度数',10,'电费题拿到瓦数和时间，第一步做什么？','把输入有功功率换成 kW，时间换成小时。1 度电 = 1 kWh = 3.6 × 10⁶ J。','耗电量 = 输入有功功率 × 实际运行时间。多台设备或分段运行时，分别算再相加。','两台 800 W 电器各运行 45 分钟，用几度电？',['72 度','1.2 度','0.6 度'],2,'每台 0.8 × 0.75 = 0.6 度，两台共 1.2 度。','电机铭牌写 4 kW，效率 80%，额定运行 2 小时呢？','铭牌给轴输出。电网输入 4 / 0.8 = 5 kW，耗电 10 度。'],
+['谐振频率',11,'串联谐振为什么只剩电阻？','同一个电流流过 L 和 C，两个电压相量方向相反。当感抗等于容抗，它们正好抵消。','ω_{0}L = 1/(ω_{0}C)，所以 ω_{0} = 1/√(LC)，f_{0} = 1/(2π√(LC))。L 用 H，C 用 F。','L = 10 mH，C = 100 μF，谐振频率约为？',['1000 Hz','15.9 Hz','159 Hz'],3,'LC = 0.01 × 0.0001 = 10⁻⁶，开方得 0.001。角频率为 1000 rad/s，除以 2π 得 159 Hz。','增大 R 会改变谐振频率吗？','理想串联 RLC 中不会。固定电压下峰值电流 U/R 减小，曲线变平，通频带变宽。'],
+['支路电流法与两大定律',4,'支路这么多，怎么知道方程列够了？','先给每条支路假设一个电流方向。连通电路有 n 个结点、b 条支路，列 n−1 个独立结点方程，再补 b−n+1 个独立回路方程。','KCL 要求结点流入等于流出。KVL 要求闭合回路电压代数和为零。按压降列式时，顺电流过电阻写 +IR，从负到正过电源写 −U。','12 V 电源串 2 Ω 后接 3 Ω 和 6 Ω 并联。总电流 I 分成两路，总电流多大？',['3 A','2 A','6 A'],1,'结点式 I = I₁ + I₂。两回路分别为 2I + 3I₁ = 12、2I + 6I₂ = 12。相减得 I₁ = 2I₂，解得两路 2 A 和 1 A。','算出负电流要重列吗？','不用，表示实际方向与假设相反。验算本题，两条回路压降均为 6 + 6 = 12 V。'],
+['有功、无功、视在功率',10,'题里给电压和电流，直接乘就是有功吗？','单相正弦稳态下，有效值相乘得到视在功率。画直角三角形，水平边是有功 P，竖直边是无功 Q，斜边是视在功率 S。','φ 为电压相角减电流相角。S = UI（VA），P = UI cosφ（W），Q = UI sinφ（var），S² = P² + Q²。','220 V、5 A 的感性负载，功率因数 0.8，有功是多少？',['1100 W','880 W','660 W'],2,'S = 1100 VA，P = 1100 × 0.8 = 880 W。感性负载取正，Q = 1100 × 0.6 = 660 var。','如果是对称三相呢？','把 UI 换成 √3 U_{线}I_{线}，φ 仍取同一相负载电压与电流的夹角。容性负载的 Q 为负。'],
+['异步电动机参数',14,'铭牌给 50 Hz、四极、1440 r/min、7.5 kW，先算什么？','先把极数除以二，极对数 p = 2。同步转速 n₀ = 60f/p = 1500 r/min。额定转差率 s_{N} = (n₀ − n_{N})/n₀ = 4%。','额定转矩 T_{N} = 9550 P_{2N}/n_{N} ≈ 49.7 N·m，轴输出功率用 kW。若起动转矩倍数为 2，最大转矩倍数为 2.5，则分别约 99.5 和 124.3 N·m。','额定效率 90%，此时输入有功功率 P₁ 约为？',['6.75 kW','7.5 kW','8.33 kW'],3,'效率 = 输出 / 输入，P₁ = 7.5 / 0.9 ≈ 8.33 kW。若给线电压、线电流和功率因数，也可用 P₁ = √3 U_{线}I_{线} cosφ，伏乘安得到瓦。','只给转速，怎么反推 p？','50 Hz 正常额定电动运行时，找略高于额定转速的同步转速。常见 3000、1500、1000、750 r/min 分别对应 1、2、3、4 对极。起动与最大转矩的倍数需按题给数据取。']
+]
+let topic=0
+const tried={}
+function chatMenu(){
+ side.innerHTML='<b>老师划重点 · 14 项</b><div class=list>'+topics.map(([name],i)=>btn(num(i+1)+'　'+name+(tried[i]===topics[i][7]?' ✓':''),'talk('+i+')',topic===i?'active':'')).join('')+'</div><hr>'+btn('补录圈题 · 5 道','go(4)')+btn('错题本 · '+s.wrong.length,'go(2,ch,true)')
+}
+function talk(i){topic=i;go(3)}
+function respond(k){
+ tried[topic]=k
+ const ok=k===topics[topic][7]
+ content.querySelectorAll('.opts button').forEach((b,j)=>b.className=j+1===k?(ok?'good':'bad'):'')
+ document.getElementById('reply').innerHTML=(ok?'✓ 答对了。':'再想一步。正确的是选项 '+topics[topic][7]+'。')+reviewMath(topics[topic][8])
+ side.querySelector(".list .active").textContent=num(topic+1)+"　"+topics[topic][0]+(ok?" ✓":"")
+
+}
+function lesson(){
+ const [name,n,ask,why,rule,test,opts,key,solution,more,answer]=topics[topic]
+ content.innerHTML=reviewMath(`<section class=hero><small>老师考点　${num(topic+1)} / 14　·　对话精讲</small><h1>${name}</h1>${btn('补录圈题 · 5 道','go(4)')}</section>
+ <section class=tutor><p class=ask>${ask}</p><b>老师</b><p>${why}</p><div class=formula>${rule}</div>
+ <h3>换你来算</h3><p>${test}</p><div class=opts>${opts.map((v,j)=>btn(v,'respond('+(j+1)+')')).join('')}</div>
+ <p id=reply aria-live=polite>选一项，看看解题过程。</p>
+ <details><summary>追问 · ${more}</summary><p>${answer}</p></details></section>
+ <div class=row>${btn('回看第 '+num(n)+' 讲','go(0,'+n+')')}${btn(topic===13?'回到第一项':'下一项 →','talk('+((topic+1)%14)+')','active')}</div>`)
+ if(tried[topic])respond(tried[topic])
+}
+
 let s={done:[],wrong:[],dark:false},saved=true
 try{Object.assign(s,JSON.parse(localStorage.getItem('eeSprint1')))}catch{saved=false}
 let mode=0,ch=1,errors=false,answers={},opened=new Set()
@@ -313,8 +371,9 @@ function go(m,n=ch,e=false){mode=m;ch=n;errors=e;answers={};opened.clear();rende
 function bar(){
 document.body.classList.toggle('dark',s.dark)
 theme.textContent=s.dark?'☀ 浅色':'☾ 深色'
-modes.innerHTML=['完整复习','1 小时急救','刷题与错题本'].map((a,i)=>btn(a,'go('+i+')',mode===i?'active':'')).join('')
-side.innerHTML='<div class=row><b>复习进度</b><i>'+s.done.length+' / 14 讲</i></div><progress max=14 value="'+s.done.length+'"></progress><small>电工学 · 14 讲 / 38 道圈题</small><div class=list>'+L.map((l,i)=>btn(num(i+1)+'　'+['参考方向与功率','定律与电位','串并联与电源','支路与结点','叠加与戴维南','换路定则','一阶三要素','正弦量与相量','RLC 阻抗','功率因数','谐振与频率','非正弦周期电路','三相与中线','三相功率与电机'][i]+(s.done.includes(i+1)?' ✓':''),'go(mode,'+(i+1)+')',ch===i+1&&!errors?'active':'')).join('')+'</div><hr>'+btn('错题本　'+s.wrong.length+' 题','go(2,ch,true)',errors?'active':'')+'<small id=notice>'+(saved?'':'浏览器禁用了本地保存')+'</small>'
+modes.innerHTML=['完整复习','1 小时急救','刷题与错题本','考点对话'].map((a,i)=>btn(a,'go('+i+')',mode===i||mode===4&&i===2?'active':'')).join('')
+if(mode===3)return chatMenu()
+side.innerHTML='<div class=row><b>复习进度</b><i>'+s.done.length+' / 14 讲</i></div><progress max=14 value="'+s.done.length+'"></progress><small>电工学 · 14 讲 / '+Q.length+' 道圈题</small>'+btn('补录圈题 · 5 道','go(4)',mode===4?'active':'')+'<div class=list>'+L.map((l,i)=>btn(num(i+1)+'　'+['参考方向与功率','定律与电位','串并联与电源','支路与结点','叠加与戴维南','换路定则','一阶三要素','正弦量与相量','RLC 阻抗','功率因数','谐振与频率','非正弦周期电路','三相与中线','三相功率与电机'][i]+(s.done.includes(i+1)?' ✓':''),'go(mode===4?2:mode,'+(i+1)+')',ch===i+1&&!errors&&mode!==4?'active':'')).join('')+'</div><hr>'+btn('错题本　'+s.wrong.length+' 题','go(2,ch,true)',errors?'active':'')+'<small id=notice>'+(saved?'':'浏览器禁用了本地保存')+'</small>'
 }
 theme.onclick=()=>{s.dark=!s.dark;save()}
 function mark(){toggle(s.done,ch);save();document.getElementById('check').textContent=label()}
@@ -812,12 +871,18 @@ function reviewMath(value) {
 function render(){
 closeDraft()
 bar()
+if(mode===3)return lesson()
+if(mode===4){
+ const added=Q.filter(q=>['2.1.6','2.1.7','2.3.1','2.3.2','2.3.3'].includes(q[1]))
+ content.innerHTML='<section class=hero><h1>补录圈题 · 5 道</h1>图 2.06 至 2.09　·　同步收录在第 01～03 讲</section>'+added.map(qa).join('')
+}else{
 let [title,memo,fs,steps,pits,svg,ex,sol]=L[ch-1],qs=Q.filter(q=>errors?s.wrong.includes(q[1]):q[0]===ch)
 content.innerHTML=(errors?'<section class=hero><h1>错题本 · '+qs.length+' 题</h1>答对后可手动移出。'+btn('返回本讲','go(2)')+'</section>':'<section class=hero><div class=row><small>'+(ch<6?'直流电路':ch<8?'暂态电路':ch<12?'单相交流':ch===12?'非正弦周期电路':'三相电路')+'　 /　 第 '+num(ch)+' 讲</small><button id=check onclick="mark()">'+label()+'</button></div><h1>'+title+'</h1>'+(mode===2?'老师圈题　·　先做再看解析':memo)+'</section>')+
 (mode===2?'':'<section><h2>公式与符号速查</h2><div class=grid style="'+(mode===1?'display:block':'')+'"><div>'+fs.map(([f,d])=>'<div class=formula>'+reviewMath(f)+'</div><small>'+reviewMath(d)+'</small>').join('')+'</div>'+(mode===1?'':svg)+'</div>'+(mode===1?'':'<hr><h2>解题三板斧</h2>'+steps.map((x,j)=>'<p><i>0'+(j+1)+'</i>　'+reviewMath(x)+'</p>').join(''))+'<div class=warn><b>⚠ 高危雷区</b>'+pits.map(x=>'<div>· '+reviewMath(x)+'</div>').join('')+'</div></section>')+
 (ch===14&&!errors&&mode!==2?reviewMath(motorCard()):'')+
 (mode===1?'':(errors?'':'<h2 class=title>本讲实战　<small>老师圈题 '+qs.length+' 道</small></h2>')+(qs.length?qs.map(q=>(q[1]==='7.2.1'&&!errors?'<h2 class=title>附加专题 · 电机 7 题</h2>':'')+qa(q)).join(''):errors?'<section>暂无错题。选错会自动收录，计算题可手动加入。</section>':'<section>本讲没有独立圈题。'+(ch>5?'':btn(ch===3?'用分压练 1.7.1':'用结点法练 2.7.10','go(mode,'+(ch===3?2:5)+')'))+'</section>')+(mode===0||(!qs.length&&!errors)?'<section class=quick><b>自编快练</b><p>'+reviewMath(ex)+'</p>'+quickDiagram(ch,false)+'<details><summary>看解法与答案图</summary><div class=answer>'+reviewMath(sol)+quickDiagram(ch,true)+'<p>'+quickChecks[ch-1]+'</p></div></details></section>':''))+
 (errors?'':'<div class=row>'+btn('← '+(ch===1?'第 14 讲':'上一讲'),'go(mode,'+(ch===1?14:ch-1)+')')+'<small>还剩 '+(14-s.done.filter(n=>n<=14).length)+' 讲</small>'+btn(ch===14?'回到第 01 讲':'下一讲 →','go(mode,'+(ch===14?1:ch+1)+')','active')+'</div>')
+}
 content.querySelectorAll('.qa .row button').forEach(b=>b.id=b.parentNode.id.replace('action','w'))
 mountDraftButtons()
 }
