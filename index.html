@@ -108,8 +108,82 @@ body{--teal:#007566}body.dark{--teal:#58d9bc}
 .walk h3{margin:24px 0 12px;color:var(--blue);border-top:1px solid var(--line);padding-top:16px}
 .walk ol{padding-left:24px}.walk li{padding:6px 0 8px 4px}.walk li::marker{font-weight:bold;color:var(--blue)}
 .walk details{margin-bottom:24px}
+body{--bg:#f4f6f9;--ink:#172b40;--blue:#1857bc;--soft:#eaf2ff;--line:#dbe3ea;--mut:#54677b;line-height:1.78}
+body.dark{--ink:#e1ebf5;--bg:#101a27;--line:#35465b;--blue:#97c5ff;--soft:#203c60;--mut:#adbed2}
+.wrap,main{width:min(1160px,95%)}.wrap{gap:12px;padding:11px 0}
+.brand{font-weight:800;letter-spacing:.05em;border:none;padding:0;font-size:19px}
+.brand i{display:inline-grid;place-items:center;width:31px;height:31px;border-radius:10px;color:#fff;background:#1359bf;margin-right:7px}
+nav button{padding:7px 12px}.active,.active:hover{background:#1657b8}
+aside{top:88px;width:258px;max-height:calc(100dvh - 104px);scrollbar-width:thin}
+aside .list small{display:block;margin:15px 6px 3px;font-size:12px;letter-spacing:.12em}
+aside button{padding:6px 9px;line-height:1.6}
+aside .active{background:var(--soft);color:var(--blue);font-weight:bold}
+main{margin-top:20px;gap:22px}
+.hero{background:linear-gradient(118deg,#102544,#184880);border:none;padding:26px 30px}
+.hero p{color:#d8e7ff}.hero h1{margin:8px 0}.hero:before{opacity:.4}
+.homeHero{display:flex;align-items:center;justify-content:space-between}
+.homeHero svg{width:36%;margin:0}.homeHero h1{font-size:clamp(25px,3.5vw,36px)}
+.hero .solid{background:#b6fae3;color:#11394c;font-weight:bold}
+.actions,.jumpbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}
+.actions button,.qlink{overflow-wrap:anywhere;text-align:left}
+.qlink span{font-variant-numeric:tabular-nums;color:var(--blue);font-weight:700}
+.related{margin:-4px 0 18px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;background:none;border:0;padding:0}
+.stats button{text-align:left;padding:15px 19px;border-radius:15px}
+.stats strong{font-size:28px;display:block;line-height:1.45;font-variant-numeric:tabular-nums}
+.stats em{font-size:14px;font-weight:400;color:var(--mut);font-style:normal}
+.stats progress{margin:6px 0 0}progress{accent-color:var(--blue)}
+.unit h2,.row h2{margin:0}.unit>.row{padding:0 0 12px}
+.pathrow{display:grid;grid-template-columns:36px 1fr 14px;gap:14px;width:100%;align-items:center;text-align:left;padding:14px 0;border-radius:0;border:none;border-top:1px solid var(--line);font-size:16px}
+.pathrow small,.status,.feedback{display:block}.status:empty,.feedback:empty{display:none}
+.ordinal{width:36px;height:36px;background:var(--soft);color:var(--blue);border-radius:50%;display:grid;place-items:center;font-weight:bold;font-size:14px}
+.pathrow i{font-size:24px}.muted{color:var(--mut);font-size:14px;margin-bottom:14px}
+.jumpbar{position:sticky;top:var(--head,72px);background:var(--paper);border:1px solid var(--line);padding:5px;border-radius:12px;z-index:2;justify-content:space-around;gap:2px;box-shadow:0 3px 12px #12294108}
+.jumpbar button{flex:1;border:none;padding:6px 2px;color:var(--blue);font-weight:bold}
+.jumpbar button:hover,.jumpbar button.here{background:var(--soft)}
+#transfer form{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#transfer input,#catalog input{flex:1;min-width:100px;font:inherit;background:var(--bg);color:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;width:100%}
+#transfer input{max-width:290px}.calcReply:not(:empty),.feedback:not(:empty){padding:10px;background:var(--soft);border-radius:9px;margin:10px 0}
+.bridge{border-left:4px solid var(--teal)}.bridge p{margin:0 0 12px}
+#catalog{max-width:610px;padding:20px;max-height:85dvh}
+#catalog .results{max-height:55dvh;overflow:auto}#catalog input{margin:10px 0}
+.results h3{color:var(--blue);margin:14px 0 4px}.results button{display:block;width:100%;text-align:left;border:none;border-bottom:1px solid var(--line);border-radius:0;padding:10px 4px}
+.drillHead{margin:0 0 14px}.qa .opts,.tutor .opts{display:grid;gap:8px;margin:14px 0}.opts button{text-align:left;margin:0;padding:11px 13px;font-size:16px}
+.qa .row span{display:flex;flex-wrap:wrap;gap:4px}.clue summary{color:var(--teal)}
+#advance{color:var(--blue)}.walk li{line-height:1.95}
+.tutor p,.answer p{line-height:1.92}.tutor .formula{padding:14px;background:var(--soft);border-radius:12px;font-size:17px}
+.tutor,.qa,article{overflow-wrap:anywhere}section{scroll-margin-top:calc(var(--head,75px) + 60px)}
+@media(max-width:1000px){nav button{padding:6px}.wrap{gap:5px}aside{width:216px}}
+@media(max-width:850px){
+ aside{display:none}.wrap{flex-wrap:wrap;gap:4px;padding:6px 0}.brand{font-size:16px;margin-right:auto}.brand i{height:27px;width:27px}
+ #lookup,#theme{font-size:13px;padding:4px 8px}
+ nav{padding:3px;gap:1px}nav button{font-size:13px;flex:auto;white-space:nowrap;padding:6px 1px}
+ main{margin-top:10px;width:95%}section,.hero{padding:16px;border-radius:14px;margin-bottom:12px}
+ .homeHero svg{display:none}.homeHero .actions{margin-bottom:2px}.stats{gap:6px;padding:0}
+ .stats button{padding:10px 8px;border-radius:10px}.stats strong{font-size:22px}.stats small{font-size:12px}
+ .pathrow{gap:9px;grid-template-columns:31px 1fr 9px}.ordinal{width:31px;height:31px}
+ .pathrow small{font-size:13px}.tutor .formula{font-size:16px}.jumpbar{margin:8px 0}
+ .actions button{padding:7px 9px}.qa .row button{font-size:13px;padding:6px 8px}
+ .homeHero{background:linear-gradient(120deg,#11284a,#1d538f)}
+ #transfer input{font-size:14px;min-width:120px;padding:9px 6px}
+}
+@media(max-width:370px){nav button{font-size:12px}.stats small{font-size:11px}.stats button{padding-inline:5px}}
+
+.sprint{background:var(--paper);border:1px solid var(--line);padding:13px 17px;border-radius:14px;margin:0 0 19px}
+.planrow{display:grid;grid-template-columns:84px 1fr;align-items:center;border-top:1px solid var(--line);padding:9px 0;gap:5px;font-size:14px}
+.planrow button{padding:6px;margin:3px;text-align:left}.jumpTitle{font-size:17px;font-weight:bold;color:var(--blue);border:none;padding:0;text-align:left}
+.chapterSelect{padding:10px;width:100%;margin-bottom:10px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:10px;font-size:15px;display:none}
+@media(max-width:850px){.chapterSelect{display:block}}
+@media(max-width:540px){
+.plate tr{display:grid;grid-template-columns:1fr 1.4fr}.plate tbody,.plate table{display:block}
+.plate td{font-size:15px}.plate td:nth-child(odd){color:var(--mut)}
+}
+.filters button{font-size:13px;padding:5px 8px}.filters{gap:5px}
+.clue p{border-left:3px solid var(--teal);padding-left:12px}
+@media(max-width:380px){.filters button{font-size:12px;padding:5px 6px}}
 </style>
-<header><div class=wrap><b><i>ϟ</i> 电学手记 · 期末冲刺</b><nav id=modes></nav><button id=theme></button></div></header>
+<header><div class=wrap><button class=brand onclick="go(5)"><i>ϟ</i>电学手记</button><nav id=modes></nav><button id=lookup onclick="findStudy()">⌕ 搜索</button><button id=theme></button></div></header>
+<dialog id=catalog><div class=row><b>查找考点、章节或题号</b><button onclick="catalog.close()">关闭 ×</button></div><input type=search placeholder="例如 9550、相量、2.3.1" oninput="filterStudy(this.value)"><div class=results></div></dialog>
 <main><aside id=side></aside><article id=content></article></main><div id="draft" role="region" aria-label="随题草稿" hidden>
   <div class="row">
     <b id="draftTitle"></b>
@@ -256,7 +330,7 @@ function doublePick(i,k){
 let a=answers[i]??=[0,0],group=k>2?1:0
 a[group]=k
 let el=document.getElementById('q'+i),key=Q[i][5]
-if(k!==key[group]&&!s.wrong.includes(Q[i][1]))wrong(i)
+if(k!==key[group]||a.every(Boolean))recordQ(i,a.every((v,j)=>key[j]===v))
 el.querySelectorAll('.opts button').forEach((b,j)=>b.className=a.includes(j+1)?key.includes(j+1)?'good':'bad':'')
 el.querySelector('.feedback').textContent=a.map((v,j)=>(j?'Z':'I')+(v===0?' 待选':v===key[j]?' ✓ 正确':' × 再试一次')).join('　')
 }
@@ -302,7 +376,7 @@ L.push(
 '两表法中第一表读 2.6 kW，第二表反接电压线圈后读 0.4 kW。求总有功。','还原第二表读数 −0.4 kW，P = 2.6 − 0.4 = 2.2 kW。'])
 
 const motorCard=()=>'<section><h2>附加专题 · 三相异步电动机</h2><b>先认极对数，再分输入和输出。循环换位同向，对调两相反向。</b><div class=formula>n_{0} = 60f/p　 s = (n_{0} − n)/n_{0}</div><div class=formula>s_{N} = (n_{0} − n_{N})/n_{0}</div>f 用 Hz，p 是极对数。同步转速 n_{0}、转子转速 n 和额定转速 n_{N} 用 r/min。正常电动运行 0 &lt; s &lt; 1。<div class=formula>I_{N} = P_{2N}/(√3 U_{N} η_{N} cos φ_{N})</div>下标 N 表示额定工况。额定轴输出 P_{2N} 用 W，额定线电压 U_{N} 用 V，额定线电流 I_{N} 用 A。额定效率 η_{N} 代小数。<div class=formula>T_{N} ≈ 9550 P_{2N} / n_{N}</div>此式中 P_{2N} 用 kW，n_{N} 用 r/min，转矩单位 N·m。起动值和最大值按铭牌倍数乘额定值。<div class=warn>四极用 p = 2。转差率分母用同步转速。求轴转矩用额定轴速。</div></section>'
-const plate='<div style="overflow:auto"><table style="width:100%;text-align:left">'+[['功率','5.5 kW','转速','1 440 r/min'],['电压','380 V','效率','85.5%'],['功率因数','0.84','Ist/IN','7'],['Tst/TN','2','Tmax/TN','2.2']].map(row=>'<tr>'+row.map((v,i)=>'<td style="padding:5px;border-bottom:1px solid var(--line)">'+(i%2?'<b>'+v+'</b>':v)+'</td>').join('')+'</tr>').join('')+'</table></div>'
+const plate='<div class=plate style="overflow:auto"><table style="width:100%;text-align:left">'+[['功率','5.5 kW','转速','1 440 r/min'],['电压','380 V','效率','85.5%'],['功率因数','0.84','Ist/IN','7'],['Tst/TN','2','Tmax/TN','2.2']].map(row=>'<tr>'+row.map((v,i)=>'<td style="padding:5px;border-bottom:1px solid var(--line)">'+(i%2?'<b>'+v+'</b>':v)+'</td>').join('')+'</tr>').join('')+'</table></div>'
 const finalTips=[
 ['看 R 怎么影响品质因数。','串联时频率公式里没有 R。'],
 ['先认清 RL 在同一条支路。','R 太大时会失去正频率的相位谐振。'],
@@ -359,18 +433,13 @@ const topics=[
 ['异步电动机参数',14,'铭牌给 50 Hz、四极、1440 r/min、7.5 kW，先算什么？','先把极数除以二，极对数 p = 2。同步转速 n₀ = 60f/p = 1500 r/min。额定转差率 s_{N} = (n₀ − n_{N})/n₀ = 4%。','额定转矩 T_{N} = 9550 P_{2N}/n_{N} ≈ 49.7 N·m，轴输出功率用 kW。若起动转矩倍数为 2，最大转矩倍数为 2.5，则分别约 99.5 和 124.3 N·m。','额定效率 90%，此时输入有功功率 P₁ 约为？',['6.75 kW','7.5 kW','8.33 kW'],3,'效率 = 输出 / 输入，P₁ = 7.5 / 0.9 ≈ 8.33 kW。若给线电压、线电流和功率因数，也可用 P₁ = √3 U_{线}I_{线} cosφ，伏乘安得到瓦。','只给转速，怎么反推 p？','50 Hz 正常额定电动运行时，找略高于额定转速的同步转速。常见 3000、1500、1000、750 r/min 分别对应 1、2、3、4 对极。起动与最大转矩的倍数需按题给数据取。']
 ]
 let topic=0
-const tried={}
-function chatMenu(){
- side.innerHTML='<b>老师划重点 · 14 项</b><div class=list>'+topics.map(([name],i)=>btn(num(i+1)+'　'+name+(tried[i]===topics[i][7]?' ✓':''),'talk('+i+')',topic===i?'active':'')).join('')+'</div><hr>'+btn('补录圈题 · 5 道','go(4)')+btn('错题本 · '+s.wrong.length,'go(2,ch,true)')
-}
 function talk(i){topic=i;go(3)}
 function respond(k){
  tried[topic]=k
  const ok=k===topics[topic][7]
  content.querySelectorAll('.opts button').forEach((b,j)=>b.className=j+1===k?(ok?'good':'bad'):'')
  document.getElementById('reply').innerHTML=(ok?'✓ 答对了。':deepLessons[topic][k<topics[topic][7]?7+k:6+k]+'<br>正确的是选项 '+topics[topic][7]+'。')+reviewMath(topics[topic][8])
- side.querySelector(".list .active").textContent=num(topic+1)+"　"+topics[topic][0]+(ok?" ✓":"")
-
+ save()
 }
 // 对话图解与自测分开更新，切图时保留作答。
 const views=[
@@ -592,7 +661,7 @@ function refreshLab(){
 function filterGain(k,r){return 1/Math.hypot(1,k===0?r:k===1?1/r:r-1/r)}
 function jumpLesson(id){
  const item=document.getElementById(id)
- window.scrollTo(0,window.scrollY+item.getBoundingClientRect().top-document.querySelector('header').offsetHeight-10)
+ window.scrollTo(0,window.scrollY+item.getBoundingClientRect().top-document.querySelector('header').offsetHeight-68)
 }
 function workedFigure(){
  const source=(x,v)=>o(x,97,20)+t(x,94,'+')+t(x,112,'−')+t(x+48,102,v)
@@ -606,12 +675,6 @@ function workedFigure(){
  if(topic===5)return fig(228,flow(72,83,192,83)+flow(192,83,192,23)+flow(216,23,216,203)+flow(72,83,192,203)+line('M192 23H216M192 203H216')+t(124,66,'60 V')+t(153,39,'40 V')+t(267,145,'120 V')+t(87,165,'100 V')+t(40,89,'起点'),'以电流为参考，向右 60、向上 40、向下 120。竖直方向净向下 80 V。')
  return ''
 }
-
-function deepBlock(){
- const [q,a,q2,a2,example,steps,change,answer]=deepLessons[topic]
- return '<div class=walk><h3>01　读题</h3><p class=ask>'+q+'</p><p>'+a+'</p><h3 id=derive>02　推导</h3><p class=ask>'+q2+'</p><p>'+a2+'</p><h3 id=worked>03　带你做一道</h3><p class=given>'+example+'</p>'+workedFigure()+'<ol>'+steps.split('|').map(v=>'<li>'+v+'</li>').join('')+'</ol><details><summary>换个条件　'+change+'</summary><p>'+answer+'</p></details></div>'
-}
-
 
 function showSketch(k){
  const box=document.getElementById('sketch')
@@ -730,32 +793,405 @@ function drawTopic(i,k){
 }
 
 
-function lesson(){
- const [name,n,ask,why,rule,test,opts,key,solution,more,answer]=topics[topic]
- content.innerHTML=reviewMath(`<section class=hero><small>老师考点　${num(topic+1)} / 14　·　对话精讲</small><h1>${name}</h1>${btn('补录圈题 · 5 道','go(4)')}</section>
- <section class=tutor><div class=stages style="margin-bottom:18px"><button onclick="jumpLesson('sketch')">看图</button><button onclick="jumpLesson('derive')">推导</button><button onclick="jumpLesson('worked')">例题</button><button onclick="jumpLesson('tryout')">自测</button></div><p class=ask>${ask}</p><b>老师</b><p>${why}</p>
- <div id=sketch><div class=tabs>${views[topic].map((v,j)=>btn(v,'showSketch('+j+')')).join('')}</div><div id=labControls></div><div class=drawing></div><div id=labNote aria-live=polite></div><small>点击图示放大</small></div><div class=formula>${rule}</div>
- ${deepBlock()}<h3 id=tryout>04　换你来算</h3><p>${test}</p><div class=opts>${opts.map((v,j)=>btn(v,'respond('+(j+1)+')')).join('')}</div>
- <p id=reply aria-live=polite>选一项，看看解题过程。</p>
- <details><summary>追问 · ${more}</summary><p>${answer}</p></details></section>
- <div class=row>${btn('回看第 '+num(n)+' 讲','go(0,'+n+')')}${btn(topic===13?'回到第一项':'下一项 →','talk('+((topic+1)%14)+')','active')}</div>`)
- showSketch(topic===5?3:0)
- if(tried[topic])respond(tried[topic])
+let s={done:[],wrong:[],dark:false,solved:{},calc:{},seed:{},tried:{}},saved=true
+try{Object.assign(s,JSON.parse(localStorage.getItem('eeSprint1')))}catch{saved=false}
+const tried=s.tried
+let mode=5,ch=1,errors=false,answers={},opened=new Set()
+const num=n=>String(n).padStart(2,'0'),btn=(v,f,c='')=>'<button class="'+c+'" onclick="'+f+'">'+v+'</button>',toggle=(a,n)=>a.includes(n)?a.splice(a.indexOf(n),1):a.push(n)
+// 章节、投影考点和教材题号是三套独立目录。按题号建立关联。
+const syllabus=[
+ ['电路基础',[0,11,1,2,3]],['正弦交流',[4,5,10,6,12,9]],['三相与电机',[7,8,13]]
+]
+const order=syllabus.flatMap(x=>x[1])
+const related=[
+ [],['2.7.10'],['2.7.10'],[],['4.1.1','4.1.2','4.2.1','4.2.2','4.2.3'],
+ ['4.3.1','4.3.2','4.3.3','4.4.1','4.4.2','4.4.4','4.4.5','4.5.1','4.5.2','4.5.3'],
+ ['4.7.1'],['5.2.3','5.2.4','7.2.4'],['5.2.1','5.2.2','5.2.3','5.2.4','5.2.6','5.3.1','5.4.1'],
+ [],['4.7.1','4.7.2','4.4.5'],['1.6.1','1.7.1','1.7.2','2.1.6','2.3.1','2.3.2','2.3.3'],
+ ['4.4.3','5.4.1'],['7.2.1','7.2.2','7.2.3','7.2.4','7.4.11','7.5.2','7.8.1']
+]
+const goals=[
+ '辨认有效数字、倍率和误差，判断实测值是否合格。',
+ '把电压源换成电流源，用负载电流验证两种接法。',
+ '拆下负载求开路电压和内阻，再接回去算电流。',
+ '分清换路前后哪些量不变，判断初始电流方向。',
+ '从波形读出三个参数，用起点斜率确定初相。',
+ '把电流画成水平箭头，逐段合成各元件的电压。',
+ '从输出端识别滤波器，再扫频检验预测。',
+ '用相量相减求线电压，分辨正序和负序。',
+ '追踪一根线和一只负载，判断哪里要乘 √3。',
+ '分清输入和输出功率，把运行时间换算成小时。',
+ '从感抗和容抗相等出发，判断谐振频率和峰值。',
+ '先定电流方向，再用结点和回路方程解出各支路。',
+ '画出功率三角形，算出补偿后的线路电流。',
+ '从铭牌中挑出正确的功率、转速和倍数，算出转矩。'
+]
+const bridges=[
+ '电阻值确定后，要算有分叉的电路，先看每个结点的电流怎么分。',
+ '如果盒子里有多个电源和多条支路，怎样把整个网络化成一个电压源？',
+ '稳态可以化成等效电源。若端口接入储能元件，刚换路的状态还取决于过去。',
+ '换路题关心某一瞬间的状态。接下来把时间展开，读出一整条正弦波形。',
+ '同频波形逐点相加很麻烦。保留长度和相位，就能用箭头求和。',
+ '电感和电容的箭头会互相抵消。改变频率，什么时候恰好完全抵消？',
+ '输出电压变化后，负载真正得到多少有功功率？还要看相位差。',
+ '把三相电源接上负载，电源线的电流和单个负载的电流还一样吗？',
+ '三相电机铭牌同时出现线电压、功率和转速，接下来用它们计算转矩。',
+ '单相电能算清后，把三个相差 120° 的交流电源放在一起看。',
+ '谐振时电流最大。把输出端跨在电阻上，就能选出一段频率。',
+ '列方程能解出支路电流。如果只关心外接负载，可以先把电源化简。',
+ '有功功率告诉你每秒消耗多少能量。乘上实际运行时间，就得到用电量。',
+ '回到复习台，优先重做还没独立算对的题。'
+]
+const ids=Q.map(q=>q[1]).sort((a,b)=>a.localeCompare(b,'en',{numeric:true}))
+const indexOfId=id=>Q.findIndex(q=>q[1]===id)
+const qNames='电阻与参考方向|电压电流关系|支路电流与端电压|分压求电位|开路点电位|戴维南与诺顿|初相与峰值|相位差|瞬时值转相量|同频电流相加|相量转瞬时值|电感电压与电流|电容电压与电流|感抗与初相|阻抗模|RC 电流|功率因数|串联合成电压|调节电容|电流与阻抗双空|相量求电流|等效阻抗|串联谐振曲线|并联谐振|对称负载条件|中线断开|中线电流|缺相电流|楼层照明故障|三相电表读数|三相功率角|转子转速|50 Hz 转差率|60 Hz 转差率|相序与转向|铭牌与额定转矩|起动电流|铭牌功率|断路测电压|电炉串联电阻|判断电源功率|电流源端电压|负电压与功率'.split('|')
+const nameOf=id=>qNames[indexOfId(id)]
+const tiny=(x,d=2)=>+x.toFixed(d)
+const cleanText=x=>x.replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim()
+const action=(title,code,c='')=>'<button type="button" class="'+c+'" onclick="'+code+'">'+title+'</button>'
+const linkQuestion=(id,filter='all')=>action('<span>'+id+'</span> '+nameOf(id)+(s.wrong.includes(id)?'　↺':s.solved[id]?'　✓':''),"openQ('"+id+"','"+filter+"')",'qlink')
+
+const passed=i=>tried[i]===topics[i][7]&&s.calc[i]===true
+const nextStudy=()=>order.find(i=>!passed(i))??0
+const focusTopics=n=>topics.map((v,i)=>v[1]===n?i:-1).filter(i=>i>=0)
+function chapterSelect(){
+ return '<select class=chapterSelect aria-label="切换章节" onchange="go(mode,+this.value)">'+L.map((row,j)=>'<option value="'+(j+1)+'" '+(ch===j+1?'selected':'')+'>第 '+num(j+1)+' 讲　'+row[0]+'</option>').join('')+'</select>'
+}
+function formulaSheet(){
+ const sets=[['直流与暂态',[1,2,3,4,5,6,7]],['交流与滤波',[8,9,10,11,12]],['三相与电机',[13,14]]]
+ content.innerHTML='<section class=hero><small>考前速查　/　14 讲</small><h1>公式与易错点</h1><p>先回忆适用条件，再展开核对。点章名进入完整讲解。</p></section>'+
+ '<div class=jumpbar>'+sets.map(([title],i)=>action(title,"jumpLesson('set"+i+"')")).join('')+'</div>'+
+ '<section><div class=row><b>老师补充考点</b>'+action('展开全部','toggleSheet(this)')+'</div>'+[0,6,9,13].map(i=>'<details><summary>'+topics[i][0]+'</summary><p>'+reviewMath(topics[i][4])+'</p>'+action('看图推导','talk('+i+')')+'</details>').join('')+'</section>'+
+ sets.map(([title,nums],j)=>'<h2 class=title id=set'+j+'>'+title+'</h2>'+nums.map(n=>{
+ const [name,memo,fs,steps,pits]=L[n-1]
+ return '<section class=sheet><div class=row>'+action(num(n)+'　'+name,'go(0,'+n+')','jumpTitle')+action('单讲速查','go(1,'+n+')')+'</div><p>'+memo+'</p>'+fs.map(([f,d])=>'<div class=formula>'+reviewMath(f)+'</div><small>'+reviewMath(d)+'</small>').join('')+'<details><summary>容易丢分的地方</summary>'+pits.map(x=>'<p>'+reviewMath(x)+'</p>').join('')+'</details></section>'
+ }).join('')).join('')+reviewMath(motorCard())
+}
+function toggleSheet(b){
+ const open=b.textContent==='展开全部'
+ content.querySelectorAll('details').forEach(d=>d.open=open)
+ b.textContent=open?'收起全部':'展开全部'
+}
+function diagnoseNumber(x,v,hint){
+ const j=s.seed[topic]||0,a=j%5+2,b=j%4+2,c=j%3+1
+ const near=y=>Math.abs(x-y)<.006
+ if(near(-v))return '大小对了，方向或初相的符号反了。'+hint
+ if(near(v*1000)||near(v/1000))return '相差 1000 倍。检查 k、m 和题目给定的单位。'
+ const common=[
+ [(10*a+b),'你读出了前两位，倍率环还没参与。'],
+ [a*b*b,'这里应除以电阻。想一下伏和欧怎样得到安。'],
+ [a*(b+c)/c,'你把开路电压直接加在负载上了，内阻也要分压。'],
+ [b/c,'计算电阻压降时，起点和终点都有电位。'],
+ [2*a,'峰值还要乘初相的正弦。'],
+ [a*7*c,'水平和竖直分量不能直接相加，先做平方和。'],
+ [a/2,'截止点下降到一半的是功率。电压幅值还要开平方。'],
+ [a*15-60,'这是 A 相初角，还要转到 AB 的方向。'],
+ [10*a/b,'这是把线压直接除以相电阻，先核对接法。'],
+ [v*60,'把分钟换算成小时后再乘。'],
+ [2*Math.PI*v,'这是角频率，换成 Hz 要除以 2π。'],
+ [a+b+c,'第三路向外流，不能把它也算入流入侧。'],
+ [a*100*b,'你求的是视在功率，单位 VA。再看功率因数。'],
+ [a/(3000/(1+j%3)-40),'kW 和 r/min 代入时需要单位换算系数。']
+ ][topic]
+ return near(common[0])?common[1]:hint
+}
+function quickPlan(){
+ return '<details class=sprint><summary>只有 1 小时？按这条路线复习</summary><p>按剩余时间选一段。先独立写式子，再展开提示。</p>'+
+ [['00–12 分','直流与等效','2.7.10',2],['12–20 分','换路初始值','',3],['20–35 分','相量、谐振与滤波','4.4.4',5],['35–45 分','三相接法与功率','5.3.1',8],['45–55 分','电机与铭牌','7.4.11',13]].map(([t,v,id,i])=>'<div class=planrow><b>'+t+'</b><div>'+action(v,'talk('+i+')')+(id?linkQuestion(id):action('练初始值',"talk(3);jumpLesson('transfer')"))+'</div></div>').join('')+
+ '<div class=planrow><b>55–60 分</b>'+action('回看错题','go(2,ch,true)')+'</div></details>'
 }
 
-let s={done:[],wrong:[],dark:false},saved=true
-try{Object.assign(s,JSON.parse(localStorage.getItem('eeSprint1')))}catch{saved=false}
-let mode=0,ch=1,errors=false,answers={},opened=new Set()
-const num=n=>String(n).padStart(2,'0'),btn=(v,f,c='')=>'<button class="'+c+'" onclick="'+f+'">'+v+'</button>',toggle=(a,n)=>a.includes(n)?a.splice(a.indexOf(n),1):a.push(n)
-function save(){try{localStorage.setItem('eeSprint1',JSON.stringify(s))}catch{saved=false}bar()}
-function go(m,n=ch,e=false){mode=m;ch=n;errors=e;answers={};opened.clear();render();window.scrollTo(0,0);let cur=side.querySelector('.list .active');if(cur){let list=cur.parentNode;list.scrollLeft=cur.offsetLeft-list.offsetLeft-15;if(innerWidth>850)side.scrollTop=Math.max(0,cur.offsetTop-side.clientHeight+120)}}
-function bar(){
-document.body.classList.toggle('dark',s.dark)
-theme.textContent=s.dark?'☀ 浅色':'☾ 深色'
-modes.innerHTML=['完整复习','1 小时急救','刷题与错题本','考点对话'].map((a,i)=>btn(a,'go('+i+')',mode===i||mode===4&&i===2?'active':'')).join('')
-if(mode===3)return chatMenu()
-side.innerHTML='<div class=row><b>复习进度</b><i>'+s.done.length+' / 14 讲</i></div><progress max=14 value="'+s.done.length+'"></progress><small>电工学 · 14 讲 / '+Q.length+' 道圈题</small>'+btn('补录圈题 · 5 道','go(4)',mode===4?'active':'')+'<div class=list>'+L.map((l,i)=>btn(num(i+1)+'　'+['参考方向与功率','定律与电位','串并联与电源','支路与结点','叠加与戴维南','换路定则','一阶三要素','正弦量与相量','RLC 阻抗','功率因数','谐振与频率','非正弦周期电路','三相与中线','三相功率与电机'][i]+(s.done.includes(i+1)?' ✓':''),'go(mode===4?2:mode,'+(i+1)+')',ch===i+1&&!errors&&mode!==4?'active':'')).join('')+'</div><hr>'+btn('错题本　'+s.wrong.length+' 题','go(2,ch,true)',errors?'active':'')+'<small id=notice>'+(saved?'':'浏览器禁用了本地保存')+'</small>'
+
+function home(){
+ const count=order.filter(passed).length,next=nextStudy(),miss=order.filter(i=>tried[i]&&!passed(i)||s.calc[i]===false)
+ const left=ids.filter(id=>!s.solved[id]).length
+ const resume=s.resume&&s.resume!==routeCode()?action('继续上次 · '+routeTitle(s.resume),'resumeStudy()','solid'):''
+ const spark='<svg viewBox="0 0 260 120" aria-hidden="true"><path d="M0 60H260M130 2V118" stroke="#ffffff55" stroke-dasharray="3 4"/>'+['#7af5cf','#aebeff','#fff'].map((col,j)=>'<polyline points="'+Array.from({length:131},(_,n)=>[2*n,60-45*Math.sin(n*Math.PI/65+2*j*Math.PI/3)].join(',')).join(' ')+'" stroke="'+col+'" fill="none" stroke-width="2.5"/>').join('')+'</svg>'
+ content.innerHTML='<section class="hero homeHero"><div><small>电工学　 /　期末复习</small><h1>'+(count===14?'14 项自测已通过':count?'继续学电工':'从一道题开始')+'</h1><p>'+(count===14?'用圈题检查能不能独立解题。':'建议学习　'+topics[next][0])+'</p><div class=actions>'+(resume||action('开始学习 →','talk('+next+')','solid'))+action('练习圈题','startBank()')+'</div></div>'+spark+'</section>'+
+ '<section class=stats>'+[['考点过关',count,14,'talk('+next+')'],['已通过圈题',43-left,43,'startBank()'],['待复习错题',s.wrong.length,43,'go(2,ch,true)']].map(([v,a,b,f])=>action('<small>'+v+'</small><strong>'+a+'<em> / '+b+'</em></strong><progress max="'+b+'" value="'+a+'"></progress>',f)).join('')+'</section>'+
+ quickPlan()+(s.wrong.length||miss.length?'<section><h2>先补薄弱处</h2><div class=actions>'+miss.map(i=>action(topics[i][0]+' · '+(tried[i]===topics[i][7]?'计算':'概念'),"talk("+i+");jumpLesson('"+(tried[i]===topics[i][7]?'transfer':'tryout')+"')" )).join('')+s.wrong.slice(0,4).map(id=>linkQuestion(id,'wrong')).join('')+'</div></section>':'')+
+ '<div class=row><h2>学习路线</h2>'+action('公式速查','go(7)')+'</div><p class=muted>编号沿用老师的投影。概念题和计算题都答对后打勾。</p>'+
+ syllabus.map(([group,list],g)=>'<section class=unit><div class=row><h2>'+group+'</h2><small>'+list.filter(passed).length+' / '+list.length+' 项</small></div>'+list.map(i=>action('<span class=ordinal>'+(passed(i)?'✓':num(i+1))+'</span><span><b>'+topics[i][0]+'</b><small>'+goals[i]+'</small></span><i>›</i>','talk('+i+')','pathrow')).join('')+'</section>').join('')+
+ '<section><h2>补充复习</h2><div class=actions>'+action('第 01 讲 · 参考方向','go(0,1)')+action('第 07 讲 · 一阶响应','go(0,7)')+action('第 12 讲 · 非正弦周期电路','go(0,12)')+action('补录 5 题','go(4)')+'</div></section>'
 }
+let currentId=ids[0],scope='all'
+function pool(f=scope){
+ if(f==='wrong')return ids.filter(id=>s.wrong.includes(id))
+ if(f==='left')return ids.filter(id=>!s.solved[id])
+ if(f==='long')return ids.filter(id=>!Q[indexOfId(id)][5])
+ if(f.startsWith('t'))return related[+f.slice(1)]||[]
+ if(f.startsWith('c'))return ids.filter(id=>Q[indexOfId(id)][0]===+f.slice(1))
+ return ids
+}
+function startBank(f='all'){
+ const list=pool(f)
+ if(!list.length&&f==='left')return go(5)
+ if(!list.length)return go(f==='wrong'?2:5,ch,f==='wrong')
+ openQ(list.find(id=>!s.solved[id])||list[0],f)
+}
+function openQ(id,f='all'){
+ currentId=id;scope=f;go(6,Q[indexOfId(id)][0])
+}
+function drill(){
+ const q=Q[indexOfId(currentId)],list=pool(),pos=list.indexOf(currentId)
+ const around=related.map((set,i)=>set.includes(currentId)?i:-1).filter(i=>i>=0)
+ const caption=scope==='wrong'?'错题重练':scope==='long'?'综合题':scope==='left'?'未通过':scope.startsWith('t')?topics[+scope.slice(1)][0]:scope.startsWith('c')?'第 '+num(ch)+' 讲':'老师圈题'
+ content.innerHTML='<div class="row drillHead"><b>'+caption+'　'+(pos+1)+' / '+list.length+'</b>'+action('选题','findStudy(1)')+'</div><div class="actions filters">'+action('全部',"startBank()")+(pool('left').length?action('未通过 '+pool('left').length,"startBank('left')"):'')+action('综合题',"startBank('long')")+action('错题重练',"startBank('wrong')")+'</div>'+qa(q)+
+ '<section><div class=row>'+action('← 上一题','moveQ(-1)')+action('重新作答','render()')+action('下一题 →','moveQ(1)','active')+'</div><hr><b>回到知识点</b><div class=actions>'+around.map(i=>action(topics[i][0],'talk('+i+')')).join('')+action('第 '+num(ch)+' 讲 · '+L[ch-1][0],'go(0,ch)')+'</div></section>'
+}
+function moveQ(dir){
+ const list=pool()
+ if(!list.length)return go(5)
+ const n=ids.indexOf(currentId)
+ for(let j=1;j<=ids.length;j++){
+ const id=ids[(n+dir*j+ids.length)%ids.length]
+ if(list.includes(id)&&id!==currentId)return openQ(id,scope)
+ }
+ go(5)
+}
+function recordQ(i,ok){
+ const id=Q[i][1]
+ s.solved[id]=ok
+ if(!ok&&!s.wrong.includes(id))s.wrong.push(id)
+ save()
+ const el=document.getElementById('w'+i)
+ if(el)el.textContent=wl(i)
+ const status=document.querySelector('#result'+i)
+ if(!ok&&Q[i][5]){
+  const clue=document.querySelector('#q'+i+' .clue')
+  if(clue)clue.open=true
+ }
+ if(status)status.textContent=Q[i][5]?(ok&&s.wrong.includes(id)?'确认掌握后，可手动移出错题本。':''):ok?'✓ 本题已通过'+(s.wrong.includes(id)?'，确认掌握后可移出错题本。':''):'已记入错题本，可先看提示再试。'
+}
+function enrich(){
+ content.querySelectorAll('section.qa').forEach(el=>{
+ const i=+el.id.slice(1),q=Q[i],details=el.querySelector('details')
+ details.querySelector('summary').textContent='查看完整解析'
+ if(q[1]==='7.4.11'){
+  const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),nodes=[]
+  while(walker.nextNode())if(!walker.currentNode.parentElement.closest('svg,sub,button'))nodes.push(walker.currentNode)
+  for(const item of nodes){
+   const old=item.textContent,html=old.replace(/([TIsUnP])(st|max|1N|N|0)/g,'$1<sub>$2</sub>')
+   if(old!==html){const span=document.createElement('span');span.innerHTML=html;item.replaceWith(span)}
+  }
+ }
+ const clue=document.createElement('details')
+ clue.className='clue'
+ clue.innerHTML='<summary>只看第一步提示</summary><p>'+q[6]+'</p>'
+ details.before(clue)
+ if(!q[5])details.querySelector('.answer').insertAdjacentHTML('beforeend','<p>对照步骤，记录本次结果</p><div class=actions>'+action('独立做对','recordQ('+i+',true)')+action('还需重练','recordQ('+i+',false)')+'</div>')
+ if(mode!==6)el.insertAdjacentHTML('beforeend','<div class=actions>'+action('单题练习与关联讲解 →',"openQ('"+q[1]+"')")+'</div>')
+ el.insertAdjacentHTML('beforeend','<small class=status id=result'+i+' aria-live=polite></small>')
+ })
+}
+const catalog=document.getElementById('catalog')
+let bankOnly=false
+function findStudy(bank=false){
+ bankOnly=!!bank
+ catalog.querySelector('input').placeholder=bankOnly?'输入题号或题目关键词':'输入考点、公式或题号'
+ catalog.querySelector('input').value=''
+ filterStudy('')
+ catalog.showModal()
+ catalog.querySelector('input').focus()
+}
+function filterStudy(v){
+ const needle=v.trim().toLowerCase().replace(/。/g,'.')
+ const match=x=>cleanText(x).toLowerCase().includes(needle)
+ const sections=[
+ ['考点对话',topics.map((a,i)=>match(a.join(' ')+deepLessons[i].join(' '))?action(num(i+1)+'　'+a[0],'talk('+i+')'):'').join('')],
+ ['章节与公式',L.map((a,i)=>match(a.slice(0,5).join(' '))?action(num(i+1)+'　'+a[0],'go(0,'+(i+1)+')'):'').join('')],
+ ['老师圈题',ids.map(id=>match(id+' '+nameOf(id)+' '+Q[indexOfId(id)][2]+' '+Q[indexOfId(id)][7].join(' '))?linkQuestion(id):'').join('')]
+ ]
+ catalog.querySelector('.results').innerHTML=sections.slice(bankOnly?2:0).filter(x=>x[1]).map(([h,v])=>'<h3>'+h+'</h3>'+v).join('')||'<p>没有匹配内容，试试题号或更短的关键词。</p>'
+}
+catalog.querySelector('.results').addEventListener('click',e=>{if(e.target.closest('button'))catalog.close()})
+function routeCode(){
+ return mode===7?'sheet':mode===6?'q/'+currentId+'/'+scope:mode===3?'t/'+topic:errors?'wrong':mode===5?'home':mode===4?'extra':'l/'+mode+'/'+ch
+}
+function routeTitle(code){
+ const [kind,v,n]=code.split('/')
+ return kind==='sheet'?'公式速查':kind==='q'&&ids.includes(v)?v:kind==='t'&&topics[v]?topics[v][0]:kind==='l'&&L[n-1]?L[n-1][0]:kind==='wrong'?'错题本':'补录题'
+}
+let displayed='',resumeRequested=false
+const positions=Object.create(null)
+history.scrollRestoration='manual'
+function rememberPage(){
+ if(!displayed)return
+ const mark={y:scrollY,details:Array.from(content.querySelectorAll('details'),d=>d.open)}
+ if(displayed.startsWith('t/')){
+  mark.stage=stepCount
+  mark.view=currentView
+  mark.step=labState.step
+  mark.entry=document.querySelector('#transfer input')?.value||''
+  mark.peek=document.querySelector('#transfer')?.dataset.peek
+ }
+ if(displayed.startsWith('q/'))mark.answers={...answers}
+ positions[displayed]=mark
+ if(displayed===s.resume){s.place={...mark,code:displayed};persist()}
+}
+function restorePage(code){
+ const mark=positions[code]||(s.place?.code===code?s.place:null)
+ if(!mark)return
+ if(mode===3){
+  revealSteps(mark.stage||1)
+  showSketch(mark.view||0)
+  labState.step=mark.step||4;refreshLab()
+  document.querySelector('#transfer input').value=mark.entry||''
+  document.querySelector('#transfer').dataset.peek=mark.peek||'0'
+ }
+ if(mode===6&&mark.answers){
+  const i=indexOfId(currentId),v=mark.answers[i]
+  if(v){
+   answers[i]=v
+   const key=Q[i][5]
+   content.querySelectorAll('.opts button').forEach((el,j)=>{
+    if([v].flat().includes(j+1))el.className=[key].flat().includes(j+1)?'good':'bad'
+   })
+   content.querySelector('.feedback').textContent=JSON.stringify(key)===JSON.stringify(v)?'✓ 答对了':'上次作答尚未通过，再试一次。'
+  }
+ }
+ content.querySelectorAll('details').forEach((d,j)=>d.open=!!mark.details?.[j])
+ window.scrollTo(0,mark.y||0)
+}
+window.addEventListener('pagehide',rememberPage)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)rememberPage()})
+
+function resumeStudy(){resumeRequested=true;navigate(s.resume,false)}
+function navigate(code,restore=true){
+ const [kind,v,n]=code.split('/')
+ restoring=restore
+ try{
+ if(kind==='q'&&ids.includes(v))openQ(v,n&&/^(all|long|left|wrong|[tc]\d+)$/.test(n)&&pool(n).includes(v)?n:'all')
+ else if(kind==='t'&&/^([0-9]|1[0-3])$/.test(v))talk(+v)
+ else if(kind==='l'&&/^[012]$/.test(v)&&L[n-1])go(+v,+n)
+ else if(kind==='wrong')go(2,ch,true)
+ else if(kind==='sheet')go(7)
+ else if(kind==='extra')go(4)
+ else go(5)
+ }finally{restoring=false}
+}
+let restoring=false
+window.addEventListener('popstate',()=>navigate(location.hash.slice(1)))
+// 每项计算小练习均为自编，独立于教材圈题。
+function practice(i,j){
+ const a=j%5+2,b=j%4+2,c=j%3+1,u=100*a,r=10*b,p=1+j%3,n=3000/p-40
+ const colors='黑棕红橙黄绿蓝紫灰白'
+ return [
+ [colors[a]+colors[b]+colors[c]+'金，四环电阻标称值是多少？','Ω',(10*a+b)*10**c,'前两环拼数字，第三环作 10 的指数。',''+a+b+' × '+(10**c)+' Ω'],
+ [a*b+' V 电压源串 '+b+' Ω，换成并联同一电阻的电流源，电流多大？','A',a,'想象输出端短路，电流只由内阻限制。',a*b+' / '+b+' = '+a+' A'],
+ ['开路电压 '+a*(b+c)+' V，内阻 '+b+' Ω，接入 '+c+' Ω 负载。负载电流多大？','A',a,'在等效电路里，内阻与负载串联。',a*(b+c)+' / ('+b+' + '+c+') = '+a+' A'],
+ ['电容上端原为 '+(b+a*c)+' V，换路后经 '+c+' Ω 接到 '+b+' V。取流入上端为正，初始电流是多少？','A',-a,'上端电压保持，沿参考电流用起点电位减终点电位。','('+b+' − '+(b+a*c)+') / '+c+' = −'+a+' A'],
+ ['正弦电流峰值 '+2*a+' A，正弦基准初相 '+(j%2?'−':'')+'30°。求初始值。','A',j%2?-a:a,'把 t = 0 代入瞬时表达式。',2*a+' × ('+(j%2?'−':'')+'0.5) A'],
+ ['串联电路 R = '+3*c+' Ω，感抗 '+(4*c+b)+' Ω，容抗 '+b+' Ω，电流 '+a+' A。总电压有效值多少？','V',5*c*a,'先求净电抗，再与电阻按直角三角形求模。',a+' × √('+3*c+'² + '+4*c+'²) = '+5*c*a+' V'],
+ ['RC 低通取电容两端，输入 '+a+' V，频率恰好等于截止频率。求输出有效值。','V',a/Math.SQRT2,'截止点的幅度比是 1/√2。',a+' / √2 V'],
+ ['正序三相，A 相初角为 '+(a*15-60)+'°。求 AB 线电压初角。','°',a*15-30,'正序下 AB 比 A 超前 30°。',(a*15-60)+'° + 30°'],
+ ['对称纯电阻负载接成 '+(j%2?'Y':'Δ')+'，线电压 '+u+' V，每相 '+r+' Ω。求线电流。','A',u/r*(j%2?1/Math.sqrt(3):Math.sqrt(3)),'先算相压，再除以电阻，最后换成线流。',j%2?u+' / √3 / '+r+' A':u+' / '+r+' × √3 A'],
+ ['输入有功 '+a*100+' W，连续工作 '+b*30+' 分钟。消耗几度电？','度',a*b/20,'瓦除以 1000，分钟除以 60。',a*100+' / 1000 × '+b*30+' / 60 度'],
+ ['串联 RLC 中 L = '+10*c+' mH，C = '+10*b+' μF。求谐振频率。','Hz',1/(2*Math.PI*Math.sqrt(.01*c*.00001*b)),'先统一到 H 和 F，别把角频率当成频率。','1 / [2π√('+10*c+' × 10⁻³ × '+10*b+' × 10⁻⁶)] Hz'],
+ ['两路电流 '+a+' A、'+b+' A 流入同一结点，一路 '+c+' A 流出。剩下一路向外流多少？','A',a+b-c,'所有流入电流之和等于所有流出电流之和。',a+' + '+b+' − '+c+' A'],
+ ['单相负载电压 '+u+' V、电流 '+b+' A，功率因数 0.8。求有功功率。','W',u*b*.8,'UI 是视在功率，乘功率因数得到有功。',u+' × '+b+' × 0.8 W'],
+ ['电机额定轴输出 '+a+' kW，额定转速 '+n+' r/min。按 9550 公式求额定转矩。','N·m',9550*a/n,'分子用铭牌轴输出 kW，分母用实际额定转速。','9550 × '+a+' / '+n+' N·m']
+ ][i]
+}
+function calcPanel(){
+ const [question,unit,val,hint,method]=practice(topic,s.seed[topic]||0)
+ document.getElementById('transfer').innerHTML='<div class=row><b>独立计算 · 自编变式'+(s.calc[topic]?' ✓':'')+'</b>'+action('换一组数','newCalc()')+'</div><p>'+question+'</p><form onsubmit="checkCalc();return false"><input aria-label="填写计算结果" required type=text autocomplete=off placeholder="填数值，保留两位小数"><b>'+unit+'</b><button class=active>核对</button></form><div class=calcReply role=status></div><details><summary>给我一点提示</summary>'+hint+'</details><details ontoggle="if(this.open)this.closest(\'#transfer\').dataset.peek=1"><summary>对照算式</summary>'+method+'，结果约为 '+tiny(val)+' '+unit+'。</details>'
+ document.getElementById('transfer').dataset.peek='0'
+}
+function newCalc(){
+ s.seed[topic]=((s.seed[topic]||0)+1)%60
+ save();calcPanel()
+}
+function checkCalc(){
+ const el=document.getElementById('transfer'),input=el.querySelector('input')
+ const raw=input.value.trim().replace(/[−－]/g,'-').replace('。','.')
+ const reply=el.querySelector('.calcReply')
+ if(!/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(raw)){reply.textContent='只需输入数值，单位已标在右侧。';return}
+ const [q,unit,v,hint,method]=practice(topic,s.seed[topic]||0)
+ const ok=Math.abs(Number(raw)-v)<=.00500001
+ if(ok&&(el.dataset.peek==='1'||el.querySelector('details:last-child').open)){reply.textContent='结果正确。已看过算式，换一组数独立做对即可计入进度。';return}
+ s.calc[topic]=ok
+ el.querySelector('.row b').textContent='独立计算 · 自编变式'+(ok?' ✓':'')
+ reply.textContent=ok?'✓ '+method+' ≈ '+tiny(v)+' '+unit+'。'+(passed(topic)?'概念和计算均已通过。':'再完成上面的概念题。'):'再试一次。'+diagnoseNumber(+raw,v,hint)
+ save()
+}
+function stagesHTML(){
+ const [q,a,q2,a2,example,steps,change,answer]=deepLessons[topic]
+ return '<div class=walk><h3>01　读题</h3><p class=ask>'+q+'</p><p>'+a+'</p><h3 id=derive>02　推导</h3><p class=ask>'+q2+'</p><p>'+a2+'</p><h3 id=worked>03　带你做一道</h3><p class=given>'+example+'</p>'+workedFigure()+'<div class=actions>'+action('逐步推演','revealSteps(1)')+action('完整看解法','revealSteps(4)')+'</div><ol>'+steps.split('|').map(v=>'<li>'+v+'</li>').join('')+'</ol><button id=advance onclick="revealSteps(stepCount+1)">看下一步 ↓</button><details><summary>换个条件　'+change+'</summary><p>'+answer+'</p></details></div>'
+}
+let stepCount=1
+function revealSteps(n){
+ stepCount=n
+ content.querySelectorAll('.walk li').forEach((item,i)=>item.hidden=i>=n)
+ const b=document.getElementById('advance')
+ b.hidden=n===4;b.textContent='看下一步　'+n+' / 4　↓'
+}
+function lesson(){
+ const [name,n,ask,why,rule,test,opts,key,solution,more,answer]=topics[topic]
+ const next=order[order.indexOf(topic)+1]
+ content.innerHTML=reviewMath(`<section class=hero><small>老师考点　${num(topic+1)} / 14　·　${syllabus.find(x=>x[1].includes(topic))[0]}</small><h1>${name}</h1><p>${goals[topic]}</p></section>
+ <div class=jumpbar>${['看图','推导','例题','自测','练题'].map((v,j)=>action(v,"jumpLesson('"+['sketch','derive','worked','tryout','transfer'][j]+"')")).join('')}</div>
+ <section class=tutor><p class=ask>${ask}</p><b>先想一下</b><p>${why}</p>
+ <div id=sketch><div class=tabs>${views[topic].map((v,j)=>btn(v,'showSketch('+j+')')).join('')}</div><div id=labControls></div><div class=drawing></div><div id=labNote aria-live=polite></div><small>点击图示放大</small></div><div class=formula>${rule}</div>
+ ${stagesHTML()}</section><section class=tutor><div class=row><h3 id=tryout>04　概念自测</h3>${action('重答','resetConcept()')}</div><p>${test}</p><div class=opts>${opts.map((v,j)=>btn(v,'respond('+(j+1)+')')).join('')}</div>
+ <p id=reply aria-live=polite>选一项，看看解题过程。</p>
+ <details><summary>追问 · ${more}</summary><p>${answer}</p></details></section>
+ <section id=transfer></section>
+ <section><h2>回到教材</h2><div class=actions>${related[topic].map(id=>linkQuestion(id,'t'+topic)).join('')}${btn('第 '+num(n)+' 讲 · '+L[n-1][0],'go(0,'+n+')')}</div></section>
+ <section class=bridge><p>${bridges[topic]}</p>${next===undefined?btn('回到复习台','go(5)','active'):btn('下一项 · '+topics[next][0]+' →','talk('+next+')','active')}</section>`)
+ showSketch(topic===5?3:0)
+ revealSteps(1);calcPanel()
+ if(tried[topic])respond(tried[topic])
+}
+function resetConcept(){
+ delete tried[topic];save()
+ content.querySelectorAll('.opts button').forEach(b=>b.className='')
+ document.getElementById('reply').textContent='重新选择一个答案。'
+}
+function go(m,n=ch,e=false){
+ rememberPage()
+ mode=m;ch=n;errors=e;answers={};opened.clear()
+ if(mode===3)ch=topics[topic][1]
+ const code=routeCode()
+ document.title=(mode===5?'电工学期末复习':routeTitle(code))+' · 电学手记'
+ if(!restoring&&location.hash.slice(1)!==code)history.pushState(null,'','#'+code)
+ if(mode!==5){s.resume=code;persist()}
+ render()
+ displayed=code
+ window.scrollTo(0,0)
+ if(restoring||resumeRequested)restorePage(code)
+ resumeRequested=false
+ const cur=side.querySelector('.list .active')
+ if(cur)side.scrollTop=Math.max(0,cur.offsetTop-side.clientHeight/2)
+}
+function persist(){try{localStorage.setItem('eeSprint1',JSON.stringify(s))}catch{saved=false}}
+function save(){persist();bar()}
+function bar(){
+ document.body.classList.toggle('dark',s.dark)
+ theme.textContent=s.dark?'☀ 浅色':'☾ 深色'
+ modes.innerHTML=[['复习台','go(5)',mode===5],['考点对话','talk(topic)',mode===3],['章节','go(0)',mode===0],['速查','go(7)',mode===1||mode===7],['刷题','startBank()',!errors&&[2,4,6].includes(mode)],['错题 '+s.wrong.length,'go(2,ch,true)',errors]].map(([v,f,on])=>btn(v,f,on?'active':'')).join('')
+ const isTopic=mode===3||mode===5
+ const amount=isTopic?order.filter(passed).length:s.done.length
+ const base='<div class=row><b>'+(isTopic?'考点过关':'章节掌握')+'</b><i>'+amount+' / 14</i></div><progress max=14 value="'+amount+'"></progress>'
+ const lessons=L.map((l,i)=>btn(num(i+1)+'　'+l[0]+(s.done.includes(i+1)?' ✓':''),'go('+(mode===1||mode===7?1:mode===0?0:2)+','+(i+1)+')',ch===i+1&&!errors&&mode!==4?'active':'')).join('')
+ const concepts=syllabus.map(([title,list])=>'<small>'+title+'</small>'+list.map(i=>btn(num(i+1)+'　'+topics[i][0]+(passed(i)?' ✓':tried[i]===topics[i][7]||s.calc[i]?' ◐':''),'talk('+i+')',mode===3&&i===topic?'active':'')).join('')).join('')
+ side.innerHTML=base+'<div class=list>'+(isTopic?concepts:lessons)+'</div><hr><div>'+btn('全部圈题　'+ids.length+' 道','findStudy(1)')+btn('综合题　'+pool('long').length+' 道',"startBank('long')")+btn('补录圈题　5 道','go(4)')+'</div><small id=notice>'+(saved?'':'浏览器禁用了本地保存')+'</small>'
+}
+function afterPage(){
+ if(mode===0||mode===1||mode===2&&!errors){
+ const items=focusTopics(ch)
+ const extra=(ch===1?[11]:ch===2?[11]:ch===7?[3]:ch===12?[4]:[]).concat(items)
+ const group=pool('c'+ch)
+ const links=extra.map(i=>action('图解 · '+topics[i][0],'talk('+i+')')).join('')+(group.length?action('逐题练习 · '+group.length+' 题',"startBank('c"+ch+"')"):'')+(mode===1?action('展开完整讲解','go(0)'):'')
+ content.insertAdjacentHTML('afterbegin',chapterSelect())
+ if(links)content.querySelector('.hero').insertAdjacentHTML('afterend','<div class="actions related">'+links+'</div>')
+ }
+ if(errors&&s.wrong.length)content.querySelector('.hero').insertAdjacentHTML('beforeend',action('逐题重练',"startBank('wrong')"))
+ content.querySelectorAll('.qa .row button').forEach(b=>b.id=b.parentNode.id.replace('action','w'))
+ mountDraftButtons();enrich()
+}
+
+
 theme.onclick=()=>{s.dark=!s.dark;save()}
 function mark(){toggle(s.done,ch);save();document.getElementById('check').textContent=label()}
 function label(){return s.done.includes(ch)?'✓ 已掌握 · 撤销':'○ 标为已掌握'}
@@ -764,10 +1200,10 @@ const wl=i=>s.wrong.includes(Q[i][1])?'✓ 移出错题本':'＋ 未掌握 · �
 function pick(i,k){
 if(Array.isArray(Q[i][5]))return doublePick(i,k)
 answers[i]=k;let q=Q[i],ok=k===q[5]
-if(!ok&&!s.wrong.includes(q[1]))wrong(i)
+recordQ(i,ok)
 let el=document.getElementById('q'+i)
 el.querySelectorAll('.opts button').forEach((b,j)=>b.className=j+1===k?(ok?'good':'bad'):'')
-el.querySelector('.feedback').textContent=ok?'✓ 答对了':'选错了，已加入错题本。再试一次或展开解析。'
+el.querySelector('.feedback').textContent=ok?'✓ 答对了':'已加入错题本。看看下面的提示，再选一次。'
 }
 
 // 快练图按讲次配对。题面只给已知量，解法图标出求解结果。
@@ -1252,6 +1688,9 @@ function reviewMath(value) {
 function render(){
 closeDraft()
 bar()
+if(mode===5)return home()
+if(mode===7)return formulaSheet()
+if(mode===6){drill();return afterPage()}
 if(mode===3)return lesson()
 if(mode===4){
  const added=Q.filter(q=>['2.1.6','2.1.7','2.3.1','2.3.2','2.3.3'].includes(q[1]))
@@ -1264,8 +1703,16 @@ content.innerHTML=(errors?'<section class=hero><h1>错题本 · '+qs.length+' �
 (mode===1?'':(errors?'':'<h2 class=title>本讲实战　<small>老师圈题 '+qs.length+' 道</small></h2>')+(qs.length?qs.map(q=>(q[1]==='7.2.1'&&!errors?'<h2 class=title>附加专题 · 电机 7 题</h2>':'')+qa(q)).join(''):errors?'<section>暂无错题。选错会自动收录，计算题可手动加入。</section>':'<section>本讲没有独立圈题。'+(ch>5?'':btn(ch===3?'用分压练 1.7.1':'用结点法练 2.7.10','go(mode,'+(ch===3?2:5)+')'))+'</section>')+(mode===0||(!qs.length&&!errors)?'<section class=quick><b>自编快练</b><p>'+reviewMath(ex)+'</p>'+quickDiagram(ch,false)+'<details><summary>看解法与答案图</summary><div class=answer>'+reviewMath(sol)+quickDiagram(ch,true)+'<p>'+quickChecks[ch-1]+'</p></div></details></section>':''))+
 (errors?'':'<div class=row>'+btn('← '+(ch===1?'第 14 讲':'上一讲'),'go(mode,'+(ch===1?14:ch-1)+')')+'<small>还剩 '+(14-s.done.filter(n=>n<=14).length)+' 讲</small>'+btn(ch===14?'回到第 01 讲':'下一讲 →','go(mode,'+(ch===14?1:ch+1)+')','active')+'</div>')
 }
-content.querySelectorAll('.qa .row button').forEach(b=>b.id=b.parentNode.id.replace('action','w'))
-mountDraftButtons()
+afterPage()
 }
-render()
+const head=document.querySelector('header')
+new ResizeObserver(()=>document.body.style.setProperty('--head',head.offsetHeight+'px')).observe(head)
+window.addEventListener('scroll',()=>{
+ if(mode!==3&&mode!==7)return
+ let at=0
+ ;(mode===7?['set0','set1','set2']:['sketch','derive','worked','tryout','transfer']).forEach((id,i)=>{if(document.getElementById(id)?.getBoundingClientRect().top<head.offsetHeight+100)at=i})
+ content.querySelectorAll('.jumpbar button').forEach((b,j)=>b.classList.toggle('here',j===at))
+},{passive:true})
+if(!location.hash)history.replaceState(null,'','#home')
+navigate(location.hash.slice(1))
 </script></html>
