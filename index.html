@@ -7,15 +7,120 @@ header{background:var(--paper);border-bottom:1px solid var(--line);position:stic
 main{align-items:flex-start;margin-top:28px;padding-bottom:90px}aside{position:sticky;top:105px;width:245px;flex:none}article{min-width:0;flex:1}section,aside{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:16px}aside{padding:18px}aside button{display:block;width:100%;text-align:left;margin:4px 0;padding:10px 7px}small,figcaption{color:var(--mut);font-size:14px}progress{display:block;width:100%;height:9px;accent-color:#2455ed;margin:12px 0 22px}h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(23px,3vw,32px);line-height:1.35;margin:6px 0}h2{font-size:19px;margin-bottom:12px}h3{font-size:16px}p{margin:7px 0}.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.hero{background:#152c5c;color:white;position:relative;overflow:hidden;padding:26px}.hero small{color:#c4d5ff}.hero button{background:#ffffff15;color:white;border-color:#ffffff60}.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(#ffffff25 1px,transparent 1px) 0 0/13px 13px;mask-image:linear-gradient(90deg,transparent,#000);pointer-events:none}
 .grid{display:grid;grid-template-columns:1.15fr 1fr;gap:20px;align-items:center}.formula{color:var(--blue);font:bold 19px/1.6 Georgia,serif;margin-top:8px}figure{text-align:center;background:var(--bg);padding:12px;border-radius:12px}svg{width:100%;max-width:450px;display:block;margin:auto;color:var(--ink)}figcaption{margin-top:5px}.warn{border:1px solid var(--red);background:var(--rose);color:var(--red);padding:16px;border-radius:12px;margin-top:16px}.qa figure{margin:16px 0}.qa button{margin:4px 5px 4px 0}.bad{color:var(--red);background:var(--rose);border-color:currentColor}.good{background:var(--soft);color:var(--blue);border-color:currentColor}details{border-top:1px solid var(--line);padding-top:12px;margin-top:13px}summary{color:var(--blue);font-weight:bold}.answer{padding:12px 16px;background:var(--soft);border-radius:10px;margin-top:10px}.answer b{color:var(--blue)}.title{margin:26px 0 12px}hr{border:0;border-top:1px solid var(--line);margin:18px 0}#notice{color:var(--red)}
 @media(max-width:850px){main,.grid{display:block}aside{position:static;width:auto}aside button{width:auto;display:inline-block}aside div.list{white-space:nowrap;overflow:auto}.wrap{flex-wrap:wrap;gap:6px;padding:7px 0}nav{order:3;width:100%}nav button{flex:1;padding:6px 1px;font-size:13px}section,aside,.hero{padding:15px}main{margin-top:12px}progress{margin:5px 0}figure{margin-top:12px}aside hr{margin:6px}aside button{padding:5px}.qa figure{padding:4px}}
-aside{max-height:calc(100vh - 120px);overflow:auto}.opts button{overflow-wrap:anywhere;max-width:100%}.opts h3{margin-top:10px}@media(max-width:850px){aside{max-height:none}} aside{padding:13px}aside button{padding:6px 7px;margin:2px 0}aside hr{margin:8px 0}aside progress{margin:8px 0}aside>button{position:sticky;bottom:0;background:var(--paper);border-color:var(--line)}aside>button.active{background:#244fda}.answer{overflow-wrap:anywhere}.answer figure{margin:10px 0}.qa p{overflow-wrap:anywhere} @media(max-width:850px){aside>button{position:static}.wrap{gap:4px}aside{padding:9px}} </style>
+aside{max-height:calc(100vh - 120px);overflow:auto}.opts button{overflow-wrap:anywhere;max-width:100%}.opts h3{margin-top:10px}@media(max-width:850px){aside{max-height:none}} aside{padding:13px}aside button{padding:6px 7px;margin:2px 0}aside hr{margin:8px 0}aside progress{margin:8px 0}aside>button{position:sticky;bottom:0;background:var(--paper);border-color:var(--line)}aside>button.active{background:#244fda}.answer{overflow-wrap:anywhere}.answer figure{margin:10px 0}.qa p{overflow-wrap:anywhere} @media(max-width:850px){aside>button{position:static}.wrap{gap:4px}aside{padding:9px}} .quick figure,.answer figure{margin:12px 0}figure svg{cursor:zoom-in}dialog{background:var(--paper);color:var(--ink);width:min(94vw,860px);border:0;border-radius:16px;padding:14px}dialog::backdrop{background:#09162bbf}dialog figure{margin:8px 0}dialog svg{max-width:100%;max-height:75vh;cursor:zoom-out}@media(max-width:520px){figure{padding:6px;margin:12px 0}.answer{padding:10px}.answer figure{padding:4px}}
+/* 随题草稿 */
+.draft-open { color:var(--blue); background:var(--soft); border-color:transparent }
+.draft-open[aria-expanded=true] { border-color:var(--blue) }
+#draft { position:fixed; z-index:5; inset:0 0 0 auto; width:clamp(390px,39vw,660px); background:var(--paper); border-left:1px solid var(--line); padding:18px; box-shadow:-6px 0 24px #081c3912; overflow:auto; overscroll-behavior:contain }
+#draft[hidden],#draft [hidden] { display:none }
+#draft .tools { display:flex; gap:5px; align-items:center; flex-wrap:wrap; margin:12px 0 }
+#draft button { padding:6px 10px; min-height:36px; line-height:1.5 }
+#draft button:disabled { opacity:.45; cursor:default }
+#draft [aria-pressed=true] { border-color:var(--blue); background:var(--soft); color:var(--blue) }
+#draft .clear { color:var(--red); margin-left:auto }
+#draft .dot { display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--ink); margin-right:5px }
+#draft .red { background:var(--red) }
+#draft svg { width:100%; max-width:none; background-color:var(--paper); background-image:radial-gradient(circle,var(--line) 1px,transparent 1.2px); background-size:5% 7.142857%; border:1px solid var(--line); border-radius:10px; touch-action:none; user-select:none; cursor:crosshair; aspect-ratio:10/7 }
+#draft svg.erase { cursor:cell }
+#draft textarea { display:block; width:100%; height:clamp(130px,22vh,300px); resize:vertical; color:var(--ink); background:var(--bg); padding:12px; border:1px solid var(--line); border-radius:9px; font:inherit; line-height:1.6 }
+#draft .note { display:block; margin:12px 0 5px; font-weight:600; font-size:14px }
+#draftStatus { font-size:13px; color:var(--mut); margin:6px 0 }
+#draft .paper-nav { display:flex; align-items:center; justify-content:space-between; margin-top:8px; font-size:14px }
+#draft .paper-nav button { min-width:65px }
+#draft .switch { display:none }
+@media(min-width:951px) {
+ body.drafting { margin-right:clamp(390px,39vw,660px) }
+ body.drafting main,body.drafting .grid { display:block }
+ body.drafting aside { position:static; width:auto; max-height:none }
+ body.drafting aside .list { overflow:auto; white-space:nowrap }
+ body.drafting aside button { display:inline-block; width:auto }
+ body.drafting .wrap { flex-wrap:wrap; gap:5px; padding:8px 0 }
+ body.drafting nav button { padding:6px }
+}
+@media(max-width:950px) {
+ #draft { inset:auto 0 0; width:100%; height:min(49dvh,470px); padding:8px 10px max(8px,env(safe-area-inset-bottom)); border-top:1px solid var(--line); border-radius:16px 16px 0 0; box-shadow:0 -6px 24px #081c3920 }
+ body.drafting main { padding-bottom:55dvh }
+ body.drafting header { position:static }
+ #draft .switch { display:block }
+ #draft .tools { gap:4px; margin:5px 0 }
+ #draft button { font-size:13px; padding:5px 7px; min-height:32px }
+ #draft .row { gap:4px; font-size:14px }
+ #draft .dot { display:none }
+ #draft svg { width:min(100%,calc((min(49dvh,470px) - 158px) * 1.42857)); min-width:210px }
+ #draft .paper-nav { margin-top:4px }
+ #draftStatus { margin:3px 0; text-align:center; font-size:12px }
+ #draft:not(.typing) .text-area,#draft.typing .drawing-area { display:none }
+ #draft textarea { height:max(90px,calc(min(49dvh,470px) - 123px)) }
+ #draft .note { margin-top:5px }
+}
+@media(max-height:520px) and (max-width:950px) {
+ #draft { height:75dvh }
+ body.drafting main { padding-bottom:80dvh }
+}
+
+#draft .diagram-tools {display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin:0 0 8px}
+#draft .diagram-tools button {padding:4px 8px}
+#draft .diagram-tools [data-pen] {min-width:34px}
+#draft .diagram-tools #underlayToggle {margin-right:auto}
+#draft svg.has-original {background-image:none}
+#draft .original {pointer-events:none;user-select:none}
+#draft .original text {font-family:"Microsoft YaHei",sans-serif}
+#draft .mark-label {font-size:21px;font-weight:700;paint-order:stroke;stroke:var(--paper);stroke-width:4px}
+.import-diagram {display:block;margin:6px auto 12px;color:var(--blue);background:var(--soft);font-size:14px}
+.qa button.import-diagram {margin:6px auto 12px}
+@media(max-width:950px){
+ #draft .diagram-tools {margin:0 0 4px;gap:3px}
+ #draft .diagram-tools button {padding:3px 6px}
+ #draft .drawing-area svg {width:min(100%,calc((min(49dvh,470px) - 192px) * 1.42857))}
+ #draft .tools button {padding:4px 6px}
+}
+</style>
 <header><div class=wrap><b><i>ϟ</i> 电学手记 · 期末冲刺</b><nav id=modes></nav><button id=theme></button></div></header>
-<main><aside id=side></aside><article id=content></article></main><script>
+<main><aside id=side></aside><article id=content></article></main><div id="draft" role="region" aria-label="随题草稿" hidden>
+  <div class="row">
+    <b id="draftTitle"></b>
+    <div>
+      <button type="button" id="locateDraft">回题目</button>
+      <button type="button" id="closeDraft">收起</button>
+    </div>
+  </div>
+  <div class="tools">
+    <button class="switch" id="draftSwitch">打字</button>
+    <button data-pen="ink" aria-pressed="true"><span class="dot"></span>笔</button>
+    <button data-pen="red" aria-pressed="false"><span class="dot red"></span>红笔</button>
+    <button data-pen="erase" aria-pressed="false" title="擦除整笔">橡皮</button>
+    <button id="draftUndo">撤销</button>
+    <button id="draftRedo">重做</button>
+    <button class="clear" id="draftClear">清空</button>
+  </div>
+  <div class="drawing-area">
+    <div class="diagram-tools">
+      <button id="underlayToggle" aria-pressed="false">导入题图</button>
+      <button data-pen="arrow" aria-label="画电流方向箭头">→ 箭头</button>
+      <button data-pen="plus" aria-label="标注正极">＋</button>
+      <button data-pen="minus" aria-label="标注负极">−</button>
+      <button data-pen="value">数值</button>
+    </div>
+    <svg viewBox="0 0 600 420" aria-label="手写草稿区，支持鼠标、手指和触控笔" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" fill="none"></svg>
+    <div class="paper-nav">
+      <button id="prevPaper">上一页</button>
+      <span id="paperIndex"></span>
+      <button id="nextPaper">下一页</button>
+      <button id="addPaper">＋ 加页</button>
+    </div>
+  </div>
+  <div class="text-area">
+    <label class="note" for="draftText">本题笔记 · 各页共用</label>
+    <textarea id="draftText" placeholder="写下列式、单位或要复查的步骤…" spellcheck="false"></textarea>
+  </div>
+  <div id="draftStatus" role="status"></div>
+</div><dialog id="zoom"><button type="button">关闭大图 ×</button><div></div></dialog><script>
 const line=d=>'<path d="'+d+'" stroke="currentColor" stroke-width="2" fill="none"/>',t=(x,y,v)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="currentColor" font-size="16">'+v+'</text>',dot=(x,y,r=3)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="currentColor"/>',o=(x,y,r=5)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="none" stroke="currentColor" stroke-width="2"/>',fig=(h,d,c)=>'<figure><svg viewBox="0 0 360 '+h+'" role="img" aria-label="'+c+'">'+d+'</svg><figcaption>'+c+'</figcaption></figure>'
-const branch=a=>fig(132,line('M25 65H94m52 0H335M94 56h52v18H94Z')+o(20,65)+o(340,65)+o(232,65,23)+t(120,40,a?'← −4 A':'← I')+t(120,96,'R')+t(232,33,a?'−　10 V　+':'−　 E　 +')+t(20,118,a?'+':'−')+t(340,118,a?'−':'+')+t(180,118,a?'10 V':'U'),a?'图 1.02':'图 1.03')
+const branch=a=>fig(132,line('M25 65H94m52 0H209M255 65H335M94 56h52v18H94Z')+o(20,65)+o(340,65)+o(232,65,23)+t(120,40,a?'← −4 A':'← I')+t(120,96,'R')+t(232,33,a?'−　10 V　+':'−　 E　 +')+t(20,118,a?'+':'−')+t(340,118,a?'−':'+')+t(180,118,a?'10 V':'U'),a?'图 1.02':'图 1.03')
 const potential=fig(110,line('M25 50H72m48 0H240m48 0H335M72 42h48v16H72ZM240 42h48v16H240Z')+o(20,50)+o(340,50)+dot(180,50)+t(20,29,'A')+t(340,29,'C')+t(180,80,'B')+t(96,29,'R₁')+t(264,29,'R₂')+t(96,80,'75 kΩ')+t(264,80,'50 kΩ')+t(28,80,'−5 V')+t(330,80,'+5 V'),'图 1.07')
-const network=fig(270,line('M35 45H325M180 45V70m0 40V165m0 40V225M180 137H325M35 225H86m44 0H232m44 0H325M172 70h16v40h-16ZM172 165h16v40h-16ZM86 217h44v16H86ZM232 217h44v16H232Z')+o(105,45,20)+[45,137,225].map(y=>dot(180,y)+o(330,y)).join('')+o(30,45)+o(30,225)+t(105,20,'−  3 V  +')+t(26,33,'+ a')+t(26,210,'− b')+t(25,140,'Uab')+t(60,78,'← 1 A')+t(292,75,'2 A →')+t(292,164,'← 4 A')+t(295,255,'5 A →')+t(54,255,'I →')+t(142,96,'R₁')+t(142,191,'R₂')+t(218,96,'10 Ω')+t(218,191,'5 Ω')+t(108,207,'R₃')+t(254,207,'R₄')+t(108,255,'3 Ω')+t(246,255,'4 Ω'),'图 1.05')
-const openA=fig(259,line('M29 44H64m44 0H304V144m0 40V215H134m-40 0H32V184m0-40V112H222V92m0-38V44M222 112V215M32 215V237m-15 0H47M64 36h44v16H64ZM214 54h16v38h-16ZM296 144h16v40h-16ZM24 144h16v40H24ZM94 207h40v16H94Z')+o(24,44)+o(156,44,19)+o(114,112,19)+o(304,99,19)+dot(222,44)+dot(222,112)+dot(222,215)+dot(32,215)+t(12,32,'A')+t(85,26,'2 Ω')+t(156,20,'−  2 V  +')+t(114,87,'+  4 V  −')+t(260,80,'2 Ω')+t(334,85,'+')+t(339,105,'4 V')+t(334,126,'−')+t(334,172,'2 Ω')+t(65,172,'1 Ω')+t(114,198,'1 Ω'),'图 1.08')
-const equiv=fig(252,line('M54 22H284V50m0 42V158m0 42V230H54V146M54 104V22M160 22V50m0 42V158m0 42V230M160 125H202M242 125H284M152 50h16v42h-16ZM152 158h16v42h-16ZM276 50h16v42h-16ZM276 158h16v42h-16Z')+o(54,125,21)+o(222,125,20)+line('M49 116h10m-5-5v10M49 134h10M211 125h21m-7-5 7 5-7 5')+dot(160,125)+dot(284,125)+dot(160,22)+dot(160,230)+t(18,131,'U')+t(102,131,'32 V')+t(113,77,'16 Ω')+t(113,186,'16 Ω')+t(186,77,'R₁')+t(186,186,'R₂')+t(323,62,'RＬ')+t(323,86,'24 Ω')+t(323,174,'R₃')+t(323,195,'8 Ω')+t(247,65,'IＬ↓')+t(222,96,'I')+t(222,167,'2 A'),'图 2.44 · 按补拍图重绘')
+const network=fig(270,line('M35 45H85M125 45H325M180 45V70m0 40V165m0 40V225M180 137H325M35 225H86m44 0H232m44 0H325M172 70h16v40h-16ZM172 165h16v40h-16ZM86 217h44v16H86ZM232 217h44v16H232Z')+o(105,45,20)+[45,137,225].map(y=>dot(180,y)+o(330,y)).join('')+o(30,45)+o(30,225)+t(105,20,'−  3 V  +')+t(26,33,'+ a')+t(26,210,'− b')+t(25,140,'Uab')+t(60,78,'← 1 A')+t(292,75,'2 A →')+t(292,164,'← 4 A')+t(301,255,'5 A →')+t(54,255,'I →')+t(142,96,'R₁')+t(142,191,'R₂')+t(218,96,'10 Ω')+t(218,191,'5 Ω')+t(108,207,'R₃')+t(254,207,'R₄')+t(108,255,'3 Ω')+t(237,255,'4 Ω'),'图 1.05')
+const openA=fig(259,line('M29 44H64m44 0H137M175 44H304V80M304 118V144m0 40V215H134m-40 0H32V184m0-40V112H95M133 112H222V92m0-38V44M222 112V215M32 215V237m-15 0H47M22 243H42M27 249H37M64 36h44v16H64ZM214 54h16v38h-16ZM296 144h16v40h-16ZM24 144h16v40H24ZM94 207h40v16H94Z')+o(24,44)+o(156,44,19)+o(114,112,19)+o(304,99,19)+dot(222,44)+dot(222,112)+dot(222,215)+dot(32,215)+t(12,32,'A')+t(222,32,'P')+t(224,238,'M')+t(85,26,'2 Ω')+t(156,20,'−  2 V  +')+t(114,87,'+  4 V  −')+t(260,80,'2 Ω')+t(334,85,'+')+t(339,105,'4 V')+t(334,126,'−')+t(334,172,'2 Ω')+t(65,172,'1 Ω')+t(114,198,'1 Ω'),'图 1.08')
+const equiv=fig(252,line('M54 22H284V50m0 42V158m0 42V230H54V146M54 104V22M160 22V50m0 42V158m0 42V230M160 125H202M242 125H284M152 50h16v42h-16ZM152 158h16v42h-16ZM276 50h16v42h-16ZM276 158h16v42h-16Z')+o(54,125,21)+o(222,125,20)+line('M49 116h10m-5-5v10M49 134h10M211 125h21m-7-5 7 5-7 5')+dot(160,125)+dot(284,125)+dot(160,22)+dot(160,230)+t(18,131,'U')+t(102,131,'32 V')+t(113,77,'16 Ω')+t(113,186,'16 Ω')+t(186,77,'R₁')+t(186,186,'R₂')+t(323,62,'RＬ')+t(323,86,'24 Ω')+t(323,174,'R₃')+t(323,195,'8 Ω')+t(247,65,'IＬ↓')+t(301,27,'a')+t(301,131,'b')+t(222,96,'I')+t(222,167,'2 A'),'图 2.44 · 按补拍图重绘')
 const pair=fig(175,line('M35 85H95V30H155m50 0H265V140H205m-50 0H95V85M265 85H325M155 22h50v16h-50ZM155 132h50v16h-50Z')+dot(95,85)+dot(265,85)+t(57,70,'I →')+t(128,60,'I₁ →')+t(128,125,'I₂ →')+t(180,65,'R₁')+t(180,115,'R₂')+t(180,91,'U₁ = U₂'),'两端都接在同一对结点上，才是并联')
 const node=fig(180,line('M30 60H82m44 0H232m44 0H330M82 52h44v16H82ZM232 52h44v16h-44ZM180 60V89m0 38V155m-18 0H198m-29 6H191m-16 6H185M172 89h16v38h-16Z')+dot(180,60,5)+t(180,36,'V')+t(28,46,'V₁')+t(330,46,'V₂')+t(104,35,'R₁')+t(254,35,'R₂')+t(210,113,'R₃')+t(140,89,'←')+t(220,89,'→')+t(157,115,'↓'),'三路全按流出列式，负值代表流入')
 const L=[
@@ -119,20 +224,20 @@ el.querySelector('.feedback').textContent=a.map((v,j)=>(j?'Z':'I')+(v===0?' 待�
 const lastQuestions=[["4.7.1", "在 RLC 串联谐振电路中，增大电阻 R，将使（　　）。", ["谐振频率降低", "电流谐振曲线变尖锐", "电流谐振曲线变平坦"], ["在 L、C 不变时，共振频率由 ω0 = 1/√(LC) 决定", "峰值 U/R 下降，Q = ω0L/R 变小，通带变宽，曲线变平。", "选（3）电流谐振曲线变平坦"]], ["4.7.2", "在 RL 与 C 并联的谐振电路中，增大电阻 R，将使（　　）。", ["谐振频率升高", "阻抗谐振曲线变尖锐", "阻抗谐振曲线变平坦"], ["这里是串联 RL 支路与 C 并联。", "R 增大使损耗增大、谐振不再尖锐；仍有相位谐振时，由总导纳的虚部为零得 ω0² = 1/(LC)−R²/L²，不是频率升高。", "R 过大时也可能不再满足相位谐振条件。", "选（3）阻抗谐振曲线变平坦"]], ["5.2.1", "对称三相负载是指（　　）。", ["|Z1| = |Z2| = |Z3|", "φ1 = φ2 = φ3", "Z1 = Z2 = Z3"], ["复阻抗相等要求阻抗的大小和角度都一样。", "只有大小相等，或只有相角相等，都不够。", "选（3）Z1 = Z2 = Z3"]], ["5.2.2", "在图 5.01 所示的三相四线制照明电路中，各相负载电阻不等。如果中性线在“×”处断开，后果是（　　）。", ["各相电灯中电流均为零", "各相电灯中电流不变", "各相电灯上电压将重新分配，高于或低于额定值，因此有的不能正常发光，有的可能烧坏灯丝"], ["中线断开后，负载星点浮动。", "三相之间仍可能有电流通路，但各支路电压不再由电源相电压钳住。", "不对称负载会发生中性点偏移，可能欠压或过压。", "选（3）各相电灯上电压将重新分配，高于或低于额定值，因此有的不能正常发光，有的可能烧坏灯丝"]], ["5.2.3", "在图 5.01 中，若中性线未断开，测得 I1 = 2 A，I2 = 4 A，I3 = 4 A，则中性线中电流为（　　）。", ["10 A", "6 A", "2 A"], ["纯电阻灯支路的各相电流同各自相电压同相。", "取 L1 为 0°，另外两相为 −120°、+120°。", "两个 4 A电流的虚部相消，实部相加为 2×4·cos120° = −4 A。", "按图，中线箭头指向电源，故 İN = İ1 + İ2 + İ3 = 2 − 4 = −2 A（以 L1 为相位参考）。", "题问有效值的大小，所以填 2 A，不能加成 10 A。", "选（3）2 A"]], ["5.2.4", "在上题中，中性线未断开，L1 相电灯均未点亮，并设 L1 的相电压 U̇1 = 220∠0° V，则中性线电流 İN 为（　　）。", ["0", "8∠0° A", "−4∠0° A"], ["L1 相未点亮，取 İ1 = 0；中线完好，两相仍分别为 4∠−120° 和4∠120° A。", "其和 = 8cos120° = −4 A（直角坐标为 −4 + j0）。", "题目要相量，−4 + j0 A 写成 4∠180° A。", "题中“−4∠0°”是 −1 乘以 4∠0°，不是把有效值大小写成负数。", "选（3）−4∠0° A"]], ["5.2.6", "某楼电灯发生故障，第二层和第三层楼的所有电灯突然都暗淡下来，而第一层楼的电灯亮度未变，试问这是什么原因？这楼的电灯是如何连接的？同时又发现第三层楼的电灯比第二层楼的还要暗些，这又是什么原因？画出电路图。", [], ["符合现象的一种接法： 三层灯组分别接 L1、L2、L3 到中线，同层灯并联。", "通往二、三楼共用中性点 N′ 的中线断开，一楼支路仍接完好的 N。", "二、三楼灯组串接在 L₂、L₃ 的线电压上；若为 380/220 V，两个等效电阻接近，可分别得到约 190 V。", "三楼更暗，在同类灯并按纯电阻近似时，表示三楼分得电压更少、等效电阻更小（例如并联灯更多）。", "电压比约等于两组电阻比；故障只凭此现象不能唯一断定，真实楼宇勿带电排查。"]], ["5.3.1", "在图 5.02 所示三相电路中，有两组对称负载，均为电阻性。若电压表读数为 380 V，则电流表读数为（　　）。", ["76 A", "22 A", "44 A"], ["10 Ω 星形组线电流 = 380/(√3×10) ≈ 21.94 A；30 Ω 三角形组线电流 = √3×380/30 ≈21.94 A。", "两组同一线的电流同相，直接相加 ≈ 43.88 A。", "也可把三角形折算成每相 10 Ω 的等效星形。", "选（3）44 A"]], ["5.4.1", "对称三相电路的有功功率 P = √3 ULILcos φ，其中 φ 角为（　　）。", ["线电压与线电流之间的相位差", "相电压与相电流之间的相位差", "线电压与相电压之间的相位差"], ["公式源自 P = 3U相I相cos φ", "可把电压、电流的有效值换成线量，但 φ 还是同一负载相的电压与电流之差。", "选（2）相电压与相电流之间的相位差"]], ["7.2.1", "三相异步电动机转子的转速总是（　　）。", ["与旋转磁场的转速相等", "与旋转磁场的转速无关", "低于旋转磁场的转速"], ["按本题的正常电动运行讨论，需要正转差才能在转子中感应电流并产生维持负载的电磁转矩", "发电状态不属于本题语境。", "选（3）低于旋转磁场的转速"]], ["7.2.2", "某 50 Hz 的三相异步电动机的额定转速为 2 890 r/min，则其转差率为（　　）。", ["3.7%", "0.038", "2.5%"], ["50 Hz 下最接近且略高于 2 890 r/min 的同步转速为 3 000 r/min（两极），s = (3000−2890)/3000 =3.67%，四舍五入为 3.7%。", "选（1）3.7%"]], ["7.2.3", "某 60 Hz 的三相异步电动机，其额定转速为 1 720 r/min，则其额定转差率为（　　）。", ["4.4%", "4.6%", "0.053"], ["60 Hz 四极时 n0 = 60×60/2 = 1 800 r/min，s = (1800−1720)/1800 = 4.44%，约 4.4%。", "选（1）4.4%"]], ["7.2.4", "在图 7.01 所示的三相笼型异步电动机中，（　　）与图(a)的转子转向相同。", ["图(b)", "图(c)", "图(d)"], ["(a) 的 1→2→3 与 (c) 的 3→1→2 只是循环换位，相序相同。", "(b)、(d) 都相当于对调两根相线，方向相反。", "选（2）图(c)"]], ["7.4.11", "已知 Y132S-4 型三相异步电动机的额定技术数据如下：@TABLE@电源频率为 50 Hz。试求额定状态下的转差率 sN、电流 IN 和转矩 TN，以及起动电流 Ist、起动转矩 Tst、最大转矩 Tmax。", [], ["型号末尾的 4 是极数，极对数 p = 2。同步转速 n0 = 60×50/2 = 1 500 r/min，故 sN =(1500−1440)÷1500 = 0.04。", "铭牌 5.5 kW 是轴输出功率。额定输入功率 P1N = 5 500/0.855 ≈ 6 432.75 W。由 P1N = √3 UNINcosφ 得IN = 6 432.75/(√3×380×0.84) ≈ 11.64 A。这里取线电压与线电流。", "轴角速度为 2π×1 440/60 rad/s，故 TN = 5 500/(2π×1 440/60) ≈ 36.47 N·m。算轴转矩用轴输出功率，不用输入功率。", "按铭牌倍数求：Ist = 7IN，Tst = 2TN，Tmax = 2.2TN。保留未舍入数值到最后一步。", "自检：额定转速略低于同步转速、输入功率大于输出功率、最大转矩大于题给起动转矩。", "sN = 4%；IN ≈ 11.64 A；TN ≈ 36.47 N·m；Ist ≈ 81.45 A；Tst ≈ 72.95 N·m；Tmax ≈ 80.24 N·m。"]], ["7.5.2", "三相异步电动机在满载时起动的起动电流与空载时起动的起动电流相比，（　　）。", ["前者大", "前者小", "两者相等"], ["同一电压和连接方式下，刚合闸时无论机械负载大小，转子均静止、s = 1，起动电流近似相等。", "重载可能让大电流持续更久，不代表初始值更大。", "选（3）两者相等"]], ["7.8.1", "三相异步电动机铭牌上所标的功率是指它在额定运行时的（　　）。", ["视在功率", "输入电功率", "轴上输出的机械功率"], ["铭牌额定功率为轴端的机械输出，若算电网输入，要除以效率。", "7.4.11 就用到了这个区别。", "选（3）轴上输出的机械功率"]]]
 const lamps=fig(239,[0,1,2].map(i=>{
 let y=42+i*40,x=329-i*81
-return line('M27 '+y+'H350M43 '+(y-5)+'h26v10H43Z M'+x+' '+y+'V210h-13m-32 0h-13V162')+dot(x,y)+dot(x-58,162)+o(x-29,210,16)+line('M'+(x-40)+' 199l22 22m0-22-22 22')+t(14,y+5,['L₁','L₂','L₃'][i])+t(94,y-9,['İ₁ →','İ₂ →','İ₃ →'][i])
-}).join('')+line('M27 162H350M44 155l14 14m0-14-14 14')+t(14,167,'N')+t(91,153,'← İɴ'),'图 5.01 · 中线电流指向电源')
+return line('M27 '+y+'H43M69 '+y+'H350M43 '+(y-5)+'h26v10H43Z M'+x+' '+y+'V210h-13m-32 0h-13V162')+dot(x,y)+dot(x-58,162)+o(x-29,210,16)+line('M'+(x-40)+' 199l22 22m0-22-22 22')+t(14,y+5,['L₁','L₂','L₃'][i])+t(94,y-9,['İ₁ →','İ₂ →','İ₃ →'][i])
+}).join('')+line('M27 162H350M44 155l14 14m0-14-14 14')+t(14,167,'N')+t(91,153,'← İɴ'),'图 5.01 · × 为考察位置，通断按题意。交叉处有实点才相连')
 const fault=fig(185,[36,96,156].map((y,i)=>t(18,y+6,['L₁','L₂','L₃'][i])+line('M36 '+y+'H82v-17h125v34H82v-17M207 '+y+'H'+(i?263:329))+o(32,y,3)+t(145,y+6,['一','二','三'][i]+'楼并联灯组')).join('')+line('M329 36V126H313M263 96V156M263 126H279M288 118l16 16m0-16-16 16')+dot(263,126)+dot(329,126)+t(252,117,'N′')+t(344,131,'N')+t(308,170,'中线断开'),'5.2.6 · 故障示意，按解析绘制')
 const delta=line('M0 0h22m36 0h22M22 -6h36v12H22Z')
 const rot=(x,y,a)=>'<g transform="translate('+x+' '+y+') rotate('+a+')">'+delta+'</g>'
-const mixed=fig(255,[30,65,100].map((y,i)=>t(13,y+6,['L₁','L₂','L₃'][i])+line('M25 '+y+(i?'H354':'H64M96 30H354')+'M'+(262+i*39)+' '+y+'V151')+rot(262+i*39,151,90)+dot(262+i*39,y)).join('')+line('M46 30V148H64M96 148H115V65M136 30V231M176 65V162M216 100V231M262 231H340')+rot(136,231,0)+rot(136,231,-60)+rot(216,231,-120)+o(80,30,16)+o(80,148,16)+t(80,36,'A')+t(80,154,'V')+t(176,141,'30 Ω')+t(281,138,'10 Ω')+dot(46,30)+dot(115,65)+dot(136,30)+dot(176,65)+dot(216,100),'图 5.02 · 每组内三相电阻相同')
+const mixed=fig(264,[30,65,100].map((y,i)=>t(13,y+6,['L₁','L₂','L₃'][i])+line('M25 '+y+(i?'H354':'H64M96 30H354')+'M'+(262+i*39)+' '+y+'V151')+rot(262+i*39,151,90)+dot(262+i*39,y)).join('')+line('M46 30V148H64M96 148H115V65M136 30V231M176 65V161.718M216 100V231M262 231H340')+rot(136,231,0)+rot(136,231,-60)+rot(216,231,-120)+o(80,30,16)+o(80,148,16)+t(80,36,'A')+t(80,154,'V')+t(155,251,'30 Ω')+t(298,251,'10 Ω').replace('font-size="16"','font-size="12"')+dot(46,30)+dot(115,65)+dot(136,30)+dot(176,65)+dot(216,100),'图 5.02 · 每组内三相电阻相同')
 const motors=fig(182,['123','132','312','321'].map((seq,i)=>{
 let x=43+91*i
 return [...seq].map((n,k)=>{let u=x+24*(k-1);return t(u,19,'L'+'₀₁₂₃'[n])+o(u,31,3)+line('M'+u+' 34V'+(k===1?82:92))+t(u-9,k===1?68:79,['U₁','V₁','W₁'][k]).replace('font-size="16"','font-size="12"')}).join('')+o(x,116,34)+o(x,116,21)+t(x,115,'M')+t(x,131,'3~')+t(x,174,'('+ 'abcd'[i]+')')
 }).join('')+line('M83 116q0 16-10 28l2-9m-2 9 9-3')+t(94,127,'n'),'图 7.01 · 按 U₁、V₁、W₁ 顺序读相线')
 const resonance=fig(205,line('M36 16V170H342M36 170C154 163 159 36 181 36S208 163 337 167M36 170C97 161 129 102 181 102S266 158 337 167')+'<path d="M181 36V170" stroke="currentColor" stroke-dasharray="4 5"/>'+t(17,24,'I')+t(342,191,'f')+t(181,191,'f₀')+t(240,47,'R 小')+t(252,102,'R 大'),'串联电流曲线 · U、L、C 固定')
 const spectrum=fig(175,line('M30 15V135H340M69 135V93M144 135V29M219 135V75M294 135V102')+[69,144,219,294].map((x,i)=>dot(x,[93,29,75,102][i],5)+t(x,158,['直流','f','2f','3f'][i])).join('')+t(72,23,'有效值'),'频谱示例 · 同频先合成，异频平方加')
-const wiring=fig(193,line('M87 94V65m-6 0h12V39H81ZM87 39V22M87 94L25 152M87 94L149 152M262 28L200 150H324Z')+dot(87,94,4)+t(103,91,'N')+t(87,179,'Y · 星形')+t(262,179,'Δ · 三角形')+[[56,123,-43],[118,123,43],[231,89,-63],[293,89,63],[262,150,0]].map(([x,y,a])=>'<rect x="-15" y="-6" width="30" height="12" transform="translate('+x+' '+y+') rotate('+a+')" fill="var(--bg)" stroke="currentColor" stroke-width="2"/>').join(''),'看公共点认 Y，首尾闭合认 Δ')
-const meters=fig(213,[38,102,166].map((y,i)=>t(18,y+5,['L₁','L₂','L₃'][i])+line('M32 '+y+(i===1?'H286':'H99M141 '+y+'H286'))+(i===1?'':o(120,y,21)+t(120,y+6,i?'W₂':'W₁'))).join('')+line('M120 59V102M120 145V102M286 17h52v172h-52Z')+dot(120,102)+t(312,84,'三相')+t(312,114,'负载'),'两表法简图 · L₂ 作两只电压线圈的公共端')
+const wiring=fig(193,line('M87 94V65m-6 0h12V39H81ZM87 39V22M87 94L25 152M87 94L149 152M262 28L200 150H324ZM262 28V9M200 150H177M324 150H347')+dot(87,94,4)+t(103,91,'N')+t(87,179,'Y · 星形')+t(69,23,'A')+t(17,141,'B')+t(154,141,'C')+t(280,17,'A')+t(184,141,'B')+t(338,141,'C')+t(262,179,'Δ · 三角形')+[[56,123,-43],[118,123,43],[231,89,-63],[293,89,63],[262,150,0]].map(([x,y,a])=>'<rect x="-15" y="-6" width="30" height="12" transform="translate('+x+' '+y+') rotate('+a+')" style="fill:var(--bg)" stroke="currentColor" stroke-width="2"/>').join(''),'看公共点认 Y，首尾闭合认 Δ')
+const meters=fig(213,dot(75,38)+dot(75,166)+[38,102,166].map((y,i)=>t(18,y+5,['L₁','L₂','L₃'][i])+line('M32 '+y+(i===1?'H286':'H99M141 '+y+'H286'))+(i===1?'':o(120,y,21)+t(120,y+6,i?'W₂':'W₁'))).join('')+line('M120 59V102M120 145V102M75 38V10H120V17M75 166V194H120V187M286 17h52v172h-52Z')+dot(120,102)+t(312,84,'三相')+t(312,114,'负载'),'两表法简图 · L₂ 作两只电压线圈的公共端')
 L.push(
 ['谐振与频率特性','串联看阻抗虚部，并联看导纳虚部。电阻增大，峰变钝。',[
 ['ω₀ = 1/√(LC)　 f₀ = ω₀/(2π)','串联 RLC。ω₀ 用 rad/s，f₀ 用 Hz，L 用 H，C 用 F。谐振时 XＬ = XＣ。'],['I₀ = U/R　 Q = ω₀L/R','串联谐振。U 用 V，R 用 Ω，I₀ 用 A。品质因数 Q 无单位，带宽 Δf = f₀/Q。'],['ω₀² = 1/(LC) − R²/L²','串联 RL 支路并 C，令总导纳虚部为零。右端大于零才有正的相位谐振频率。']],
@@ -207,19 +312,488 @@ let el=document.getElementById('q'+i)
 el.querySelectorAll('.opts button').forEach((b,j)=>b.className=j+1===k?(ok?'good':'bad'):'')
 el.querySelector('.feedback').textContent=ok?'✓ 答对了':'选错了，已加入错题本。再试一次或展开解析。'
 }
+
+// 快练图按讲次配对。题面只给已知量，解法图标出求解结果。
+const labelAt=(x,y,value,color='currentColor',size=14)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+color+'" text-anchor="middle">'+value+'</text>'
+const blueText=(x,y,value)=>labelAt(x,y,value,'var(--blue)')
+function flow(x,y,u,v){
+ const angle=Math.atan2(v-y,u-x)*180/Math.PI
+ return '<g style="color:var(--blue)">'+line('M'+x+' '+y+'L'+u+' '+v)+'<path transform="translate('+u+' '+v+') rotate('+angle+')" d="M0 0L-9 -4V4Z" fill="currentColor"/></g>'
+}
+const unitR=(x,y)=>line('M'+x+' '+y+'h14v-7h38v14h-38v-7m38 0h14')
+const component=(x,y,v)=>unitR(x,y)+labelAt(x+33,y-17,v)
+function strip(items,caption){
+ return fig(36+items.length*39,items.map(([name,value],i)=>{
+ const y=26+i*39
+ return labelAt(72,y,name)+flow(143,y-5,169,y-5)+blueText(259,y,value)
+ }).join(''),caption)
+}
+function vectors(items,caption){
+ let drawing=line('M24 101H338M176 12V190')
+ for(const [degrees,length,name] of items){
+ const theta=degrees*Math.PI/180
+ const dx=Math.cos(theta),dy=-Math.sin(theta)
+ const x=176+length*dx,y=101+length*dy
+ drawing+=flow(176,101,x,y)+blueText(Math.max(61,Math.min(299,x+(dx>.25?46:dx<-.25?-46:48))),Math.abs(dy)<0.05?y-12:y+4,name)
+ }
+ return fig(204,drawing,caption)
+}
+function twoTerminal(k,answer){
+ const first=k===1
+ const title=first?'元件的参考方向':'沿电流方向求电位'
+ const drawing=line('M31 77H122V56H238V98H122V77M238 77H329')+o(26,77)+o(334,77)+flow(43,77,99,77)+labelAt(69,59,'2 A')+
+ labelAt(180,82,first?'元件':'5 Ω')+labelAt(31,36,first?'−':'A · 8 V')+labelAt(318,36,first?'+':answer?'B · −2 V':'B · ?')+
+ labelAt(180,29,first?'6 V':answer?'压降 10 V':'A → B')+
+ blueText(180,129,answer?(first?'吸收 −12 W，向外供电 12 W':'8 V − 10 V = −2 V'):(first?'电流由左端进入':'求 B 点对地电位'))
+ return fig(150,drawing,title)
+}
+function seriesDC(k,answer){
+ const v=k===3?12:16,r=k===3?4:8
+ const draw=line('M56 87V48H116M182 48H286V84M286 128V165H56V127M279 84H293V128H279Z')+
+ o(56,107,20)+t(56,104,'+')+t(56,122,'−')+labelAt(23,111,v+' V')+component(116,48,r+' Ω')+
+ flow(197,48,250,48)+blueText(224,33,answer?'1 A':'I →')+labelAt(319,111,k===3||answer?'8 Ω':'可调')+
+ (answer?blueText(148,75,r+' V')+blueText(245,110,'8 V')+blueText(309,84,'+')+blueText(309,136,'−')+blueText(175,145,'负载功率 8 W'):'')
+ return fig(185,draw,k===3?'原电压源与串联内阻':'戴维南模型与可调负载')
+}
+function charge(k,answer){
+ const initial=k===6?6:2
+ return fig(198,line('M54 82V47H119M185 47H281V98M260 98H302M260 108H302M281 108V167H54V122M161 167V176M144 176H178M151 182H171M157 188H165')+
+ o(54,102,20)+t(54,100,'+')+t(54,116,'−')+labelAt(22,107,'12 V')+component(119,47,k===6?'3 Ω':'10 kΩ')+
+ flow(197,47,247,47)+blueText(226,30,answer?(k===6?'2 A':'1 mA'):'i(0⁺)')+
+ labelAt(314,91,'+')+labelAt(314,126,'−')+labelAt(227,108,initial+' V')+
+ (k===7?labelAt(245,147,'10 μF'):'')+(answer?blueText(150,76,(12-initial)+' V'):''),
+ '刚接通时，电容上正下负，电流参考由左向右')
+}
+function serialAC(k,answer){
+ const rc=k===9
+ const l=rc?'':line('M131 64h14q7 -21 14 0q7 -21 14 0q7 -21 14 0q7 -21 14 0H242')+labelAt(175,34,'0.1 H')
+ return fig(193,line('M31 64H65M131 64H'+(rc?'242':'131')+'M242 46V82M254 46V82M254 64H323V151H31')+o(26,64)+o(26,151)+component(65,64,rc?'6 Ω':'10 Ω')+l+
+ labelAt(260,34,rc?'8 Ω':'10 μF')+flow(266,64,314,64)+blueText(292,87,answer?(rc?'10 A':'2 A'):'I')+
+ labelAt(53,114,rc?'100 V':'20 V')+(answer?blueText(98,91,rc?'60 V':'20 V')+blueText(242,110,rc?'80 V':'200 V')+(rc?'':blueText(174,91,'200 V')):'')+
+ labelAt(27,88,'+')+labelAt(27,141,'−'),rc?'RC 串联，8 Ω 为容抗大小':'串联谐振，分压均标有效值')
+}
+function compensation(answer){
+ return fig(193,line('M31 43H284V80M284 126V166H31M277 80H291V126H277ZM156 43V98M136 98H176M136 108H176M156 108V166')+
+ dot(156,43)+dot(156,166)+o(26,43)+o(26,166)+flow(51,43,121,43)+blueText(88,27,answer?'8 A':'线电流')+labelAt(50,110,'220 V')+
+ labelAt(217,104,'1.76 kW')+labelAt(218,128,'cosφ = 0.8')+labelAt(117,110,'C')+
+ (answer?blueText(315,109,'10 A')+blueText(125,75,'6 A'):''),'按感性负载并联电容补偿，箭头为电源线电流')
+}
+function longR(x,y,a){
+ return '<g transform="translate('+x+' '+y+') rotate('+a+')">'+line('M0 0H60V-7H100V7H60V0M100 0H160')+'</g>'
+}
+function quickDiagram(k,answer){
+ switch(k){
+ case 1: case 2:return twoTerminal(k,answer)
+ case 3:
+ if(!answer)return seriesDC(k,false)
+ return fig(190,line('M54 79V35H290V74M54 121V157H290V118M283 74H297V118H283ZM175 35V74M168 74H182V118H168ZM175 118V157')+
+ o(54,100,21)+flow(54,113,54,87)+dot(175,35)+dot(175,157)+flow(175,40,175,68)+flow(290,40,290,68)+blueText(93,106,'3 A')+
+ labelAt(144,100,'4 Ω')+labelAt(321,100,'8 Ω')+blueText(175,23,'2 A ↓')+blueText(290,23,'1 A ↓')+blueText(231,101,'8 V')+labelAt(323,41,'+')+labelAt(323,162,'−'),'等效电流源，3 A 在并联节点分成 2 A 与 1 A')
+ case 5:return seriesDC(k,answer)
+ case 4:return fig(195,line('M32 69H63M129 69H226M292 69H331M180 69V104M173 104H187V142H173ZM180 142V164M164 164H196M169 171H191M176 178H184')+
+ component(63,69,'3 Ω')+component(226,69,'6 Ω')+labelAt(213,129,'6 Ω')+dot(180,69)+labelAt(27,48,'12 V')+labelAt(332,48,'0 V')+
+ blueText(180,45,answer?'6 V':'V ?')+(answer?flow(135,69,168,69)+flow(192,69,220,69)+flow(180,76,180,100)+blueText(95,95,'2 A')+blueText(262,95,'1 A')+blueText(149,128,'1 A'):''),'两条接到 0 V 的 6 Ω 支路并联')
+ case 6: case 7:return charge(k,answer)
+ case 8:return answer?vectors([[-90,72,'3√2 A']],'正弦基准，电流沿负虚轴'):fig(161,line('M22 79H341M32 16V143M32 135C84 135 124 23 180 23S276 135 328 135')+labelAt(62,149,'−6 A')+labelAt(180,17,'+6 A')+labelAt(321,73,'T'),'已知波形从负峰值开始')
+ case 9: case 11:return serialAC(k,answer)
+ case 10:return compensation(answer)
+ case 12:return fig(182,line('M30 15V140H340')+[3,4,12].map((v,i)=>{const x=78+104*i;return line('M'+x+' 140v-'+8*v)+dot(x,140-8*v,4)+blueText(x,128-8*v,answer?2*v*v+' W':v+' A')+labelAt(x,165,['直流','基波','三次'][i])}).join(''),answer?'各次有功功率，线高仍表示电流有效值':'各分量的有效值，横向按频率分组')
+ case 13:return fig(240,longR(180,46,120)+longR(180,46,60)+longR(100,184.564,0)+line('M38 46H180M38 184.564H100M260 184.564H326')+dot(180,46)+dot(100,184.564)+dot(260,184.564)+labelAt(180,32,'A')+labelAt(92,205,'B')+labelAt(268,205,'C')+blueText(180,140,answer?'10 A / 相':'380 V / 相')+flow(48,46,103,46)+blueText(76,31,answer?'17.32 A':'线电流'),'三角形负载，每条边的总电阻均为 38 Ω')
+ case 14:return answer?strip([['第一表','+2.6 kW'],['第二表','−0.4 kW'],['合计','2.2 kW']],'第二表反接后才为正，计算前还原负号'):meters
+ }
+}
+const quickChecks=[
+ '电流从负端进入，电压和电流用非关联参考方向。负号表示功率从元件流向外部。',
+ 'B 点低于地电位 2 V。反推 B 到 A 升高 10 V，回到 8 V。',
+ '原串联回路中内阻分得 4 V，负载分得 8 V。变换为并联源后，内阻电流为 8/4 = 2 A，另外 1 A 流向负载。',
+ '三只电阻压降的大小均为 6 V。两条 6 Ω 支路并联为 3 Ω，与左侧 3 Ω 平分 12 V。',
+ '匹配时内阻和负载各分得 8 V、各消耗 8 W，电源提供 16 W。',
+ '刚接通时电阻只分得 6 V。充电结束后，电容升至 12 V，电阻电压和电流都降至零。',
+ '图中为 0⁺。到 0.1 s，电阻电压约 3.68 V，充电电流约 0.368 mA。最终电容为 12 V，电流为零。',
+ 't = 0 时把 −90° 代回正弦式，电流为 −6 A，与波形起点一致。',
+ '以电流为参考，电阻分压为 60 V，电容分压为 −j80 V。向量合成模为 100 V。换回电源参考，二者相角分别为 +53.13° 和 −36.87°。',
+ '以电压为参考，感性负载电流为 8 − j6 A。并联电容提供 +j6 A，电源只需供给同相的 8 A。两支路均为 220 V。',
+ '以电流为参考，电感电压 +j200 V 与电容电压 −j200 V 抵消，电阻上的 20 V 就是端电压。',
+ '电阻各分量电压有效值分别是 6、8、24 V，合成有效值 26 V。三个功率相加为 18 + 32 + 288 = 338 W。',
+ '取正序、AB 电压为 0°。三支路电流角为 0°、−120°、120°，各 10 A。A 线电流为 10 − 10∠120° = 15 − j8.66 A。',
+ '第二表的反接只改变读数符号。总功率是还原后的代数和。仅凭两表读数无法唯一确定各支路电流和电压。'
+]
+
+const answersById={
+ '1.5.5':()=>fig(145,line('M30 64H80M146 64H218M262 64H330')+o(25,64)+o(335,64)+component(80,64,'5 Ω')+o(240,64,22)+labelAt(240,69,'−  +')+flow(149,64,205,64)+blueText(173,47,'4 A')+blueText(110,98,'+ 20 V −')+blueText(240,98,'− 10 V +')+labelAt(25,43,'+')+labelAt(334,43,'−')+blueText(180,128,'端口压降 20 − 10 = 10 V'),'实际电流从左向右')+strip([['实际电流','4 A →'],['电阻压降','+20 V'],['电源压降','−10 V'],['端口压降','20 − 10 = 10 V']],'从左到右读，电阻耗电 80 W，电源供电 40 W'),
+ '1.5.6':()=>strip([['从右往左','先过电源 +E'],['再过电阻','沿电流 +RI'],['端电压','E + RI']],'两段压降都沿右到左的方向记号'),
+ '1.6.1':()=>fig(264,line('M29 40H63M99 40H328M180 40V65M173 65H187V101H173ZM180 101V159M173 159H187V195H173ZM180 195V224M180 130H328M28 224H74M140 224H218M284 224H329')+o(81,40,18)+labelAt(81,45,'− +')+labelAt(80,16,'3 V')+component(74,224,'3 Ω')+component(218,224,'4 Ω')+flow(180,124,180,104)+flow(180,135,180,157)+flow(31,224,68,224)+flow(290,224,326,224)+flow(315,130,265,130)+flow(261,40,308,40)+flow(59,40,30,40)+[40,130,224].map(y=>dot(180,y)).join('')+blueText(146,81,'3 A ↑')+blueText(227,88,'10 Ω · 30 V')+blueText(146,179,'1 A ↓')+blueText(227,179,'5 Ω · 5 V')+blueText(106,250,'4 A · 12 V')+blueText(256,250,'5 A · 20 V')+labelAt(28,23,'a')+labelAt(18,229,'b')+labelAt(45,66,'1 A')+labelAt(284,66,'2 A')+labelAt(293,119,'4 A'),'取 b 为 0 V，底结点 −12 V，中结点 −7 V，顶结点 −37 V，a 为 −40 V'),
+ '1.7.1':()=>strip([['C · +5 V','80 μA 向左'],['经 50 kΩ 降 4 V','B · +1 V'],['经 75 kΩ 降 6 V','A · −5 V']],'从 C 出发，沿电流方向逐段减压'),
+ '1.7.2':()=>fig(250,line('M28 46H48M114 46H132M168 46H300V84M300 120V144M293 144H307V184H293ZM300 184V210H134M68 210H37V179M30 179H44V139H30ZM37 139V109H87M123 109H210V210M210 46V58M203 58H217V94H203ZM210 94V109M37 210V229M23 229H51')+component(48,46,'2 Ω')+unitR(68,210)+o(150,46,18)+o(105,109,18)+o(300,102,18)+labelAt(150,51,'− +')+labelAt(105,114,'+ −')+labelAt(300,100,'+')+labelAt(300,114,'−')+dot(210,46)+dot(210,109)+dot(210,210)+dot(37,210)+blueText(42,77,'A −2 V')+blueText(219,28,'P 0 V')+blueText(210,236,'M −2 V')+blueText(72,162,'2 A ↓')+blueText(99,192,'2 A →')+blueText(244,82,'1 A ↓')+blueText(263,167,'1 A ↑')+labelAt(151,25,'2 V')+labelAt(105,80,'4 V')+labelAt(337,107,'4 V')+labelAt(40,246,'0 V')+labelAt(81,62,'0 A'),'上方 2 Ω 无压降，其余四只电阻各降 2 V')+strip([['地 → M','0 − 2 = −2 V'],['M → P','−2 + 2 = 0 V'],['P → A','0 − 2 = −2 V']],'左回路 2 A，右回路 1 A。顶部开路支路电流为 0 A'),
+ '2.7.10':()=>fig(260,line('M50 107V38H293V66M286 66H300V106H286ZM293 106V153M286 153H300V193H286ZM293 193V230H50V147M150 38V66M143 66H157V106H143ZM150 106V153M143 153H157V193H143ZM150 193V230M150 129H202M242 129H293')+o(50,127,20)+t(50,124,'+')+t(50,142,'−')+o(222,129,20)+flow(209,129,235,129)+labelAt(222,98,'2 A')+dot(150,129)+dot(293,129)+dot(150,38)+dot(150,230)+blueText(174,23,'a · 32 V')+blueText(325,134,'20 V')+blueText(115,134,'0 V')+labelAt(25,91,'32 V')+labelAt(109,86,'16 Ω')+labelAt(110,180,'16 Ω')+labelAt(327,88,'24 Ω')+labelAt(326,180,'8 Ω')+blueText(188,85,'2 A ↓')+blueText(187,180,'0 A')+blueText(247,72,'0.5 A ↓')+blueText(245,181,'2.5 A ↓')+labelAt(179,249,'公共底线 0 V'),'接回负载后，R₁、R₂、R₃、负载压降依次为 32、0、20、12 V。左电源向上供给 2.5 A'),
+ '4.1.1':()=>strip([['初相 30°','sin 30° = 0.5'],['初值 10 A','仅占峰值一半'],['峰值','20 A']],'有效值为 10√2 A'),
+ '4.1.2':()=>vectors([[180,92,'U 180°'],[90,70,'I 90°']],'正弦基准，电压超前电流 90°'),
+ '4.2.1':()=>vectors([[-30,104,'10 V']],'有效值 10 V，沿实轴向下转 30°'),
+ '4.2.2':()=>vectors([[0,65,'4 A'],[90,65,'j4 A'],[45,92,'4√2 A']],'竖直方向 8 − 4 = 4 A，水平与竖直分量等大'),
+ '4.2.3':()=>vectors([[30,65,'1 V'],[-30,65,'1 V'],[180,112,'√3 V']],'右侧两项合成 √3 V，叠加负实轴项后结果向左'),
+ '4.3.1':()=>vectors([[0,94,'U'],[-90,70,'I']],'纯电感，电流相对电压顺时针转 90°'),
+ '4.3.2':()=>vectors([[0,94,'U'],[90,70,'I']],'纯电容，电流相对电压逆时针转 90°'),
+ '4.3.3':()=>vectors([[60,83,'7.07 V'],[-30,82,'1.414 A']],'两箭头只比方向，电流从 60° 减到 −30°'),
+ '4.4.1':()=>strip([['相量相除','Z = U̇ / İ'],['模相除','|Z| = U / I'],['角相减','φ = ψᵤ − ψᵢ']],'只取模时相角不进入答案'),
+ '4.4.2':()=>vectors([[0,85,'R'],[-90,60,'−jXＣ'],[-35.22,104,'Z']],'示意比例，虚部向下。斜边长度就是阻抗模'),
+ '4.4.3':()=>fig(180,line('M115 144H205V24Z')+labelAt(160,165,'3 Ω')+labelAt(244,91,'4 Ω')+blueText(125,71,'5 Ω'),'邻边除以斜边为 3/5，电感和电容先抵消 4 Ω'),
+ '4.4.4':()=>vectors([[0,76,'R 5 V'],[90,76,'L 5 V'],[-90,76,'C 5 V']],'竖直两项抵消，只剩水平 5 V。各元件电流均为 1 A'),
+ '4.4.5':()=>strip([['C 减小','容抗增大'],['净电抗','XＬ − XＣ 减小'],['相角','向负方向移动']],'频率保持不变，经过零点后才转为容性'),
+ '4.5.1':()=>fig(176,line('M26 35H286V88M266 88H306M266 98H306M286 98V150H26M135 35V68q20 7 0 14q20 7 0 14q20 7 0 14V150')+dot(135,35)+dot(135,150)+flow(38,35,92,35)+blueText(66,24,'−j1 A')+blueText(137,23,'−j4 A')+blueText(287,23,'+j3 A')+labelAt(62,100,'12∠0° V')+labelAt(179,96,'j3 Ω')+labelAt(235,98,'−j4 Ω')+labelAt(23,58,'+')+labelAt(23,139,'−'),'支路电流均取向下为正，忽略理想电流表的压降')+vectors([[90,54,'C · 3 A'],[-90,72,'L · 4 A']],'两路均为 12 V，向下多 1 A，合电流为 1∠−90° A'),
+ '4.5.2':()=>vectors([[0,60,'R · 4 A'],[90,75,'C · 5 A'],[-90,75,'L · 5 A']],'按峰值画图，以端电压为参考。三支路电压峰值均为 20 V，合电流峰值 4 A'),
+ '4.5.3':()=>strip([['R 与 C 并联','0.5 − j0.5 Ω'],['再串 L','加 j1 Ω'],['端口等效','0.5 + j0.5 Ω']],'未给激励，不能唯一算出实际电流。若取 1 A 测试电流，端电压为 0.5 + j0.5 V'),
+ '4.7.1':()=>resonance,
+ '4.7.2':()=>fig(188,line('M29 27H284V82M263 82H305M263 94H305M284 94V162H29M145 27V43M138 43H152V78H138ZM145 78V96q20 6 0 12q20 6 0 12q20 6 0 12V162')+dot(145,27)+dot(145,162)+labelAt(121,66,'R')+labelAt(121,121,'L')+labelAt(315,94,'C'),'先把 R 和 L 串联，再与 C 并联。增大 R 会降低相位谐振频率'),
+ '5.2.1':()=>wiring,
+ '5.2.2':()=>strip([['中线完好','星点电位被固定'],['断开且不对称','星点发生偏移'],['每相实际电压','相线电位 − 星点电位']],'各灯组电阻未给定，无法唯一求分配后的各相电压'),
+ '5.2.3':()=>vectors([[-120,84,'4 A'],[120,84,'4 A'],[0,42,'2 A'],[180,42,'合成 2 A']],'两支 4 A 的虚部抵消，水平向左 4 A，再与向右 2 A 抵消'),
+ '5.2.4':()=>vectors([[-120,84,'4 A'],[120,84,'4 A'],[180,84,'合成 4 A']],'第一相电流为零，合电流向左，角度为 180°'),
+ '5.3.1':()=>strip([['星形每相 219.4 V','相、线电流 21.94 A'],['三角每相 380 V','相 12.67 A，线 21.94 A'],['同相相加','43.88 A ≈ 44 A']],'两组线电流同相。三相对称，每条相线的总电流有效值相等'),
+ '5.4.1':()=>vectors([[0,94,'U 相'],[-35,85,'I 相']],'图示感性负载，φ 取同一相电压与电流的夹角'),
+ '7.2.1':()=>strip([['旋转磁场','同步转速 n₀'],['转子','0 ＜ n ＜ n₀'],['转差率','0 ＜ s ＜ 1']],'正常稳定电动运行时，磁场比转子快'),
+ '7.2.2':()=>strip([['磁场','3000 r/min'],['转子','2890 r/min'],['转速差','110 r/min']],'110 ÷ 3000 ≈ 3.67%'),
+ '7.2.3':()=>strip([['磁场','1800 r/min'],['转子','1720 r/min'],['转速差','80 r/min']],'80 ÷ 1800 ≈ 4.44%'),
+ '7.2.4':()=>strip([['(a) 1 → 2 → 3','参考方向'],['(b) 1 → 3 → 2','反向'],['(c) 3 → 1 → 2','同向'],['(d) 3 → 2 → 1','反向']],'循环换位保留相序'),
+ '7.4.11':()=>strip([['电网输入','6.433 kW'],['总损耗','0.933 kW'],['轴端输出','5.500 kW'],['额定 → 启动','11.64 A → 81.45 A']],'转矩依次为额定 36.48、启动 72.95、最大 80.25 N·m'),
+ '7.5.2':()=>strip([['空载刚合闸','n = 0，s = 1'],['满载刚合闸','n = 0，s = 1']],'同一供电和接法下，初始电流近似相同'),
+ '7.8.1':()=>strip([['电网侧','输入 P₁'],['机内损耗','P₁ − P₂'],['轴端铭牌','输出 P₂ = ηP₁']],'铭牌标轴端机械输出功率')
+}
+
 function qa(q){let [n,id,stem,g,opts,key,tip,steps,pit]=q,i=Q.indexOf(q)
-return '<section class=qa id=q'+i+'><div class=row><b><i>'+id+'</i>　'+(Array.isArray(key)?'双空 · 各选一项':key?'单选':id==='5.2.6'?'故障分析与绘图':'计算')+'</b><span id=action'+i+'>'+btn(wl(i),'wrong('+i+')')+'</span></div><p>'+stem+'</p>'+g+'<div class=opts>'+opts.map((x,j)=>(Array.isArray(key)&&j%2===0?'<h3>'+(j?'第二空 · Z':'第一空 · I')+'</h3>':'')+btn('（'+(j+1)+'） '+x,'pick('+i+','+(j+1)+')')).join('')+'</div><small class=feedback></small><details><summary>考场满分解析</summary><div class=answer><b>破题　</b>'+tip+steps.map((x,j)=>x.startsWith('<figure>')?x:'<p>'+ (j+1)+'. '+x+'</p>').join('')+'<div class=warn>易错　'+pit+'</div></div></details></section>'}
+return '<section class=qa id=q'+i+'><div class=row><b><i>'+id+'</i>　'+(Array.isArray(key)?'双空 · 各选一项':key?'单选':id==='5.2.6'?'故障分析与绘图':'计算')+'</b><span id=action'+i+'>'+btn(wl(i),'wrong('+i+')')+'</span></div><p>'+stem+'</p>'+g+'<div class=opts>'+opts.map((x,j)=>(Array.isArray(key)&&j%2===0?'<h3>'+(j?'第二空 · Z':'第一空 · I')+'</h3>':'')+btn('（'+(j+1)+'） '+x,'pick('+i+','+(j+1)+')')).join('')+'</div><small class=feedback></small><details><summary>考场满分解析</summary><div class=answer><b>破题　</b>'+tip+steps.map((x,j)=>x.startsWith('<figure>')?x:'<p>'+ (j+1)+'. '+x+'</p>').join('')+(answersById[id]?.()||'')+'<div class=warn>易错　'+pit+'</div></div></details></section>'}
+const zoomPanel=document.getElementById('zoom')
+content.addEventListener('click',event=>{
+ const picture=event.target.closest('figure')
+ if(!picture||!picture.querySelector('svg'))return
+ zoomPanel.querySelector('div').replaceChildren(picture.cloneNode(true))
+ zoomPanel.showModal()
+})
+zoomPanel.addEventListener('click',()=>zoomPanel.close())
+
+// 草稿独立于练习答案。按原题号或快练讲次保存矢量笔迹。
+const pad = document.getElementById('draft')
+const paper = pad.querySelector('svg')
+const svgNS = 'http://www.w3.org/2000/svg'
+const original = document.createElementNS(svgNS,'g')
+original.setAttribute('class','original')
+const inkLayer = document.createElementNS(svgNS,'g')
+inkLayer.setAttribute('class','annotations')
+paper.append(original,inkLayer)
+const notes = document.getElementById('draftText')
+const drafts = new Map()
+const padButton = id => pad.querySelector('#' + id)
+const draftKey = id => 'eeSprint1.draft.' + id
+let draftId = '', pen = 'ink', gesture = null, saveTimer
+function draftData(id) {
+  if (!drafts.has(id)) {
+    let data = {pages:[[]], page:0, text:''}
+    try {
+      const found = JSON.parse(localStorage.getItem(draftKey(id)))
+      if (found && found.pages?.every(Array.isArray) && found.pages[found.page]) data = found
+    } catch { data.unsaved = true }
+    drafts.set(id, {backgrounds:[], ...data, history:[], future:[]})
+  }
+  return drafts.get(id)
+}
+function draftLabel(id) {
+  const data = draftData(id)
+  return data.text || data.backgrounds.some(Boolean) || data.pages.some(page => page.length) ? '继续草稿' : '打草稿'
+}
+function mountDraftButtons() {
+  for (const section of content.querySelectorAll('.qa,.quick')) {
+    const id = section.classList.contains('quick') ? '快练' + num(ch) : Q[Number(section.id.slice(1))][1]
+    const button = document.createElement('button')
+    button.className = 'draft-open'
+    button.dataset.draft = id
+    button.textContent = draftLabel(id)
+    button.setAttribute('aria-controls','draft')
+    button.setAttribute('aria-expanded','false')
+    button.onclick = () => openDraft(id)
+    const figure = section.querySelector(':scope > figure:has(svg)')
+    if (figure) {
+      const importButton = document.createElement('button')
+      importButton.className = 'import-diagram'
+      importButton.textContent = '在原图上打草稿'
+      importButton.onclick = () => {
+        if (draftId !== id) openDraft(id)
+        if (!draftData(id).backgrounds[draftData(id).page]) toggleOriginal()
+        selectPen('red')
+        pad.scrollTop = 0
+        locateDraft()
+      }
+      figure.after(importButton)
+    }
+    if (section.classList.contains('quick')) {
+      const row = document.createElement('div')
+      row.className = 'row'
+      section.prepend(row)
+      row.append(section.querySelector('b'), button)
+    } else section.querySelector('.row span').prepend(button)
+  }
+}
+function activeButton() {
+  return content.querySelector('[data-draft="' + draftId + '"]')
+}
+function saveDraft() {
+  clearTimeout(saveTimer)
+  if (!draftId) return
+  const data = draftData(draftId)
+  const {pages,page,text,backgrounds} = data
+  try {
+    if (!text && !backgrounds.some(Boolean) && pages.length === 1 && !pages[0].length) localStorage.removeItem(draftKey(draftId))
+    else localStorage.setItem(draftKey(draftId),JSON.stringify({pages,page,text,backgrounds}))
+    data.unsaved = false
+  } catch { data.unsaved = true }
+  padButton('draftStatus').textContent = data.unsaved ? '本地保存失败，草稿仅在本次打开期间保留' : '已保存在此浏览器 · 每题独立'
+  const button = activeButton()
+  if (button) button.textContent = draftLabel(draftId)
+}
+function locateDraft() {
+  const section = activeButton()?.closest('section')
+  if (!section) return
+  const top = window.innerWidth > 950 ? document.querySelector('header').getBoundingClientRect().height : 0
+  window.scrollBy(0,section.getBoundingClientRect().top - top - 10)
+}
+function closeDraft() {
+  if (!draftId) return
+  finishStroke()
+  saveDraft()
+  const button = activeButton()
+  const offset = button?.getBoundingClientRect().top
+  button?.setAttribute('aria-expanded','false')
+  draftId = ''
+  pad.hidden = true
+  document.body.classList.remove('drafting')
+  if (button) window.scrollBy(0,button.getBoundingClientRect().top-offset)
+}
+function openDraft(id) {
+  const same = draftId === id
+  closeDraft()
+  if (same) return
+  draftId = id
+  const data = draftData(id)
+  pad.hidden = false
+  pad.scrollTop = 0
+  document.body.classList.add('drafting')
+  activeButton().setAttribute('aria-expanded','true')
+  padButton('draftTitle').textContent = '草稿 · ' + id
+  notes.value = data.text
+  padButton('draftStatus').textContent = data.unsaved ? '本地存储不可用，草稿仅在本次打开期间保留' : '本题自动保存 · 橡皮擦除整笔'
+  selectPen('ink')
+  paintPaper()
+  locateDraft()
+}
+function selectPen(value) {
+  pen = value
+  pad.classList.remove('typing')
+  padButton('draftSwitch').textContent = '打字'
+  paper.classList.toggle('erase',pen === 'erase')
+  for (const button of pad.querySelectorAll('[data-pen]')) button.setAttribute('aria-pressed',String(button.dataset.pen === pen))
+}
+function questionDiagram() {
+  return activeButton()?.closest('section')?.querySelector(':scope > figure svg')
+}
+function toggleOriginal() {
+  const data = draftData(draftId)
+  data.backgrounds[data.page] = !data.backgrounds[data.page]
+  paintPaper()
+  saveDraft()
+}
+padButton('underlayToggle').onclick = toggleOriginal
+function paintOriginal(data) {
+  const source = questionDiagram()
+  const visible = Boolean(source && data.backgrounds[data.page])
+  const toggle = padButton('underlayToggle')
+  toggle.hidden = !source
+  toggle.textContent = visible ? '隐藏题图' : '导入题图'
+  toggle.setAttribute('aria-pressed',String(visible))
+  paper.classList.toggle('has-original',visible)
+  original.replaceChildren()
+  if (!visible) return
+  const box = source.viewBox.baseVal
+  const scale = Math.min(536/box.width,356/box.height)
+  original.setAttribute('transform','translate(300 210) scale('+scale+') translate('+(-box.x-box.width/2)+' '+(-box.y-box.height/2)+')')
+  original.setAttribute('fill','var(--ink)')
+  original.setAttribute('stroke-width','1')
+  original.style.color = 'var(--ink)'
+  for (const child of source.children) original.append(child.cloneNode(true))
+}
+function drawStroke(stroke) {
+  const element = document.createElementNS(svgNS,stroke.label ? 'text' : 'path')
+  const color = stroke.red ? 'var(--red)' : 'var(--ink)'
+  if (stroke.label) {
+    element.textContent = stroke.label
+    element.setAttribute('x',stroke.x)
+    element.setAttribute('y',stroke.y)
+    element.setAttribute('class','mark-label')
+    element.setAttribute('fill',color)
+  } else {
+    element.setAttribute('stroke',color)
+    element.setAttribute('d',stroke.d)
+  }
+  inkLayer.append(element)
+  if (stroke.label) {
+    const width = element.getComputedTextLength()
+    if (width > 580) {
+      element.setAttribute('textLength','580')
+      element.setAttribute('lengthAdjust','spacingAndGlyphs')
+    }
+    element.setAttribute('x',Math.max(6,Math.min(stroke.x,594-Math.min(width,580))))
+  }
+  return element
+}
+function paintPaper() {
+  const data = draftData(draftId)
+  paintOriginal(data)
+  inkLayer.replaceChildren()
+  data.pages[data.page].forEach(drawStroke)
+  padButton('paperIndex').textContent = (data.page+1) + ' / ' + data.pages.length
+  padButton('prevPaper').disabled = !data.page
+  padButton('nextPaper').disabled = data.page === data.pages.length-1
+  padButton('draftUndo').disabled = !data.history.length
+  padButton('draftRedo').disabled = !data.future.length
+  padButton('draftClear').disabled = !data.pages[data.page].length
+}
+function point(event) {
+  const position = new DOMPoint(event.clientX,event.clientY).matrixTransform(paper.getScreenCTM().inverse())
+  return new DOMPoint(Math.round(position.x),Math.round(position.y))
+}
+function trackStroke(event) {
+  if (!gesture || gesture.id !== event.pointerId) return
+  const p = point(event)
+  if (gesture.erase) {
+    for (const path of [...inkLayer.children]) {
+      if (path.localName === 'text') {
+        const box = path.getBBox()
+        if (p.x >= box.x-5 && p.x <= box.x+box.width+5 && p.y >= box.y-5 && p.y <= box.y+box.height+5) path.remove()
+        continue
+      }
+      path.setAttribute('stroke-width',20)
+      const hit = path.isPointInStroke(p)
+      path.removeAttribute('stroke-width')
+      if (hit) path.remove()
+    }
+  } else {
+    if (gesture.tool === 'arrow') {
+      const {x,y} = gesture.start
+      const angle = Math.atan2(p.y-y,p.x-x)
+      const wing = offset => 'L'+(p.x-15*Math.cos(angle+offset))+' '+(p.y-15*Math.sin(angle+offset))
+      const end = p.x+' '+p.y
+      gesture.d = 'M'+x+' '+y+'L'+end+wing(.48)+'M'+end+wing(-.48)
+    } else gesture.d += ' L'+p.x+' '+p.y
+    gesture.path.setAttribute('d',gesture.d)
+  }
+}
+function rememberPaper(data) {
+  data.history.push(data.pages[data.page])
+  if (data.history.length > 60) data.history.shift()
+  data.future = []
+}
+function finishStroke(event) {
+  if (!gesture || (event && event.pointerId !== gesture.id)) return
+  const data = draftData(draftId)
+  const page = data.pages[data.page]
+  const next = gesture.erase ? page.filter((_,i)=>gesture.oldPaths[i].parentNode===inkLayer)
+    : [...page,{d:gesture.d,red:gesture.red}]
+  gesture = null
+  if (next.length === page.length) return
+  rememberPaper(data)
+  data.pages[data.page] = next
+  paintPaper()
+  saveDraft()
+}
+paper.onpointerdown = event => {
+  if (gesture || event.button !== 0) return
+  event.preventDefault()
+  const p = point(event)
+  if (['plus','minus','value'].includes(pen)) {
+    const label = pen === 'value' ? prompt('输入计算结果或标注，如 2.5 A、−6 V')?.trim() : pen === 'plus' ? '+' : '−'
+    if (!label) return
+    const data = draftData(draftId)
+    rememberPaper(data)
+    const mark = {label,x:p.x-7,y:Math.max(23,Math.min(411,p.y+7)),red:true}
+    data.pages[data.page] = [...data.pages[data.page],mark]
+    paintPaper()
+    saveDraft()
+    return
+  }
+  paper.setPointerCapture(event.pointerId)
+  const d = 'M'+p.x+' '+p.y+'l0.1 0'
+  gesture = {id:event.pointerId,tool:pen,start:p,red:pen==='red'||pen==='arrow',erase:pen==='erase',d,oldPaths:[...inkLayer.children]}
+  if (gesture.erase) trackStroke(event)
+  else gesture.path = drawStroke({d,red:gesture.red})
+}
+paper.onpointermove = trackStroke
+paper.onpointerup = event => { trackStroke(event); finishStroke(event) }
+paper.onpointercancel = paper.onlostpointercapture = finishStroke
+function changePaper(step,add=false) {
+  const data = draftData(draftId)
+  if (add) data.pages.push([])
+  data.page = add ? data.pages.length-1 : data.page+step
+  data.history = []
+  data.future = []
+  paintPaper()
+  saveDraft()
+}
+function revisePaper(from,to) {
+  const data = draftData(draftId)
+  if (!data[from].length) return
+  data[to].push(data.pages[data.page])
+  data.pages[data.page] = data[from].pop()
+  paintPaper()
+  saveDraft()
+}
+padButton('prevPaper').onclick = () => changePaper(-1)
+padButton('nextPaper').onclick = () => changePaper(1)
+padButton('addPaper').onclick = () => changePaper(0,true)
+padButton('draftUndo').onclick = () => revisePaper('history','future')
+padButton('draftRedo').onclick = () => revisePaper('future','history')
+padButton('draftClear').onclick = () => {
+  const data = draftData(draftId)
+  if (!data.pages[data.page].length || !confirm('清空本页标注？可撤销，题图、其他页和文字笔记会保留。')) return
+  rememberPaper(data)
+  data.pages[data.page] = []
+  paintPaper()
+  saveDraft()
+}
+padButton('draftClear').title = '清空本页标注'
+padButton('closeDraft').onclick = closeDraft
+padButton('locateDraft').onclick = locateDraft
+padButton('draftSwitch').onclick = () => {
+  const typing = pad.classList.toggle('typing')
+  padButton('draftSwitch').textContent = typing ? '手写' : '打字'
+  if (typing) notes.focus()
+}
+for (const button of pad.querySelectorAll('[data-pen]')) button.onclick = () => selectPen(button.dataset.pen)
+notes.oninput = () => {
+  draftData(draftId).text = notes.value
+  padButton('draftStatus').textContent = '正在保存…'
+  clearTimeout(saveTimer)
+  saveTimer = setTimeout(saveDraft,200)
+}
+window.addEventListener('pagehide',()=>{finishStroke();saveDraft()})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveDraft()})
+document.addEventListener('keydown',event=>{
+  if (!draftId || zoomPanel.open || event.isComposing) return
+  if (event.key==='Escape') closeDraft()
+  if (event.target===notes || !(event.ctrlKey || event.metaKey)) return
+  if (event.key.toLowerCase()==='z') {
+    event.preventDefault()
+    padButton(event.shiftKey?'draftRedo':'draftUndo').click()
+  }
+})
+
 function render(){
+closeDraft()
 bar()
 let [title,memo,fs,steps,pits,svg,ex,sol]=L[ch-1],qs=Q.filter(q=>errors?s.wrong.includes(q[1]):q[0]===ch)
 content.innerHTML=(errors?'<section class=hero><h1>错题本 · '+qs.length+' 题</h1>答对后可手动移出。'+btn('返回本讲','go(2)')+'</section>':'<section class=hero><div class=row><small>'+(ch<6?'直流电路':ch<8?'暂态电路':ch<12?'单相交流':ch===12?'非正弦周期电路':'三相电路')+'　 /　 第 '+num(ch)+' 讲</small><button id=check onclick="mark()">'+label()+'</button></div><h1>'+title+'</h1>'+(mode===2?'老师圈题　·　先做再看解析':memo)+'</section>')+
 (mode===2?'':'<section><h2>公式与符号速查</h2><div class=grid style="'+(mode===1?'display:block':'')+'"><div>'+fs.map(([f,d])=>'<div class=formula>'+f+'</div><small>'+d+'</small>').join('')+'</div>'+(mode===1?'':svg)+'</div>'+(mode===1?'':'<hr><h2>解题三板斧</h2>'+steps.map((x,j)=>'<p><i>0'+(j+1)+'</i>　'+x+'</p>').join(''))+'<div class=warn><b>⚠ 高危雷区</b>'+pits.map(x=>'<div>· '+x+'</div>').join('')+'</div></section>')+
 (ch===14&&!errors&&mode!==2?motorCard():'')+
-(mode===1?'':(errors?'':'<h2 class=title>本讲实战　<small>老师圈题 '+qs.length+' 道</small></h2>')+(qs.length?qs.map(q=>(q[1]==='7.2.1'&&!errors?'<h2 class=title>附加专题 · 电机 7 题</h2>':'')+qa(q)).join(''):errors?'<section>暂无错题。选错会自动收录，计算题可手动加入。</section>':'<section>本讲没有独立圈题。'+(ch>5?'':btn(ch===3?'用分压练 1.7.1':'用结点法练 2.7.10','go(mode,'+(ch===3?2:5)+')'))+'</section>')+(mode===0||(!qs.length&&!errors)?'<section><b>自编快练</b><p>'+ex+'</p><details><summary>看解法</summary>'+sol+'</details></section>':''))+
+(mode===1?'':(errors?'':'<h2 class=title>本讲实战　<small>老师圈题 '+qs.length+' 道</small></h2>')+(qs.length?qs.map(q=>(q[1]==='7.2.1'&&!errors?'<h2 class=title>附加专题 · 电机 7 题</h2>':'')+qa(q)).join(''):errors?'<section>暂无错题。选错会自动收录，计算题可手动加入。</section>':'<section>本讲没有独立圈题。'+(ch>5?'':btn(ch===3?'用分压练 1.7.1':'用结点法练 2.7.10','go(mode,'+(ch===3?2:5)+')'))+'</section>')+(mode===0||(!qs.length&&!errors)?'<section class=quick><b>自编快练</b><p>'+ex+'</p>'+quickDiagram(ch,false)+'<details><summary>看解法与答案图</summary><div class=answer>'+sol+quickDiagram(ch,true)+'<p>'+quickChecks[ch-1]+'</p></div></details></section>':''))+
 (errors?'':'<div class=row>'+btn('← '+(ch===1?'第 14 讲':'上一讲'),'go(mode,'+(ch===1?14:ch-1)+')')+'<small>还剩 '+(14-s.done.filter(n=>n<=14).length)+' 讲</small>'+btn(ch===14?'回到第 01 讲':'下一讲 →','go(mode,'+(ch===14?1:ch+1)+')','active')+'</div>')
 content.querySelectorAll('.qa .row button').forEach(b=>b.id=b.parentNode.id.replace('action','w'))
+mountDraftButtons()
 }
 render()
 </script></html>
-
-
